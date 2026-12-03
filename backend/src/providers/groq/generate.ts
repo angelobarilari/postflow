@@ -13,9 +13,18 @@ export async function generate(
   apiKey: string,
   fetcher: typeof fetch = fetch,
 ) {
-  let response: Response;
+  const response = await requestCompletion(input, apiKey, fetcher);
+  checkProviderResponse(response);
+  return readCompletion(response, input);
+}
+
+async function requestCompletion(
+  input: GenerationInput,
+  apiKey: string,
+  fetcher: typeof fetch,
+): Promise<Response> {
   try {
-    response = await fetcher('https://api.groq.com/openai/v1/chat/completions', {
+    return await fetcher('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(45_000),
@@ -40,19 +49,24 @@ export async function generate(
       'Provider unavailable or timed out. No automatic retry; reserved usage is retained.',
     );
   }
-  if (!response.ok) {
-    if (response.status === 429)
-      throw new OperationError(
-        'PROVIDER_QUOTA',
-        'Groq quota/rate limit reached (429). Generation paused; no retry or paid fallback.',
-      );
-    if (response.status === 401 || response.status === 403)
-      throw new OperationError('PROVIDER_AUTH', 'Provider authentication failed.');
+}
+
+function checkProviderResponse(response: Response): void {
+  if (response.ok) return;
+  if (response.status === 429)
     throw new OperationError(
-      'PROVIDER_REJECTED',
-      `Groq request failed (HTTP ${response.status}). No retry. Check account/model configuration.`,
+      'PROVIDER_QUOTA',
+      'Groq quota/rate limit reached (429). Generation paused; no retry or paid fallback.',
     );
-  }
+  if (response.status === 401 || response.status === 403)
+    throw new OperationError('PROVIDER_AUTH', 'Provider authentication failed.');
+  throw new OperationError(
+    'PROVIDER_REJECTED',
+    `Groq request failed (HTTP ${response.status}). No retry. Check account/model configuration.`,
+  );
+}
+
+async function readCompletion(response: Response, input: GenerationInput) {
   // Never print a raw provider response: it may echo sensitive inputs.
   try {
     const envelope = completionEnvelopeSchema.parse(await response.json());

@@ -26,3 +26,11 @@ Use commands/<action>-<resource>.ts for CLI operations and feature command compo
 Run npm run architecture:check. It is part of check/check:ci and scans production TypeScript in all workspaces. The AST rules reject runtime Zod imports outside schema owners, exported operations in schema modules, platform dependencies in contracts and backend imports from spikes. This is a targeted guard, not a complete dependency graph analyzer or a substitute for review. See [architecture review](./ARCHITECTURE_REVIEW.md).
 
 Require one blank line between the import block and the following declaration or comment. npm run format applies this spacing; npm run lint and the staged hook reject missing separation. The check uses the TypeScript parser and covers tracked/non-ignored TypeScript and MJS files, including multiline and type-only imports.
+
+## Cohesive functions and traversal
+
+Keep traversal/orchestration at one level of abstraction. When a loop or operation mixes distinct responsibilities (AST navigation, import rules, export rules; or transport, HTTP status policy and output parsing), extract named helpers for those responsibilities. The loop should dispatch or coordinate; helpers own their rule groups. Keep independent checks as independent if statements so diagnostics accumulate. Use type guards for AST node narrowing; do not introduce a switch solely to replace unrelated conditions. Use early returns for inapplicable cases.
+
+Small single-use helpers stay private in the same module. Create a separate module only when it has a distinct owner or reuse requirement. A cohesive option parser, repository traversal or lock lifecycle may retain its local checks; multiple if statements or nesting alone do not justify splitting it. Preserve diagnostic paths/order, exception boundaries, locking, side effects and public behavior when extracting helpers.
+
+This is a required code-review criterion across backend, contracts, spikes and tooling. Reviewers should request corrections when traversal mixes unrelated rule families or pure analysis with file/network effects. The PR checklist records the review; architecture:check enforces its specific schema/import rules and does not automatically prove function cohesion. Avoid arbitrary line/branch limits as a substitute for this review.

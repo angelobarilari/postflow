@@ -44,3 +44,7 @@ Na automação, testar timezone, horário ambíguo/inexistente, retomada após f
 ## Structural refactor verification
 
 The [Spendwise architecture review](./ARCHITECTURE_REVIEW.md) supersedes the test total above: 32 passing tests (19 backend, 3 media, 3 infrastructure and 7 tooling). npm run architecture:check scans 64 production modules using the installed TypeScript AST. Three regression tests cover rejected schema/operation and package boundary violations; one backend test verifies that the derived provider schema preserves the previous request shape. check:ci includes this gate. The earlier 28-test CI is historical evidence; each new head still requires its own remote check.
+
+## Function responsibility follow-up
+
+Current suite: 34 tests (19 backend, 3 media, 3 infrastructure, 9 tooling). Two new architecture tests verify exact ordered diagnostics with normalized file names, multiple exported function values and allowed private/type declarations. Existing provider, Markdown and recovery tests cover the extracted responsibilities. See [review follow-up](./ARCHITECTURE_REVIEW.md#function-responsibility-follow-up). Function cohesion is a code-review criterion, not a property claimed by the AST gate.

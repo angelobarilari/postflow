@@ -20,18 +20,28 @@ export function missingLocalLinks(
     if (fence) continue;
     const content = line.replace(/`+[^`]*`+/g, '');
     for (const match of content.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
-      const raw = match[1]!.trim();
-      const target = raw.startsWith('<') ? raw.slice(1, raw.indexOf('>')) : raw.split(/\s+/)[0]!;
-      if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target)) continue;
-      const path = target.split(/[?#]/)[0];
-      if (!path) continue;
-      try {
-        if (!exists(resolve(dirname(file), decodeURIComponent(path))))
-          errors.push(`${file}:${index + 1}: missing ${path}`);
-      } catch {
-        errors.push(`${file}:${index + 1}: invalid local link`);
-      }
+      const error = checkLocalLink(file, index + 1, match[1]!, exists);
+      if (error) errors.push(error);
     }
   }
   return errors;
+}
+
+function checkLocalLink(
+  file: string,
+  line: number,
+  destination: string,
+  exists: (path: string) => boolean,
+): string | undefined {
+  const raw = destination.trim();
+  const target = raw.startsWith('<') ? raw.slice(1, raw.indexOf('>')) : raw.split(/\s+/)[0]!;
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(target)) return undefined;
+  const path = target.split(/[?#]/)[0];
+  if (!path) return undefined;
+  try {
+    if (!exists(resolve(dirname(file), decodeURIComponent(path))))
+      return `${file}:${line}: missing ${path}`;
+  } catch {
+    return `${file}:${line}: invalid local link`;
+  }
 }

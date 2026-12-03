@@ -9,6 +9,7 @@
 - [ ] Frontend changes reviewed, only if that phase exists
 - [ ] Canonical Zod contracts updated; generated OpenAPI updated together when HTTP/OpenAPI exists
 - [ ] Code remains in its owning feature/package; new abstractions are justified
+- [ ] Traversal/orchestration and distinct rule groups are separated; cohesive local checks and exception/lock boundaries are preserved
 - [ ] Related documentation, decisions and roadmap updated
 
 ## Security and privacy

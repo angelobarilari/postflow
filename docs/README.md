@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Estado consolidado: Fases 0/1 concluídas localmente; Fase 2 parcial, com histórico JSON implementado e revisão/aprovação/exportação pendentes. Baseline de qualidade validada com 32 testes. O PR #1 continua aberto, sem merge; roadmap, guia de implementação e qualidade registram evidências e próximos passos.
+Estado consolidado: Fases 0/1 concluídas localmente; Fase 2 parcial, com histórico JSON implementado e revisão/aprovação/exportação pendentes. Baseline de qualidade validada com 34 testes. O PR #1 continua aberto, sem merge; roadmap, guia de implementação e qualidade registram evidências e próximos passos.
 
 ## Produto e sequência
 

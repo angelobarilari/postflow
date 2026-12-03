@@ -18,6 +18,22 @@ let failures = 0;
 for (const file of new Set(files.filter((file) => /\.(?:ts|mjs)$/.test(file)))) {
   const path = resolve(root, file);
   const source = readFileSync(path, 'utf8');
+  const lines = source.split('\n');
+  const insertions = missingImportSpacing(file, source);
+  if (!write)
+    for (const line of insertions)
+      console.error(`${file}:${line + 1}: Add a blank line after imports.`);
+  if (insertions.length && write) {
+    for (const line of insertions.reverse()) lines.splice(line, 0, '');
+    writeFileSync(path, lines.join('\n'));
+  }
+  failures += insertions.length;
+}
+if (failures && !write) process.exitCode = 1;
+else
+  console.log(write ? `Fixed ${failures} import spacing violations.` : 'Import spacing validated.');
+
+function missingImportSpacing(file: string, source: string): number[] {
   const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const lines = source.split('\n');
   const insertions: number[] = [];
@@ -28,14 +44,6 @@ for (const file of new Set(files.filter((file) => /\.(?:ts|mjs)$/.test(file)))) 
     const line = ast.getLineAndCharacterOfPosition(statement.end).line;
     if (lines[line + 1]?.trim() === '') continue;
     insertions.push(line + 1);
-    if (!write) console.error(`${file}:${line + 2}: Add a blank line after imports.`);
   }
-  if (insertions.length && write) {
-    for (const line of insertions.reverse()) lines.splice(line, 0, '');
-    writeFileSync(path, lines.join('\n'));
-  }
-  failures += insertions.length;
+  return insertions;
 }
-if (failures && !write) process.exitCode = 1;
-else
-  console.log(write ? `Fixed ${failures} import spacing violations.` : 'Import spacing validated.');

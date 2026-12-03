@@ -150,3 +150,11 @@ Proteção de branches no servidor, matriz Linux, autenticação HTTP e OpenAPI 
 - [x] Validate the refactor locally with 32 tests and both builds; preserve JSON formats and existing operator state.
 
 Evidence and scope: [architecture review](./ARCHITECTURE_REVIEW.md). This does not complete editing/approval/export or authorize merge of PR #1.
+
+### Function responsibility review
+
+- [x] Separate AST traversal from import/export rules and review analogous cases across all production workspaces/tooling.
+- [x] Separate spacing analysis, Markdown destination validation and Groq transport/status/output responsibilities with private helpers.
+- [x] Add diagnostic-preservation regression coverage and require cohesive-function review in conventions and PR template.
+
+This refactor preserves the functional Phase 2 scope. Details: [review follow-up](./ARCHITECTURE_REVIEW.md#function-responsibility-follow-up).

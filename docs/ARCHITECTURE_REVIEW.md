@@ -32,3 +32,16 @@ The architecture guard scans every production module, rejecting the specific bou
 ## Scope after review
 
 No empty domain/service/controller layers were added. Firebase, frontend, OpenAPI generation and browser tests remain conditional on future scope. JSON remains current storage; SQLite and PostgreSQL retain their later evidence-based gates. Editing, approval and dedicated export remain Phase 2 work. PR #1 consolidates this change; merge requires separate authorization.
+
+## Function responsibility follow-up
+
+Reviewed branching/traversal in production backend, contracts, all three spikes and quality scripts. Applied the following corrections without changing public behavior:
+
+- architecture-rules.ts: traversal dispatches to private checkImport/checkSchemaExport; independent rules still accumulate diagnostics, with normalized file prefixes preserved.
+- check-import-spacing.ts: missingImportSpacing handles pure AST analysis; the runner owns file reads, fixes and diagnostics.
+- local-markdown-links.ts: document/code-fence traversal delegates destination resolution and validation to checkLocalLink.
+- providers/groq/generate.ts: orchestration delegates HTTP transport, HTTP failure policy and completion parsing to private helpers, preserving error sanitization and no-retry behavior.
+
+Other option parsers, repository traversals, middleware guards and media composition retain cohesive local checks. Usage reservation/pause/lock release remains one lifecycle so extraction cannot move effects outside the lock. No helpers were extracted solely to reduce if counts, and no extra layers/dependencies were added.
+
+Two additional architecture regression tests cover exact diagnostic ordering/path normalization and multiple exported function values versus private declarations/types. Current verification is recorded in QUALITY. The new convention and PR checklist require review of function cohesion; the AST gate remains a targeted architecture check.
