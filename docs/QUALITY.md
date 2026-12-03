@@ -4,7 +4,7 @@
 
 The local text workflow is complete: immutable revisions, optimistic concurrency, revision-bound approval and selected JSON/Markdown export. Current suite: **42 tests** (27 backend, 3 media, 3 infrastructure, 9 tooling). Eight integration tests add review/restart/provenance, concurrent edit and edit/approval races, historical approval/export, brand scoping, invalid selectors/content, corrupt chains/approvals, failed export and CLI command composition. Recovery after an edit preserves later revisions.
 
-The compiled CLI was separately exercised in isolated state: edit, selected show, approve, history, export and list, with provider credentials removed. No IA call was made; the operator's usage file fingerprint was unchanged. Full-gate evidence for the clean staged snapshot and remote head is recorded in the delivery PR.
+The compiled CLI was separately exercised in isolated state: edit, selected show, approve, history, export and list, with provider credentials removed. No IA call was made; the operator's usage file fingerprint was unchanged. Clean npm ci and the full check:ci gate passed in an isolated worktree matching all 35 feature-commit files: architecture scan, links, lint/import spacing/formatting, strict types, both builds and 42 tests. Current remote-head status is recorded in [PR #2](https://github.com/angelobarilari/postflow/pull/2).
 
 Approval is an explicit local operator decision, not verified HTTP identity or automatic factual validation. Earlier test totals and PR states below are historical milestones; they do not supersede this completion state.
 

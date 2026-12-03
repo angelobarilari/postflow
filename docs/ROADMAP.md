@@ -4,14 +4,14 @@ Status em 2026-12-03: Fases 0, 1 e 2 concluídas para o escopo local. A CLI impo
 
 ## Situação consolidada e próxima entrega
 
-| Frente                 | Situação                           | Evidência / limite                                                                                              |
-| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                            |
-| Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                            |
-| Fase 2                 | Concluída localmente               | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown |
-| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 42 testes; ver QUALITY                                             |
-| Fases 3–7              | Pendentes                          | Spikes não substituem integração, release ou operação real                                                      |
-| Entrega Git            | PR #1 integrado em develop         | Conclusão da Fase 2 em phase/02-text-revisions, via nova PR; sem merge automático                               |
+| Frente                 | Situação                           | Evidência / limite                                                                                                                      |
+| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                                                    |
+| Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                                                    |
+| Fase 2                 | Concluída localmente               | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown                         |
+| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 42 testes; ver QUALITY                                                                     |
+| Fases 3–7              | Pendentes                          | Spikes não substituem integração, release ou operação real                                                                              |
+| Entrega Git            | PR #1 integrado em develop         | Conclusão da Fase 2 no [PR #2](https://github.com/angelobarilari/postflow/pull/2), branch phase/02-text-revisions; sem merge automático |
 
 **Próxima entrega funcional:** Fase 3: planner simples, prevenção de duplicação exata, integração de texto com template de arte e revisão/exportação dos posts completos. Não iniciar publicação, banco ou interface antecipadamente.
 

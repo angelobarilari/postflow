@@ -30,7 +30,7 @@ SQLite é avaliado mais adiante, no gate de persistência do roadmap ou quando h
 
 A baseline de ferramentas do Spendwise foi aplicada: prepare/Husky, lint-staged, commitlint, Biome/Prettier, scripts tipados, links Markdown e CI. Instalar com npm ci, manter Conventional Commits e preencher o template de PR com itens aplicáveis/N/A. `npm run check` é o gate local; `npm run check:ci` é o equivalente remoto.
 
-O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop. A conclusão da Fase 2 está na branch phase/02-text-revisions para nova PR. Cada novo head exige checks próprios; nenhum merge, deploy ou publicação é automático.
+O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop. A conclusão da Fase 2 está no [PR #2](https://github.com/angelobarilari/postflow/pull/2), branch phase/02-text-revisions, sem merge. Cada novo head exige checks próprios; nenhum merge, deploy ou publicação é automático.
 
 ## Como adaptar Spendwise
 
