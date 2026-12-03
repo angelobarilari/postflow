@@ -12,4 +12,5 @@ Siga também as [convenções obrigatórias](./docs/PROJECT_CONVENTIONS.md) e a 
 - Preservar alterações do usuário. Nunca registrar secrets ou dados financeiros do Spendwise.
 - Testes comuns usam fixtures e providers simulados; chamadas reais ficam explícitas e separadas.
 - Atualizar docs junto da implementação e informar exatamente quais checks foram executados.
+- Usar o padrão de PR do Spendwise adaptado ao PostFlow; seguir branches phase/NN-slug para novas fases, Conventional Commits e os hooks locais. Executar npm run check e aguardar CI antes de declarar PR pronto; não fazer merge sem autorização.
 - Não marcar hipótese, teste planejado, aprovação ou deploy como concluído sem evidência.

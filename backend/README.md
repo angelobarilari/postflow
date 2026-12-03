@@ -5,7 +5,7 @@ Local CLI, versioned brand contexts and JSON draft history. No HTTP server, data
 ## Commands from the repository root
 
 ```powershell
-npm ci --ignore-scripts
+npm ci
 npm run postflow -- help
 npm run postflow -- brands:import --brand spendwise --file backend/fixtures/spendwise.json
 npm run postflow -- brands:list

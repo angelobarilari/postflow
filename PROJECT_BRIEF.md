@@ -8,12 +8,12 @@ Hipótese: contexto de marca versionado e um fluxo de criação reutilizável re
 
 ## Entregas progressivas
 
-| Entrega | Resultado | Fora desta entrega |
-| --- | --- | --- |
-| Primeiro corte: criação | Cadastrar contexto, solicitar texto Threads e legenda/arte Instagram, revisar e exportar | OAuth, publicação, agenda, interface |
-| Motor de publicação | Conectar contas próprias, aprovar uma revisão e publicar sob comando | Autopilot e clientes terceiros |
-| Motor autônomo | Agendar, recuperar falhas, pausar e acompanhar histórico na nuvem | Studio, cobrança e expansão de canais |
-| Studio futuro | Interface sobre os mesmos casos de uso | Implementação antes da validação do motor |
+| Entrega                 | Resultado                                                                                | Fora desta entrega                        |
+| ----------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Primeiro corte: criação | Cadastrar contexto, solicitar texto Threads e legenda/arte Instagram, revisar e exportar | OAuth, publicação, agenda, interface      |
+| Motor de publicação     | Conectar contas próprias, aprovar uma revisão e publicar sob comando                     | Autopilot e clientes terceiros            |
+| Motor autônomo          | Agendar, recuperar falhas, pausar e acompanhar histórico na nuvem                        | Studio, cobrança e expansão de canais     |
+| Studio futuro           | Interface sobre os mesmos casos de uso                                                   | Implementação antes da validação do motor |
 
 Texto é a primeira fatia executável; imagem com template é a segunda. Arte generativa é opcional, condicionada à viabilidade e ao orçamento. O primeiro corte termina com texto e arte exportáveis, mesmo se o fundo usar somente template.
 

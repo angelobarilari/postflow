@@ -112,3 +112,5 @@ Criar interface, adicionar usuários ou chegar a esta fase não obriga trocar de
 Atualizar checklist com evidência reproduzível, sem confundir documento criado com comportamento implementado. Não há estimativa de prazo aprovada.
 
 Cada incremento precisa de commits, checks e PR para develop conforme DEVELOPMENT_WORKFLOW. O acúmulo anterior das fases iniciais está registrado no [PR #1](https://github.com/angelobarilari/postflow/pull/1), para develop, com os commits `5081893` (implementação consolidada) e `719bb34` (CI/workflow). Abertura do PR não implica merge nem altera os critérios técnicos de conclusão. Não iniciar nova entrega mantendo trabalho anterior sem registro no Git.
+
+Baseline de qualidade refinada no mesmo PR: template/processo do Spendwise adaptados, Husky/lint-staged/commitlint, verificação de links, scripts tipados e checks locais/remotos. Esse refinamento não conclui as pendências funcionais de edição/aprovação da Fase 2 nem antecipa banco, interface ou publicação.

@@ -7,7 +7,7 @@ Motor independente para planejar, criar, revisar e, em fases posteriores, public
 ## Executar na raiz
 
 ```powershell
-npm ci --ignore-scripts
+npm ci
 npm run postflow -- brands:import --brand spendwise --file backend/fixtures/spendwise.json
 npm run generate -- --brand spendwise --topic "Your balance is not your spending plan" --tone playful
 npm run postflow -- drafts:list --brand spendwise
@@ -15,6 +15,8 @@ npm run postflow -- drafts:show --brand spendwise --id <draft-uuid>
 npm run art
 npm run check
 ```
+
+`npm ci` activates Husky locally. Pre-commit checks staged files, commit-msg validates Conventional Commits and pre-push checks types. CI independently runs the full gate plus PR commit/title validation. See [development workflow](./docs/DEVELOPMENT_WORKFLOW.md) and [Spendwise tooling adoption](./docs/TECHNOLOGY_DECISIONS.md).
 
 Geração exige `.env` conforme [.env.example](./.env.example), chave local e conta Groq Free confirmada. Testes usam dados sintéticos e não chamam IA real. Exportações e consumo continuam em JSON dentro de `.postflow/`; SQLite/D1 pertence somente ao [experimento de infraestrutura](./spikes/infrastructure/README.md).
 

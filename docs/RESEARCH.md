@@ -4,14 +4,14 @@ Status em 2026-12-03: cinco chamadas iniciais produziram 15 rascunhos e 3.333 to
 
 ## Matriz de spikes
 
-| Spike | Evidência necessária | Status |
-| --- | --- | --- |
-| Texto remoto | Modelo disponível, schema válido, latência, uso, termos e erro de cota | Geração/exportação reais, amostras iniciais aceitas, 429 simulado e limites locais testados; fontes de uso/dados/cobrança revisadas em SERVICE_VALIDATION. Cota real não precisa ser esgotada para concluir o spike; falha real posterior permanece sem causa identificada |
-| Workers + banco | Drizzle, SQLite/D1, constraints e reivindicação atômica de job | Validado localmente no workerd: CRUD, autorização, dedupe, lease, rollback e persistência após restart; cloud pendente |
-| Template e imagem | Arquivo real legível, runtime e exportação | Validado localmente: Sharp/Node, EN/pt-BR, PNG/JPEG 1080×1350, inspeção visual, determinismo no mesmo host e rejeição de overflow; amostras 442–597 ms. Memória/carga e cloud permanecem posteriores |
-| Storage | Upload/expiração/remoção, acesso protegido e custo | Pendente quando mídia exigir |
-| Threads/Instagram | Conta elegível, OAuth, scopes, formatos, publicação e ID real | Pendente, fase social |
-| Cron e recuperação | Persistência, lease, atraso observado e execução sem computador | Pendente, automação |
+| Spike              | Evidência necessária                                                   | Status                                                                                                                                                                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Texto remoto       | Modelo disponível, schema válido, latência, uso, termos e erro de cota | Geração/exportação reais, amostras iniciais aceitas, 429 simulado e limites locais testados; fontes de uso/dados/cobrança revisadas em SERVICE_VALIDATION. Cota real não precisa ser esgotada para concluir o spike; falha real posterior permanece sem causa identificada |
+| Workers + banco    | Drizzle, SQLite/D1, constraints e reivindicação atômica de job         | Validado localmente no workerd: CRUD, autorização, dedupe, lease, rollback e persistência após restart; cloud pendente                                                                                                                                                     |
+| Template e imagem  | Arquivo real legível, runtime e exportação                             | Validado localmente: Sharp/Node, EN/pt-BR, PNG/JPEG 1080×1350, inspeção visual, determinismo no mesmo host e rejeição de overflow; amostras 442–597 ms. Memória/carga e cloud permanecem posteriores                                                                       |
+| Storage            | Upload/expiração/remoção, acesso protegido e custo                     | Pendente quando mídia exigir                                                                                                                                                                                                                                               |
+| Threads/Instagram  | Conta elegível, OAuth, scopes, formatos, publicação e ID real          | Pendente, fase social                                                                                                                                                                                                                                                      |
+| Cron e recuperação | Persistência, lease, atraso observado e execução sem computador        | Pendente, automação                                                                                                                                                                                                                                                        |
 
 Para cada resultado registrar: data, hipótese, ambiente/versões, comando reproduzível sem secrets, saída observada, consumo, limitações e decisão. Falha também é evidência; não marcar sucesso por documentação do fornecedor.
 

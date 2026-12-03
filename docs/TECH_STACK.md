@@ -2,18 +2,20 @@
 
 Current engineering baseline follows Spendwise where applicable; it does not copy Firebase or frontend dependencies. Runtime/cloud selections remain subject to operational validation.
 
-| Area | Current direction | Evidence / boundary |
-| --- | --- | --- |
-| Language | Strict TypeScript, ESM, Node 22 | Both experiments typechecked |
-| Workspace | npm workspaces, one root lockfile | Same package-manager model as Spendwise; replaces the initial pnpm proposal |
-| Contracts | Zod 4 in packages/contracts | Shared input/output schemas; production OpenAPI still pending |
-| Text | Groq Free, fixed gpt-oss-120b | Real draft generation tested; no paid fallback |
-| Current persistence | JSON/Markdown | Used by the generator; no database required |
-| Later structured persistence | Evaluate SQLite; D1 only if Workers is chosen | Spike tested locally; adoption deferred until a concrete need or the continuous-cloud gate |
-| HTTP | Hono | Feature-owned brand routes tested in workerd; not a production API |
-| Runtime | Workers candidate; Node runs the CLI | Local Worker compatibility date pinned to 2026-08-01, supported by installed Miniflare |
-| Quality | Biome, Prettier, TypeScript, node:test | Central root commands; no Vitest dependency needed for these experiments |
-| Media | Deterministic template with local Node/Sharp | PNG/JPEG EN/pt-BR validated; cloud renderer, remote storage and optional generative image provider remain pending |
+| Area                         | Current direction                             | Evidence / boundary                                                                                               |
+| ---------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Language                     | Strict TypeScript, ESM, Node 22               | Both experiments typechecked                                                                                      |
+| Workspace                    | npm workspaces, one root lockfile             | Same package-manager model as Spendwise; replaces the initial pnpm proposal                                       |
+| Contracts                    | Zod 4 in packages/contracts                   | Shared input/output schemas; production OpenAPI still pending                                                     |
+| Text                         | Groq Free, fixed gpt-oss-120b                 | Real draft generation tested; no paid fallback                                                                    |
+| Current persistence          | JSON/Markdown                                 | Used by the generator; no database required                                                                       |
+| Later structured persistence | Evaluate SQLite; D1 only if Workers is chosen | Spike tested locally; adoption deferred until a concrete need or the continuous-cloud gate                        |
+| HTTP                         | Hono                                          | Feature-owned brand routes tested in workerd; not a production API                                                |
+| Runtime                      | Workers candidate; Node runs the CLI          | Local Worker compatibility date pinned to 2026-08-01, supported by installed Miniflare                            |
+| Quality                      | Biome, Prettier, TypeScript, node:test        | Central root commands; no Vitest dependency needed for these experiments                                          |
+| Local Git feedback           | Husky, lint-staged, commitlint                | Staged lint/format, Conventional Commits and pre-push types; no replacement for CI                                |
+| Documentation gate           | Dependency-free Node Markdown checker         | Local links/images checked in the aggregate gate; external URLs/anchors are not tested                            |
+| Media                        | Deterministic template with local Node/Sharp  | PNG/JPEG EN/pt-BR validated; cloud renderer, remote storage and optional generative image provider remain pending |
 
 Continue JSON for the next local increments while sufficient. PostgreSQL/Supabase/Hyperdrive are not current requirements and are not the planned next migration: reassess only in distant expansion with demonstrated need. An interface alone does not justify changing databases. Runtime Node with local SQLite remains a later alternative to D1 if hosting direction changes. The difference between JSON, SQLite and D1 is recorded in STORAGE.
 

@@ -10,19 +10,19 @@ Esse modelo não implementa as tabelas SaaS abaixo, autenticação entre usuári
 
 ## Primeiro corte
 
-| Entidade | Dados e invariantes |
-| --- | --- |
-| workspaces | id, name, timezone, status; contexto derivado da credencial |
-| brands | id, workspace_id, name, current_version; entidade estável |
-| brand_versions | brand_id, version, fatos/fontes, tom, público, idiomas, pilares, assets, created_at; snapshot imutável |
-| contents | brand_id, platform, format, current_revision_id, archived_at |
-| content_revisions | content_id, revision, body, claims, brand_version_id, prompt_version, provider/model, validation, status; unique(content_id, revision) |
-| approvals | revision_id, actor_id, approved_at; aprovação não migra entre revisões |
-| media_assets | revision_id, object_key, mime, size, checksum, expires_at; mídia ligada à revisão |
-| jobs | type, payload mínimo, status, attempts, run_at, lease_until, dedupe_key, last_error |
-| provider_usage | request/job, provider/model, reserved_units, actual_units, estimated_cost, actual_cost, status; desconhecido não significa zero |
-| idempotency_records | workspace, operation, key, payload_hash, resultado/job; constraint única por escopo |
-| audit_logs | actor, ação, entidade, horário, metadados mínimos sem secrets |
+| Entidade            | Dados e invariantes                                                                                                                    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| workspaces          | id, name, timezone, status; contexto derivado da credencial                                                                            |
+| brands              | id, workspace_id, name, current_version; entidade estável                                                                              |
+| brand_versions      | brand_id, version, fatos/fontes, tom, público, idiomas, pilares, assets, created_at; snapshot imutável                                 |
+| contents            | brand_id, platform, format, current_revision_id, archived_at                                                                           |
+| content_revisions   | content_id, revision, body, claims, brand_version_id, prompt_version, provider/model, validation, status; unique(content_id, revision) |
+| approvals           | revision_id, actor_id, approved_at; aprovação não migra entre revisões                                                                 |
+| media_assets        | revision_id, object_key, mime, size, checksum, expires_at; mídia ligada à revisão                                                      |
+| jobs                | type, payload mínimo, status, attempts, run_at, lease_until, dedupe_key, last_error                                                    |
+| provider_usage      | request/job, provider/model, reserved_units, actual_units, estimated_cost, actual_cost, status; desconhecido não significa zero        |
+| idempotency_records | workspace, operation, key, payload_hash, resultado/job; constraint única por escopo                                                    |
+| audit_logs          | actor, ação, entidade, horário, metadados mínimos sem secrets                                                                          |
 
 Índices por workspace/marca/data e jobs(status, run_at). Chaves de dedupe e idempotência incluem operação e workspace. Mesmo key/payload retorna resultado original; payload diferente dá conflito. Alterações usam expectedRevision para evitar sobrescrita concorrente.
 

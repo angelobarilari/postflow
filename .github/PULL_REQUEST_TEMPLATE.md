@@ -1,14 +1,30 @@
-## Change
+## Roadmap phase and scope
 
-Describe the problem and the resulting behavior. Link the roadmap phase or increment.
+- Phase/issue:
+- Summary:
 
-## Validation
+## Implementation
 
-- [ ] Applicable local checks passed; list commands and results.
-- [ ] CI passed before merge.
-- [ ] Contracts, tests and docs reflect the implemented behavior.
-- [ ] Secrets, generated files and local .postflow data are excluded.
+- [ ] Backend/CLI changes reviewed (or N/A explained below)
+- [ ] Frontend changes reviewed, only if that phase exists
+- [ ] Canonical Zod contracts updated; generated OpenAPI updated together when HTTP/OpenAPI exists
+- [ ] Code remains in its owning feature/package; new abstractions are justified
+- [ ] Related documentation, decisions and roadmap updated
 
-## Limits and follow-up
+## Security and privacy
 
-Record material risks, unrun checks and remaining phase work. Do not mark a full phase complete for a partial increment.
+- [ ] Local brand scoping and file/revision integrity are tested when changed
+- [ ] Any private HTTP operation authorizes the verified actor/workspace server-side (if applicable)
+- [ ] Cross-account ID substitution, expired sessions and stale private state are covered when auth/private API state exists
+- [ ] No secrets, tokens, private brand data or generated .postflow files enter source, URLs, logs or shared caches
+- [ ] IA usage limits, uncertain outcomes and no paid fallback are preserved when generation changes
+
+## Verification
+
+- [ ] Focused unit/integration/CLI or runtime tests run, using synthetic data
+- [ ] `npm run check` passed locally
+- [ ] Commit messages and PR title follow Conventional Commits
+- [ ] CI passes before merge; local hooks do not replace CI
+- [ ] Unrun checks, N/A items and known limitations are stated below
+
+Checks/limitations:

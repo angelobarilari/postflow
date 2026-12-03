@@ -7,7 +7,7 @@ SQLite adoption is deferred. Keep JSON for the next local generator features; th
 ## Run from repository root
 
 ```powershell
-npm ci --ignore-scripts
+npm ci
 npm run typecheck
 npm run test:infrastructure
 ```

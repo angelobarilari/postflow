@@ -5,7 +5,7 @@ Local, deterministic text-to-art composition using Node.js and Sharp. No GPU, ex
 ## Run from the repository root
 
 ```powershell
-npm ci --ignore-scripts
+npm ci
 npm run art
 npm run art -- --input fixtures/spendwise-pt-br.json
 npm run test --workspace=@postflow/media-template-spike

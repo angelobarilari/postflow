@@ -4,12 +4,12 @@
 
 PostgreSQL is not required at this stage. Its original selection anticipated concurrent cloud jobs before those requirements were demonstrated. Transactions alone do not justify it: SQLite also supports atomic database transactions.
 
-| Stage | Storage | Reason |
-| --- | --- | --- |
-| Current text generator | Local JSON/Markdown drafts and JSON usage ledger | Single-operator experiment, easy to inspect, no database setup |
-| Next local increments: history, brands, revisions and media metadata | Continue JSON while sufficient | Add organized file persistence, protected writes and revision handling without requiring a database |
-| Later persistence gate, before continuous cloud operation or on a demonstrated file limitation | Evaluate SQLite first; D1 only if hosted on Workers | Adopt only when structured queries, relations or write coordination justify it; plan import and recovery |
-| Distant SaaS/interface expansion, only on demonstrated need | Evaluate PostgreSQL, without a mandatory migration | Reassess measured write contention, queries and operational requirements; an interface alone is not a reason to switch |
+| Stage                                                                                          | Storage                                             | Reason                                                                                                                 |
+| ---------------------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Current text generator                                                                         | Local JSON/Markdown drafts and JSON usage ledger    | Single-operator experiment, easy to inspect, no database setup                                                         |
+| Next local increments: history, brands, revisions and media metadata                           | Continue JSON while sufficient                      | Add organized file persistence, protected writes and revision handling without requiring a database                    |
+| Later persistence gate, before continuous cloud operation or on a demonstrated file limitation | Evaluate SQLite first; D1 only if hosted on Workers | Adopt only when structured queries, relations or write coordination justify it; plan import and recovery               |
+| Distant SaaS/interface expansion, only on demonstrated need                                    | Evaluate PostgreSQL, without a mandatory migration  | Reassess measured write contention, queries and operational requirements; an interface alone is not a reason to switch |
 
 The generator remains on JSON. SQLite/D1 exists only in an isolated infrastructure experiment; it is not secretly a new requirement to run the CLI.
 

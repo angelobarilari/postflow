@@ -7,7 +7,7 @@ Experimento original em TypeScript/Node, mantido para comparação e exportaçã
 Configure `.env` na raiz com GROQ_API_KEY e GROQ_PLAN=free, conforme `.env.example`. A declaração não altera nem verifica faturamento: confirme o plano Free no console. Nunca compartilhe a chave.
 
 ```powershell
-npm ci --ignore-scripts
+npm ci
 npm run typecheck
 npm test
 npm run spike:text -- --tone playful

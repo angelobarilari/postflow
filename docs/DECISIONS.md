@@ -20,18 +20,18 @@ O tom será um parâmetro de geração, preparado para um seletor na interface f
 
 O experimento recebe contexto, tema, idioma e tom e devolve um draft exportável. Não exige banco, OAuth, deploy, interface ou jobs persistentes. A fundação local também começa com arquivos; jobs e banco entram apenas na fase em que forem necessários. Ver [exemplos e contrato do experimento](./GENERATOR_EXPERIMENT.md).
 
-| Tema | Proposta | Validação necessária |
-| --- | --- | --- |
-| Primeiro corte | Texto Threads + legenda e arte Instagram, revisáveis e exportáveis | Validar amostra com o usuário |
-| Interface operacional | CLI/API administrativa | Spike de contrato e runtime |
-| Publicação | Fase posterior à criação, sob comando antes de recorrência | Acesso oficial às contas próprias |
-| Arquitetura | Monólito modular API-first, workspace em dados de negócio | Spikes de persistência e isolamento |
-| Stack | TypeScript, Hono, Zod, JSON no gerador; SQLite/Drizzle/D1 no experimento de persistência | Ver TECH_STACK, STORAGE e RESEARCH |
-| Imagem | Template determinístico primeiro; fundo gerado opcional | Rasterização e qualidade reais |
-| IA | Um provider de texto primeiro; adaptador substituível | Disponibilidade, licença, qualidade e cota |
-| Custo | Chamadas pagas desligadas; sem fallback pago automático | Cotas e controle técnico comprovados |
-| Aprovação | Humana, por revisão imutável | Regras e testes antes de publicação |
-| Idioma piloto | Inglês (`en`) principal; português brasileiro (`pt-BR`) secundário | Confirmado pelo usuário; validar qualidade editorial nos dois idiomas |
+| Tema                  | Proposta                                                                                 | Validação necessária                                                  |
+| --------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Primeiro corte        | Texto Threads + legenda e arte Instagram, revisáveis e exportáveis                       | Validar amostra com o usuário                                         |
+| Interface operacional | CLI/API administrativa                                                                   | Spike de contrato e runtime                                           |
+| Publicação            | Fase posterior à criação, sob comando antes de recorrência                               | Acesso oficial às contas próprias                                     |
+| Arquitetura           | Monólito modular API-first, workspace em dados de negócio                                | Spikes de persistência e isolamento                                   |
+| Stack                 | TypeScript, Hono, Zod, JSON no gerador; SQLite/Drizzle/D1 no experimento de persistência | Ver TECH_STACK, STORAGE e RESEARCH                                    |
+| Imagem                | Template determinístico primeiro; fundo gerado opcional                                  | Rasterização e qualidade reais                                        |
+| IA                    | Um provider de texto primeiro; adaptador substituível                                    | Disponibilidade, licença, qualidade e cota                            |
+| Custo                 | Chamadas pagas desligadas; sem fallback pago automático                                  | Cotas e controle técnico comprovados                                  |
+| Aprovação             | Humana, por revisão imutável                                                             | Regras e testes antes de publicação                                   |
+| Idioma piloto         | Inglês (`en`) principal; português brasileiro (`pt-BR`) secundário                       | Confirmado pelo usuário; validar qualidade editorial nos dois idiomas |
 
 Estas propostas não são decisões técnicas aprovadas ou spikes concluídos. Mudanças devem registrar motivo, impacto e evidência aqui.
 

@@ -27,6 +27,7 @@
 
 - [Workflow](./DEVELOPMENT_WORKFLOW.md)
 - [Convenções do projeto](./PROJECT_CONVENTIONS.md)
+- [Adoção das ferramentas do Spendwise](./TECHNOLOGY_DECISIONS.md)
 - [Experimento de infraestrutura](../spikes/infrastructure/README.md)
 - [Experimento de arte por template](../spikes/media-template/README.md)
 - [Qualidade e cenários de teste](./QUALITY.md)

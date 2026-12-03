@@ -13,24 +13,33 @@
     "spikes/media-template"
   ],
   "scripts": {
+    "prepare": "husky",
+    "check:staged": "lint-staged --concurrent false",
+    "docs:check": "node --experimental-strip-types scripts/quality/check-markdown-links.ts",
+    "test:tooling": "node --experimental-strip-types --test scripts/tests/*.test.ts",
+    "check:ci": "npm run check",
     "postflow": "npm run cli --workspace=@postflow/backend --",
     "generate": "npm run generate --workspace=@postflow/backend --",
     "spike:text": "npm run generate --workspace=@postflow/text-generation-spike --",
     "art": "npm run render --workspace=@postflow/media-template-spike --",
-    "lint": "biome lint --error-on-warnings backend packages spikes --max-diagnostics=30",
-    "format": "prettier --write .github package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json",
-    "format:check": "prettier --check .github package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome lint --error-on-warnings backend packages spikes scripts commitlint.config.mjs lint-staged.config.mjs --max-diagnostics=30",
+    "format": "prettier --write .github *.md docs scripts package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json commitlint.config.mjs lint-staged.config.mjs",
+    "format:check": "prettier --check .github *.md docs scripts package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json commitlint.config.mjs lint-staged.config.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p scripts/tsconfig.json",
     "build": "npm run build --workspace=@postflow/backend && npm run build --workspace=@postflow/infrastructure-spike",
-    "test": "npm run test --workspace=@postflow/backend && npm run test --workspace=@postflow/media-template-spike",
+    "test": "npm run test --workspace=@postflow/backend && npm run test --workspace=@postflow/media-template-spike && npm run test:tooling",
     "test:infrastructure": "npm run build && npm run test --workspace=@postflow/infrastructure-spike",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:infrastructure"
+    "check": "npm run docs:check && npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:infrastructure"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@biomejs/biome": "2.6.9",
     "@cloudflare/workers-types": "5.20261201.1",
     "@types/node": "22.20.7",
     "esbuild": "0.27.3",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
     "prettier": "3.8.3",
     "typescript": "5.9.3"
   }

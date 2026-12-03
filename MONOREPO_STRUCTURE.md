@@ -64,3 +64,5 @@ Features own behavior; infrastructure owns filesystem/native/runtime details. En
 The local backend has no HTTP endpoints yet. When added, follow the existing convention: exactly one method + path per features/<feature>/routes module, a feature composer and cross-cutting middleware in app.ts. The experimental D1 schema is not the local library schema or a mandatory next migration.
 
 Generated drafts, checkpoints, usage, art and test state stay under ignored .postflow. Dependencies and dist are ignored. SQLite/D1 adoption and any distant PostgreSQL evaluation remain governed by STORAGE and ROADMAP; a working spike does not advance that gate.
+
+Repository quality lives in .husky (local hooks), .github (CI and Spendwise-derived PR template), commitlint.config.mjs, lint-staged.config.mjs and scripts/quality (dependency-free documentation checks). Tooling tests stay in scripts/tests and are covered by scripts/tsconfig.json. Generated .husky/\_ installers are ignored, not committed.

@@ -29,13 +29,13 @@ Saída proposta: `body`, `language`, `tone`, `claims`, `warnings` e metadados de
 
 ## Presets e exemplos
 
-| Tom | Direção | Exemplo em inglês |
-| --- | --- | --- |
-| playful | Humor cotidiano, sem ridicularizar dificuldades financeiras | Your bank balance says “weekend getaway.” Your upcoming bills say “let’s take a walk.” Before you spend, check what that money already has plans for. |
-| serious | Claro e objetivo, sem alarmismo | Your account balance tells you what you have today. It does not tell you what is already needed for upcoming bills. Consider those commitments before deciding what to spend. |
-| gentle | Acolhedor, sem culpa ou pressão | You don’t need to figure out your whole financial future today. Start with the next payment and the bills due before it. One small plan can make the next decision feel clearer. |
-| educational | Uma ideia prática explicada de forma simples | A simple spending check: start with your current balance, subtract upcoming bills and the money you want to keep aside, then consider how long the remainder needs to last. Expected income is not cash received. |
-| bold | Gancho direto e contraste relevante, sem clickbait enganoso | Your balance is a number. It isn’t a spending plan. The better question: how much of it needs to last until your next payment actually arrives? |
+| Tom         | Direção                                                     | Exemplo em inglês                                                                                                                                                                                                 |
+| ----------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| playful     | Humor cotidiano, sem ridicularizar dificuldades financeiras | Your bank balance says “weekend getaway.” Your upcoming bills say “let’s take a walk.” Before you spend, check what that money already has plans for.                                                             |
+| serious     | Claro e objetivo, sem alarmismo                             | Your account balance tells you what you have today. It does not tell you what is already needed for upcoming bills. Consider those commitments before deciding what to spend.                                     |
+| gentle      | Acolhedor, sem culpa ou pressão                             | You don’t need to figure out your whole financial future today. Start with the next payment and the bills due before it. One small plan can make the next decision feel clearer.                                  |
+| educational | Uma ideia prática explicada de forma simples                | A simple spending check: start with your current balance, subtract upcoming bills and the money you want to keep aside, then consider how long the remainder needs to last. Expected income is not cash received. |
+| bold        | Gancho direto e contraste relevante, sem clickbait enganoso | Your balance is a number. It isn’t a spending plan. The better question: how much of it needs to last until your next payment actually arrives?                                                                   |
 
 Tom vale para vocabulário, ritmo, humor e estrutura. A identidade e os limites da marca têm prioridade. Não exigir pergunta, emoji, hashtag ou CTA em todo post; variar quando ajudar o conteúdo.
 
