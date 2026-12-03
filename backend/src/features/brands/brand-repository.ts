@@ -1,17 +1,12 @@
-import { createHash } from 'node:crypto';
+import { contextHash } from './brand-context.ts';
 import { resolve } from 'node:path';
-import { brandContextSchema } from '@postflow/contracts/generation';
-import { brandVersionSchema, type BrandVersion } from '@postflow/contracts/library';
+import { brandContextSchema } from '@postflow/contracts/brands';
+import { brandVersionSchema, type BrandVersion } from '@postflow/contracts/brands';
 import { readJson, writeJsonAtomic } from '../../infrastructure/files/json-file.ts';
 import { readDirectory } from '../../infrastructure/files/directory.ts';
 import { withFileLock } from '../../infrastructure/files/file-lock.ts';
 import { OperationError } from '../../lib/operation-error.ts';
 import { brandDirectory } from './brand-files.ts';
-
-export const contextHash = (context: BrandVersion['context']) =>
-  createHash('sha256')
-    .update(JSON.stringify(brandContextSchema.parse(context)))
-    .digest('hex');
 
 export function brandRepository(stateDir: string) {
   async function get(id: string): Promise<BrandVersion> {

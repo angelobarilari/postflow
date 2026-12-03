@@ -56,3 +56,7 @@ Viabilidade de arte: template determinístico com Sharp 0.35.6 no Node local, se
 - Confirmar canais/contas próprias quando iniciar a fase social; não bloquear criação offline de drafts por falta de OAuth.
 
 Não é necessário resolver preços SaaS, frontend, equipes ou novos canais para começar a fatia de texto.
+
+## Structural ownership correction (2026-12-03)
+
+Apply Spendwise's schema/operation boundary to every workspace, including experiments. Public contracts are organized by domain; private feature/provider/environment validators stay in schemas/ owned by their capability. CLI actions follow the same single-operation module pattern as HTTP routes. Automated AST checks enforce targeted boundaries; no additional architecture dependency or speculative layer is required. Details and validation: [review](./ARCHITECTURE_REVIEW.md).

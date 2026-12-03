@@ -16,3 +16,11 @@ Adapted from Spendwise's PROJECT_CONVENTIONS and MONOREPO_STRUCTURE. These rules
 - Biome lints, Prettier formats; UTF-8/LF through EditorConfig and Git attributes. Changes must pass applicable lint, formatting, types, tests and build.
 - Install with npm ci so prepare activates Husky. Staged lint/format, commit-msg commitlint and pre-push type checks support the Spendwise PR process; CI runs the full gate independently. Use phase/NN-slug for new roadmap phase branches and record N/A checks explicitly in PRs.
 - Preserve existing work, distinguish implemented behavior from plans, and record constraints and evidence with each increment. Never treat a mock response or provider self-report as factual verification.
+
+## Enforced schema and operation boundaries
+
+Public schemas belong to their domain contracts module. Private feature schemas belong to features/<feature>/schemas; provider wire validators to providers/<provider>/schemas; environment validators to config/schemas. Schema modules contain schemas and inferred types, with private schema factories where useful. They do not export operational functions. Operations may call imported parse/safeParse, but must not import runtime Zod to construct validators inline.
+
+Use commands/<action>-<resource>.ts for CLI operations and feature command composers for wiring, following the same responsibility boundary as Spendwise's HTTP routes. Keep shared CLI types/catalog separate from parsing and required-option validation. Separate nontrivial provenance validation from file repositories; leave small private helpers with their operation when cohesive.
+
+Run npm run architecture:check. It is part of check/check:ci and scans production TypeScript in all workspaces. The AST rules reject runtime Zod imports outside schema owners, exported operations in schema modules, platform dependencies in contracts and backend imports from spikes. This is a targeted guard, not a complete dependency graph analyzer or a substitute for review. See [architecture review](./ARCHITECTURE_REVIEW.md).

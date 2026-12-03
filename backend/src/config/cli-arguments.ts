@@ -1,19 +1,6 @@
 import { OperationError } from '../lib/operation-error.ts';
-
-const commands = {
-  help: [],
-  'brands:import': ['--brand', '--file'],
-  'brands:list': [],
-  'brands:show': ['--brand'],
-  generate: ['--brand', '--topic', '--tone', '--language'],
-  'drafts:list': ['--brand'],
-  'drafts:show': ['--brand', '--id'],
-  'drafts:recover': ['--brand', '--generation'],
-} satisfies Record<string, readonly string[]>;
-
-export type Command = keyof typeof commands;
-export type CliContext = { stateDir: string; projectRoot: string };
-export type Options = Record<string, string>;
+import { commands, type Command } from './cli-command-catalog.ts';
+import type { Options } from './cli-types.ts';
 
 export function parseArguments(args: string[]) {
   const rawCommand = args[0] ?? 'help';
@@ -36,10 +23,4 @@ export function parseArguments(args: string[]) {
     options[flag] = value;
   }
   return { command, options };
-}
-
-export function required(options: Options, flag: string) {
-  const value = options[flag];
-  if (!value) throw new OperationError('INVALID_INPUT', `Missing required option ${flag}.`);
-  return value;
 }

@@ -7,12 +7,14 @@ postflow/
   backend/
     src/
       cli.ts                          # Command composition and sanitized output
-      config/                         # Argument validation and operational limits
+      config/                         # CLI catalog/parser, environment loader and limits
+      config/schemas/                 # Private environment validators
       features/
         brands/                       # Context import, versioning and file repository
         contents/                     # Prompt, generate/save/list/read/recovery
         usage/                        # Budget policy, reservations and local lock
-      providers/groq/                 # External HTTP transport only
+      providers/groq/                 # HTTP transport and validated output mapping
+      providers/groq/schemas/         # Wire envelope and derived response JSON Schema
       infrastructure/files/           # Atomic JSON, directory reads and file lock
       lib/operation-error.ts          # Controlled diagnostic codes
     fixtures/                         # Example public/test context, no credentials
@@ -23,9 +25,10 @@ postflow/
       support/                        # Synthetic provider and isolated state
     build.mjs
   packages/contracts/src/
-    generation.ts                     # Brand context and generation schemas/metadata
-    library.ts                        # Versioned local brand/request/draft contracts
-    brands.ts                         # Existing experimental D1 HTTP contracts
+    generation.ts                     # Generation input/output and metadata
+    brands.ts                         # Active brand context/key/version contracts
+    drafts.ts                         # Active draft IDs and saved generation records
+    experimental/brands.ts            # Isolated D1 HTTP contracts
     art.ts                            # Art template input
   spikes/
     text-generation/
@@ -57,7 +60,9 @@ postflow/
   package-lock.json
 ```
 
-Core prompt/provider/usage code and its tests were promoted from the text spike to backend; there is no second copy in experiments. Backend must not depend on spikes. Legacy experiments may consume explicit backend exports. Shared contracts own runtime schemas and inferred types; private parsing stays with its owner.
+Core prompt/provider/usage code and its tests were promoted from the text spike to backend; there is no second copy in experiments. Backend must not depend on spikes. Legacy experiments may consume explicit backend exports. Shared contracts own public runtime schemas and inferred types. Private schemas live under the owning schemas/ directory; operations import validators instead of constructing them. Usage ledgers live in features/usage/schemas; generation checkpoints in features/contents/schemas.
+
+Feature commands/ directories contain one CLI operation per module; brand-commands.ts and draft-commands.ts compose them. Shared CLI types, command catalog and required-option helper have separate owners. Tone descriptions use a typed catalog. Pure context hashing and draft provenance validation do not perform filesystem operations.
 
 Features own behavior; infrastructure owns filesystem/native/runtime details. Entry points stay thin. Add controllers/services/packages only when they have a distinct responsibility; no empty frontend or packages/domain scaffolding.
 
@@ -65,4 +70,4 @@ The local backend has no HTTP endpoints yet. When added, follow the existing con
 
 Generated drafts, checkpoints, usage, art and test state stay under ignored .postflow. Dependencies and dist are ignored. SQLite/D1 adoption and any distant PostgreSQL evaluation remain governed by STORAGE and ROADMAP; a working spike does not advance that gate.
 
-Repository quality lives in .husky (local hooks), .github (CI and Spendwise-derived PR template), commitlint.config.mjs, lint-staged.config.mjs and scripts/quality (dependency-free documentation checks). Tooling tests stay in scripts/tests and are covered by scripts/tsconfig.json. Generated .husky/\_ installers are ignored, not committed.
+Repository quality lives in .husky (local hooks), .github (CI and Spendwise-derived PR template), commitlint.config.mjs, lint-staged.config.mjs and scripts/quality (documentation links and TypeScript AST architecture checks). Tooling tests stay in scripts/tests and are covered by scripts/tsconfig.json. Generated .husky/\_ installers are ignored, not committed.

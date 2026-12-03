@@ -1,11 +1,6 @@
 import { z } from 'zod';
 
-export const brandContextSchema = z.strictObject({
-  name: z.string().trim().min(1).max(100),
-  audience: z.string().trim().min(1).max(500),
-  context: z.string().trim().min(1).max(1500),
-  confirmedProductClaims: z.array(z.string().min(1).max(300)).max(10),
-});
+import { brandContextSchema } from './brands.ts';
 
 export const inputSchema = z.strictObject({
   brand: brandContextSchema,

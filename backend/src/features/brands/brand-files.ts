@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { brandKeySchema } from '@postflow/contracts/library';
+import { brandKeySchema } from '@postflow/contracts/brands';
 import { OperationError } from '../../lib/operation-error.ts';
 
 export function brandDirectory(stateDir: string, id: string) {

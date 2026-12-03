@@ -141,3 +141,12 @@ Baseline de qualidade refinada no mesmo PR: template/processo do Spendwise adapt
 - [ ] Merge do PR de consolidação após autorização e checks verdes do head atual. A aprovação registrada de um commit anterior não substitui o check de uma nova revisão.
 
 Proteção de branches no servidor, matriz Linux, autenticação HTTP e OpenAPI permanecem fora da baseline já comprovada; não tratá-los como habilitados.
+
+### Structural review following Spendwise
+
+- [x] Review production modules in backend, contracts and all spikes; separate schemas from operations and contracts by domain.
+- [x] Isolate experimental D1 contracts and private recovery schemas; organize CLI operations under feature commands/.
+- [x] Add architecture:check to the full CI gate, regression tests and a provider wire compatibility test.
+- [x] Validate the refactor locally with 32 tests and both builds; preserve JSON formats and existing operator state.
+
+Evidence and scope: [architecture review](./ARCHITECTURE_REVIEW.md). This does not complete editing/approval/export or authorize merge of PR #1.

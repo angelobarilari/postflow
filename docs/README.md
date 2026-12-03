@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Estado consolidado: Fases 0/1 concluídas localmente; Fase 2 parcial, com histórico JSON implementado e revisão/aprovação/exportação pendentes. Baseline de qualidade validada com 28 testes. O PR #1 continua aberto, sem merge; roadmap, guia de implementação e qualidade registram evidências e próximos passos.
+Estado consolidado: Fases 0/1 concluídas localmente; Fase 2 parcial, com histórico JSON implementado e revisão/aprovação/exportação pendentes. Baseline de qualidade validada com 32 testes. O PR #1 continua aberto, sem merge; roadmap, guia de implementação e qualidade registram evidências e próximos passos.
 
 ## Produto e sequência
 
@@ -28,6 +28,7 @@ Estado consolidado: Fases 0/1 concluídas localmente; Fase 2 parcial, com histó
 ## Engenharia
 
 - [Workflow](./DEVELOPMENT_WORKFLOW.md)
+- [Structural review against Spendwise](./ARCHITECTURE_REVIEW.md)
 - [Convenções do projeto](./PROJECT_CONVENTIONS.md)
 - [Adoção das ferramentas do Spendwise](./TECHNOLOGY_DECISIONS.md)
 - [Experimento de infraestrutura](../spikes/infrastructure/README.md)

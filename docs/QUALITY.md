@@ -40,3 +40,7 @@ Integração usa SQLite/D1 local no runtime workerd; o gerador usa arquivos JSON
 Na fase social, adicionar state replay, token expirado, 429/Retry-After, timeout após publish, UNKNOWN, pausa, concorrência, mídia expirada e reconciliação. Publicações reais ficam em execução separada, explicitamente autorizada para conta/conteúdo; teste padrão nunca publica.
 
 Na automação, testar timezone, horário ambíguo/inexistente, retomada após falha, prevenção de rajada e computador desligado. Não prometer exactly-once remoto. Não há meta arbitrária global de coverage; priorizar invariantes e efeitos externos.
+
+## Structural refactor verification
+
+The [Spendwise architecture review](./ARCHITECTURE_REVIEW.md) supersedes the test total above: 32 passing tests (19 backend, 3 media, 3 infrastructure and 7 tooling). npm run architecture:check scans 64 production modules using the installed TypeScript AST. Three regression tests cover rejected schema/operation and package boundary violations; one backend test verifies that the derived provider schema preserves the previous request shape. check:ci includes this gate. The earlier 28-test CI is historical evidence; each new head still requires its own remote check.

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inputSchema } from '@postflow/contracts/generation';
 import { generate } from '../../../src/providers/groq/generate.ts';
-import { tones } from '../../../src/features/contents/build-messages.ts';
+import { tones } from '../../../src/features/contents/tone-catalog.ts';
 import { OperationError } from '../../../src/lib/operation-error.ts';
 
 const base = {

@@ -1,7 +1,7 @@
 import { drizzle } from 'drizzle-orm/d1';
 import { and, eq } from 'drizzle-orm';
 import { brands } from '../../infrastructure/database/schema.ts';
-import { brandSchema, type CreateBrand } from '@postflow/contracts/brands';
+import { brandSchema, type CreateBrand } from '@postflow/contracts/experimental/brands';
 
 export function brandRepository(binding: D1Database) {
   const db = drizzle(binding);

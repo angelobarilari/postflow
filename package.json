@@ -29,7 +29,8 @@
     "build": "npm run build --workspace=@postflow/backend && npm run build --workspace=@postflow/infrastructure-spike",
     "test": "npm run test --workspace=@postflow/backend && npm run test --workspace=@postflow/media-template-spike && npm run test:tooling",
     "test:infrastructure": "npm run build && npm run test --workspace=@postflow/infrastructure-spike",
-    "check": "npm run docs:check && npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:infrastructure"
+    "check": "npm run architecture:check && npm run docs:check && npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:infrastructure",
+    "architecture:check": "node --experimental-strip-types scripts/quality/check-architecture.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

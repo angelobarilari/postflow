@@ -6,7 +6,8 @@
     "./generation": "./src/generation.ts",
     "./brands": "./src/brands.ts",
     "./art": "./src/art.ts",
-    "./library": "./src/library.ts"
+    "./drafts": "./src/drafts.ts",
+    "./experimental/brands": "./src/experimental/brands.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { completionEnvelopeSchema, postsResponseJsonSchema } from './schemas/completion.ts';
 import {
   outputSchema,
   generationResultSchema,
@@ -29,26 +29,7 @@ export async function generate(
           json_schema: {
             name: 'social_posts',
             strict: true,
-            schema: {
-              type: 'object',
-              additionalProperties: false,
-              required: ['posts'],
-              properties: {
-                posts: {
-                  type: 'array',
-                  items: {
-                    type: 'object',
-                    additionalProperties: false,
-                    required: ['body', 'claims', 'warnings'],
-                    properties: {
-                      body: { type: 'string' },
-                      claims: { type: 'array', items: { type: 'string' } },
-                      warnings: { type: 'array', items: { type: 'string' } },
-                    },
-                  },
-                },
-              },
-            },
+            schema: postsResponseJsonSchema,
           },
         },
       }),
@@ -74,23 +55,7 @@ export async function generate(
   }
   // Never print a raw provider response: it may echo sensitive inputs.
   try {
-    const envelope = z
-      .object({
-        choices: z
-          .array(
-            z.object({
-              finish_reason: z.string(),
-              message: z.object({ content: z.string().nullable() }),
-            }),
-          )
-          .min(1),
-        usage: z.object({
-          prompt_tokens: z.number().int().nonnegative(),
-          completion_tokens: z.number().int().nonnegative(),
-          total_tokens: z.number().int().nonnegative(),
-        }),
-      })
-      .parse(await response.json());
+    const envelope = completionEnvelopeSchema.parse(await response.json());
     const choice = envelope.choices[0]!;
     if (choice.finish_reason !== 'stop' || !choice.message.content)
       throw new OperationError(

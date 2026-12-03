@@ -1,15 +1,6 @@
-import { z } from 'zod';
+import type { Usage } from './schemas/usage.ts';
 import { MAX_DAILY_REQUESTS, MAX_DAILY_RESERVED_TOKENS } from '../../config/limits.ts';
 import { OperationError } from '../../lib/operation-error.ts';
-
-export const usageSchema = z.strictObject({
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  requests: z.number().int().nonnegative(),
-  tokens: z.number().int().nonnegative(),
-  paused: z.boolean(),
-  lastFailure: z.string().max(64).optional(),
-});
-export type Usage = z.infer<typeof usageSchema>;
 
 // The caller must hold the file lock and persist this result BEFORE making a request.
 export function reserveUsage(saved: Usage | undefined, date: string, tokens: number): Usage {

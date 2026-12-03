@@ -1,11 +1,11 @@
 import { resolve } from 'node:path';
-import { z } from 'zod';
+import { generationIdSchema } from '@postflow/contracts/drafts';
 import {
   generationRequestSchema,
   resultCheckpointSchema,
   type GenerationRequest,
   type ResultCheckpoint,
-} from '@postflow/contracts/library';
+} from './schemas/generation-checkpoint.ts';
 import { readJson, writeJsonAtomic } from '../../infrastructure/files/json-file.ts';
 import { withFileLock } from '../../infrastructure/files/file-lock.ts';
 import { OperationError } from '../../lib/operation-error.ts';
@@ -31,7 +31,7 @@ export function generationCheckpoint(stateDir: string) {
       );
     },
     async recover(brandId: string, id: string) {
-      z.uuid().parse(id);
+      generationIdSchema.parse(id);
       await brandRepository(stateDir).get(brandId);
       return withFileLock(resolve(directory(brandId), `${id}.lock`), async () => {
         const checkpoint = await readJson(

@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
-import { createBrandSchema } from '@postflow/contracts/brands';
+import { createBrandSchema } from '@postflow/contracts/experimental/brands';
 import type { AppEnvironment } from '../../../config/environment.ts';
 import { MAX_BODY_BYTES } from '../../../config/limits.ts';
 import { brandRepository } from '../brand-repository.ts';

@@ -27,3 +27,7 @@ Mesmo job não cria duas revisões finais. Timeout de IA pode consumir cota sem 
 Publicação referencia revisão aprovada imutável e conta autorizada. Persistir container antes do envio final. Estado remoto incerto vira UNKNOWN e exige reconciliação ou revisão operacional.
 
 Cron apenas desperta o dispatcher; estado fica no banco. Usar UTC para instantes e IANA para regras locais. Ao retomar indisponibilidade, expirar ou espaçar posts conforme política, sem rajada automática. Jobs curtos e mídia em adaptador compatível com o runtime.
+
+## Applied responsibility boundaries
+
+The [structural review](./ARCHITECTURE_REVIEW.md) records the implemented boundaries across all workspaces. Public schemas are domain contracts; private validators belong to schemas/ directories. CLI composers wire individual commands; repositories persist data; pure provenance checks have no filesystem work. npm run architecture:check enforces targeted boundaries in the normal delivery gate. See [repository structure](../MONOREPO_STRUCTURE.md) for the concrete layout.

@@ -4,7 +4,7 @@ import {
   generationResultSchema,
   type GenerationResult,
 } from '@postflow/contracts/generation';
-import { generationRequestSchema } from '@postflow/contracts/library';
+import { generationRequestSchema } from './schemas/generation-checkpoint.ts';
 import { brandRepository } from '../brands/brand-repository.ts';
 import { buildMessages } from './build-messages.ts';
 import { withBudget } from '../usage/file-budget.ts';

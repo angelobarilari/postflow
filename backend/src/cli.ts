@@ -1,9 +1,11 @@
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { parseArguments, type Command, type Options } from './config/cli-arguments.ts';
+import { parseArguments } from './config/cli-arguments.ts';
+import type { Command } from './config/cli-command-catalog.ts';
+import type { Options } from './config/cli-types.ts';
 import { brandCommands } from './features/brands/brand-commands.ts';
 import { draftCommands } from './features/contents/draft-commands.ts';
-import { generateCommand } from './features/contents/generate-command.ts';
+import { generateCommand } from './features/contents/commands/generate-drafts.ts';
 import { OperationError } from './lib/operation-error.ts';
 
 async function main() {

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { reserveUsage, usageSchema } from '../../../src/features/usage/reserve-usage.ts';
+import { reserveUsage } from '../../../src/features/usage/reserve-usage.ts';
+import { usageSchema } from '../../../src/features/usage/schemas/usage.ts';
 
 test('budget blocks request cap, token overflow and pause before another request', () => {
   const day = '2026-12-03';

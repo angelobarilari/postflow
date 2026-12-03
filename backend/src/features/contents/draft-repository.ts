@@ -1,34 +1,22 @@
 import { resolve } from 'node:path';
-import { z } from 'zod';
-import { generationRecordSchema, type GenerationRecord } from '@postflow/contracts/library';
+import { generationIdSchema, draftIdSchema } from '@postflow/contracts/drafts';
+import { generationRecordSchema, type GenerationRecord } from '@postflow/contracts/drafts';
 import { readJson, writeJsonAtomic } from '../../infrastructure/files/json-file.ts';
 import { readDirectory } from '../../infrastructure/files/directory.ts';
 import { brandDirectory } from '../brands/brand-files.ts';
-import { brandRepository, contextHash } from '../brands/brand-repository.ts';
+import { brandRepository } from '../brands/brand-repository.ts';
+import { validateDraftRecord } from './draft-validation.ts';
 import { OperationError } from '../../lib/operation-error.ts';
 
 export function draftRepository(stateDir: string) {
   const directory = (brandId: string) => resolve(brandDirectory(stateDir, brandId), 'generations');
-  function validate(record: GenerationRecord, brandId: string, id: string) {
-    if (
-      record.id !== id ||
-      record.brand.id !== brandId ||
-      record.brand.sha256 !== contextHash(record.brand.context) ||
-      contextHash(record.input.brand) !== record.brand.sha256 ||
-      record.metadata.language !== record.input.language ||
-      record.metadata.tone !== record.input.tone ||
-      new Set(record.drafts.map((draft) => draft.id)).size !== 3
-    )
-      throw new OperationError('LOCAL_DATA_INVALID', 'Draft provenance is inconsistent.');
-    return record;
-  }
   async function getGeneration(brandId: string, id: string) {
-    z.uuid().parse(id);
+    generationIdSchema.parse(id);
     const record = await readJson(
       resolve(directory(brandId), `${id}.json`),
       generationRecordSchema,
     );
-    return record ? validate(record, brandId, id) : undefined;
+    return record ? validateDraftRecord(record, brandId, id) : undefined;
   }
   async function listGenerations(brandId: string) {
     await brandRepository(stateDir).get(brandId);
@@ -38,7 +26,7 @@ export function draftRepository(stateDir: string) {
     const records = await Promise.all(
       entries.map(async (entry) => {
         const id = entry.name.slice(0, -5);
-        if (!entry.isFile() || !z.uuid().safeParse(id).success)
+        if (!entry.isFile() || !generationIdSchema.safeParse(id).success)
           throw new OperationError('LOCAL_DATA_INVALID', 'Unexpected history file.');
         const record = await getGeneration(brandId, id);
         if (!record) throw new OperationError('LOCAL_DATA_INVALID', 'History record disappeared.');
@@ -54,7 +42,7 @@ export function draftRepository(stateDir: string) {
     getGeneration,
     async save(raw: GenerationRecord) {
       const record = generationRecordSchema.parse(raw);
-      validate(record, record.brand.id, record.id);
+      validateDraftRecord(record, record.brand.id, record.id);
       const existing = await getGeneration(record.brand.id, record.id);
       if (existing) {
         if (JSON.stringify(existing) !== JSON.stringify(record))
@@ -82,7 +70,7 @@ export function draftRepository(stateDir: string) {
       );
     },
     async get(brandId: string, id: string) {
-      z.uuid().parse(id);
+      draftIdSchema.parse(id);
       for (const generation of await listGenerations(brandId)) {
         const draft = generation.drafts.find((draft) => draft.id === id);
         if (draft)

@@ -1,6 +1,7 @@
 import { mkdir, open, readFile, unlink } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { reserveUsage, usageSchema, type Usage } from './reserve-usage.ts';
+import { reserveUsage } from './reserve-usage.ts';
+import { usageSchema, type Usage } from './schemas/usage.ts';
 import { OperationError } from '../../lib/operation-error.ts';
 import { writeJsonAtomic } from '../../infrastructure/files/json-file.ts';
 

@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { brandIdSchema } from '@postflow/contracts/brands';
+import { brandIdSchema } from '@postflow/contracts/experimental/brands';
 import type { AppEnvironment } from '../../../config/environment.ts';
 import { brandRepository } from '../brand-repository.ts';
 
