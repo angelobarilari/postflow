@@ -31,3 +31,7 @@ Cron apenas desperta o dispatcher; estado fica no banco. Usar UTC para instantes
 ## Applied responsibility boundaries
 
 The [structural review](./ARCHITECTURE_REVIEW.md) records the implemented boundaries across all workspaces. Public schemas are domain contracts; private validators belong to schemas/ directories. CLI composers wire individual commands; repositories persist data; pure provenance checks have no filesystem work. npm run architecture:check enforces targeted boundaries in the normal delivery gate. See [repository structure](../MONOREPO_STRUCTURE.md) for the concrete layout.
+
+## Adopted implementation pattern
+
+The active implementation follows the [project design pattern](./DESIGN_PATTERN.md): feature-oriented modular monolith with pure rules/mappings, coordinating operations, repositories and external adapters. Proposed HTTP/jobs/social flows above remain future scope. Concrete current code does not require a port/interface for each repository or a separate domain package. Apply the same boundaries to all workspaces and tooling.

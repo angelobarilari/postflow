@@ -11,6 +11,7 @@ import { withFileLock } from '../../infrastructure/files/file-lock.ts';
 import { OperationError } from '../../lib/operation-error.ts';
 import { brandDirectory } from '../brands/brand-files.ts';
 import { draftRepository } from './draft-repository.ts';
+import { materializeCheckpoint } from './checkpoint-mapping.ts';
 import { brandRepository } from '../brands/brand-repository.ts';
 
 export function generationCheckpoint(stateDir: string) {
@@ -43,22 +44,7 @@ export function generationCheckpoint(stateDir: string) {
             'CHECKPOINT_NOT_FOUND',
             'No saved response; do not repeat an uncertain provider request.',
           );
-        const { request, result } = checkpoint;
-        if (request.id !== id || request.brand.id !== brandId)
-          throw new OperationError('LOCAL_DATA_INVALID', 'Invalid response checkpoint.');
-        const record = {
-          schemaVersion: 1 as const,
-          id,
-          brand: request.brand,
-          input: request.input,
-          metadata: result.metadata,
-          drafts: result.posts.map((post, index) => ({
-            ...post,
-            id: request.draftIds[index]!,
-            revision: 1 as const,
-            status: 'DRAFT' as const,
-          })),
-        };
+        const record = materializeCheckpoint(checkpoint, brandId, id);
         return draftRepository(stateDir).save(record);
       });
     },

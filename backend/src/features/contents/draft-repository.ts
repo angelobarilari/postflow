@@ -6,6 +6,7 @@ import { readDirectory } from '../../infrastructure/files/directory.ts';
 import { brandDirectory } from '../brands/brand-files.ts';
 import { brandRepository } from '../brands/brand-repository.ts';
 import { validateDraftRecord } from './draft-validation.ts';
+import { draftDetails, draftSummaries } from './draft-mapping.ts';
 import { OperationError } from '../../lib/operation-error.ts';
 
 export function draftRepository(stateDir: string) {
@@ -53,34 +54,13 @@ export function draftRepository(stateDir: string) {
       return record;
     },
     async list(brandId: string) {
-      return (await listGenerations(brandId)).flatMap((record) =>
-        record.drafts.map((draft) => ({
-          id: draft.id,
-          generationId: record.id,
-          brandId,
-          brandVersion: record.brand.version,
-          revision: draft.revision,
-          status: draft.status,
-          language: record.input.language,
-          tone: record.input.tone,
-          topic: record.input.topic,
-          createdAt: record.metadata.createdAt,
-          preview: Array.from(draft.body).slice(0, 90).join(''),
-        })),
-      );
+      return (await listGenerations(brandId)).flatMap(draftSummaries);
     },
     async get(brandId: string, id: string) {
       draftIdSchema.parse(id);
       for (const generation of await listGenerations(brandId)) {
         const draft = generation.drafts.find((draft) => draft.id === id);
-        if (draft)
-          return {
-            ...draft,
-            generationId: generation.id,
-            brand: generation.brand,
-            input: generation.input,
-            metadata: generation.metadata,
-          };
+        if (draft) return draftDetails(generation, draft);
       }
       throw new OperationError('DRAFT_NOT_FOUND', 'Draft not found in this brand.');
     },

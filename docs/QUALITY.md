@@ -48,3 +48,7 @@ The [Spendwise architecture review](./ARCHITECTURE_REVIEW.md) supersedes the tes
 ## Function responsibility follow-up
 
 Current suite: 34 tests (19 backend, 3 media, 3 infrastructure, 9 tooling). Two new architecture tests verify exact ordered diagnostics with normalized file names, multiple exported function values and allowed private/type declarations. Existing provider, Markdown and recovery tests cover the extracted responsibilities. See [review follow-up](./ARCHITECTURE_REVIEW.md#function-responsibility-follow-up). Function cohesion is a code-review criterion, not a property claimed by the AST gate.
+
+## Project-wide pattern adoption verification
+
+The full check:ci gate passed after applying the adopted design pattern: 67 production modules scanned, 32 Markdown files checked, lint/import spacing/formatting/types, both builds and the existing 34 behavior tests. An additional synthetic export smoke verified exact Markdown/JSON content and PNG/JPEG file paths, byte counts, SHA-256 hashes, elapsed time and runtime/review metadata. No provider call or existing operator-state change was needed. See [pattern](./DESIGN_PATTERN.md) and [review](./ARCHITECTURE_REVIEW.md#project-wide-pattern-adoption).

@@ -45,3 +45,15 @@ Reviewed branching/traversal in production backend, contracts, all three spikes 
 Other option parsers, repository traversals, middleware guards and media composition retain cohesive local checks. Usage reservation/pause/lock release remains one lifecycle so extraction cannot move effects outside the lock. No helpers were extracted solely to reduce if counts, and no extra layers/dependencies were added.
 
 Two additional architecture regression tests cover exact diagnostic ordering/path normalization and multiple exported function values versus private declarations/types. Current verification is recorded in QUALITY. The new convention and PR checklist require review of function cohesion; the AST gate remains a targeted architecture check.
+
+## Project-wide pattern adoption
+
+The [design pattern](./DESIGN_PATTERN.md) is now an explicit repository-wide implementation rule, referenced from conventions, architecture and the AI project guide. Reviewed the remaining source responsibilities against it and applied these corrections:
+
+- Brand repositories delegate snapshot creation and provenance validation to brand-version.ts; time is obtained by the caller.
+- Draft repositories delegate query projections to draft-mapping.ts; checkpoint recovery delegates identity checks and materialization to checkpoint-mapping.ts.
+- Budget coordination delegates ledger loading/validation to a private reader called inside the original lock; pause failure/lock-retention semantics remain together.
+- The legacy text input adapter delegates argument parsing to a private parser. Text and image export adapters delegate Markdown/metadata construction to private builders; file writes remain in the adapter.
+- Existing infrastructure middleware/routes, SQL CRUD, native raster adapter, schema modules, CLI composition and quality tooling retain their explicit owners. Small cohesive checks remain with their operation.
+
+Production-module count is now 67 (three responsibility modules added). No new dependencies, public CLI commands, schema format, storage migration or live provider calls were introduced. Existing behavior tests and artifact export smoke checks validate compatibility; details in QUALITY.

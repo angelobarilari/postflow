@@ -18,6 +18,7 @@ Estado consolidado: Fases 0/1 concluídas localmente; Fase 2 parcial, com histó
 ## Projeto técnico
 
 - [Stack e decisões tecnológicas](./TECH_STACK.md)
+- [Project design pattern](./DESIGN_PATTERN.md)
 - [Arquitetura](./ARCHITECTURE.md)
 - [Estrutura proposta](../MONOREPO_STRUCTURE.md)
 - [Modelo de dados](./DATA_MODEL.md)

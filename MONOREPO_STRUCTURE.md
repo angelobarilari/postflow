@@ -71,3 +71,5 @@ The local backend has no HTTP endpoints yet. When added, follow the existing con
 Generated drafts, checkpoints, usage, art and test state stay under ignored .postflow. Dependencies and dist are ignored. SQLite/D1 adoption and any distant PostgreSQL evaluation remain governed by STORAGE and ROADMAP; a working spike does not advance that gate.
 
 Repository quality lives in .husky (local hooks), .github (CI and Spendwise-derived PR template), commitlint.config.mjs, lint-staged.config.mjs and scripts/quality (documentation links and TypeScript AST architecture checks). Tooling tests stay in scripts/tests and are covered by scripts/tsconfig.json. Generated .husky/\_ installers are ignored, not committed.
+
+The project-wide [design pattern](./docs/DESIGN_PATTERN.md) governs these owners. Pure brand snapshot creation/validation lives in features/brands/brand-version.ts. Draft query projections and checkpoint materialization live in contents/draft-mapping.ts and checkpoint-mapping.ts; repository/recovery modules coordinate their IO. Single-use ledger readers, legacy argument parsing and export-content builders remain private helpers beside their adapter.

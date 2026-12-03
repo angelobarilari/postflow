@@ -20,16 +20,7 @@ export async function withBudget<T>(
   try {
     const path = resolve(stateDir, 'usage.json');
     const date = new Date().toISOString().slice(0, 10);
-    let saved: Usage | undefined;
-    try {
-      saved = usageSchema.parse(JSON.parse(await readFile(path, 'utf8')));
-    } catch (error) {
-      if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT'))
-        throw new OperationError(
-          'LOCAL_USAGE_INVALID',
-          'Usage ledger unreadable; generation blocked.',
-        );
-    }
+    const saved = await readUsageLedger(path);
     const ledger = reserveUsage(saved, date, reserved);
     await writeJsonAtomic(path, ledger, 'replace');
     try {
@@ -57,5 +48,17 @@ export async function withBudget<T>(
   } finally {
     await lock.close();
     if (!retainLock) await unlink(lockPath);
+  }
+}
+
+async function readUsageLedger(path: string): Promise<Usage | undefined> {
+  try {
+    return usageSchema.parse(JSON.parse(await readFile(path, 'utf8')));
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT'))
+      throw new OperationError(
+        'LOCAL_USAGE_INVALID',
+        'Usage ledger unreadable; generation blocked.',
+      );
   }
 }

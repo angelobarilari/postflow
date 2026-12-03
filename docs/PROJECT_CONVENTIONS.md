@@ -34,3 +34,7 @@ Keep traversal/orchestration at one level of abstraction. When a loop or operati
 Small single-use helpers stay private in the same module. Create a separate module only when it has a distinct owner or reuse requirement. A cohesive option parser, repository traversal or lock lifecycle may retain its local checks; multiple if statements or nesting alone do not justify splitting it. Preserve diagnostic paths/order, exception boundaries, locking, side effects and public behavior when extracting helpers.
 
 This is a required code-review criterion across backend, contracts, spikes and tooling. Reviewers should request corrections when traversal mixes unrelated rule families or pure analysis with file/network effects. The PR checklist records the review; architecture:check enforces its specific schema/import rules and does not automatically prove function cohesion. Avoid arbitrary line/branch limits as a substitute for this review.
+
+## Project-wide pattern
+
+The adopted [design pattern](./DESIGN_PATTERN.md) is mandatory across the repository: feature-oriented modules, functional core/imperative shell, repositories for persistence and adapters for external effects. New code and changes to existing code must use these responsibility boundaries. Apply the cohesive-function rules above to all features, experiments, tooling and test support; use the concrete examples in the design guide rather than adding speculative layers.

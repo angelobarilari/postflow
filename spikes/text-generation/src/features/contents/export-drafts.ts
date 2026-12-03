@@ -13,9 +13,10 @@ export async function exportDrafts(
   const jsonPath = resolve(outputDir, `${stem}.json`);
   const markdownPath = resolve(outputDir, `${stem}.md`);
   await writeFile(jsonPath, JSON.stringify(result, null, 2));
-  await writeFile(
-    markdownPath,
-    `# ${input.brand.name} — ${input.tone}\n\nHuman review required. Language: ${input.language}.\n\n${result.posts.map((post, i) => `## Suggestion ${i + 1}\n\n${post.body}\n\nClaims (self-reported): ${JSON.stringify(post.claims)}\n\nWarnings: ${JSON.stringify(post.warnings)}`).join('\n\n')}\n`,
-  );
+  await writeFile(markdownPath, draftMarkdown(input, result));
   return { jsonPath, markdownPath };
+}
+
+function draftMarkdown(input: GenerationInput, result: GeneratedPosts): string {
+  return `# ${input.brand.name} — ${input.tone}\n\nHuman review required. Language: ${input.language}.\n\n${result.posts.map((post, i) => `## Suggestion ${i + 1}\n\n${post.body}\n\nClaims (self-reported): ${JSON.stringify(post.claims)}\n\nWarnings: ${JSON.stringify(post.warnings)}`).join('\n\n')}\n`;
 }

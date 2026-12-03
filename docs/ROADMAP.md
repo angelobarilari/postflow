@@ -158,3 +158,11 @@ Evidence and scope: [architecture review](./ARCHITECTURE_REVIEW.md). This does n
 - [x] Add diagnostic-preservation regression coverage and require cohesive-function review in conventions and PR template.
 
 This refactor preserves the functional Phase 2 scope. Details: [review follow-up](./ARCHITECTURE_REVIEW.md#function-responsibility-follow-up).
+
+### Project-wide pattern adoption
+
+- [x] Adopt and document the feature-oriented modular monolith with functional core/imperative shell for every workspace and tooling.
+- [x] Separate remaining brand/draft/checkpoint transformations, ledger reading, legacy parsing and export content construction from coordinating IO.
+- [x] Reference the pattern from architecture, conventions, concrete structure and the AI project guide; preserve current storage and Phase 2 scope.
+
+Details: [design pattern](./DESIGN_PATTERN.md) and [review](./ARCHITECTURE_REVIEW.md#project-wide-pattern-adoption).

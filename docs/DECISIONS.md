@@ -60,3 +60,7 @@ Não é necessário resolver preços SaaS, frontend, equipes ou novos canais par
 ## Structural ownership correction (2026-12-03)
 
 Apply Spendwise's schema/operation boundary to every workspace, including experiments. Public contracts are organized by domain; private feature/provider/environment validators stay in schemas/ owned by their capability. CLI actions follow the same single-operation module pattern as HTTP routes. Automated AST checks enforce targeted boundaries; no additional architecture dependency or speculative layer is required. Details and validation: [review](./ARCHITECTURE_REVIEW.md).
+
+## Adopt a project-wide implementation pattern
+
+Adopt the feature-oriented modular monolith with functional core/imperative shell described in [DESIGN_PATTERN](./DESIGN_PATTERN.md). Apply it consistently to production features, experiments, scripts and test support. Rules, transformations, coordination and external effects have explicit owners; existing small cohesive operations need no speculative service/interface layers. Preserve current JSON storage, locks, provider limits and roadmap scope.

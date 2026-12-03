@@ -1,4 +1,5 @@
 import { contextHash } from './brand-context.ts';
+import { createBrandVersion, validateBrandVersion } from './brand-version.ts';
 import { resolve } from 'node:path';
 import { brandContextSchema } from '@postflow/contracts/brands';
 import { brandVersionSchema, type BrandVersion } from '@postflow/contracts/brands';
@@ -22,14 +23,7 @@ export function brandRepository(stateDir: string) {
     });
     const version = Math.max(...versions);
     const record = await readJson(resolve(directory, `${version}.json`), brandVersionSchema);
-    if (
-      !record ||
-      record.id !== id ||
-      record.version !== version ||
-      record.sha256 !== contextHash(record.context)
-    )
-      throw new OperationError('LOCAL_DATA_INVALID', 'Brand snapshot is inconsistent.');
-    return record;
+    return validateBrandVersion(record, id, version);
   }
   return {
     get,
@@ -44,14 +38,7 @@ export function brandRepository(stateDir: string) {
         }
         const sha256 = contextHash(context);
         if (previous?.sha256 === sha256) return previous;
-        const record = brandVersionSchema.parse({
-          schemaVersion: 1,
-          id,
-          version: (previous?.version ?? 0) + 1,
-          context,
-          sha256,
-          createdAt: new Date().toISOString(),
-        });
+        const record = createBrandVersion(id, context, previous, sha256, new Date().toISOString());
         await writeJsonAtomic(
           resolve(brandDirectory(stateDir, id), 'versions', `${record.version}.json`),
           record,
