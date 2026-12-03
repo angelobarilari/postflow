@@ -22,4 +22,6 @@ O usuário reafirmou que commits e workflow devem fazer parte das entregas. Até
 
 A recuperação registra um commit de consolidação do estado implementado e validado e um commit de CI/workflow, reunidos em um PR para develop. Não representa uma sequência de PRs por fase que não aconteceu. Depois dessa recuperação, cada incremento deve seguir commits/checks/PR antes de continuar ao próximo.
 
+Registro: [PR #1](https://github.com/angelobarilari/postflow/pull/1), branch feat/phase-02-local-drafts → develop. Commits iniciais da recuperação: `5081893` e `719bb34`. Main e develop não receberam merge dessa entrega; consultar o PR para o status atual da CI/revisão.
+
 Commits, push e PR fazem parte das entregas de implementação autorizadas pelo usuário sob esse fluxo; não precisam de nova confirmação por operação. Uma pergunta somente explicativa não autoriza alterações. Este fluxo não autoriza merge, release, deploy ou publicação social sem o escopo correspondente.
