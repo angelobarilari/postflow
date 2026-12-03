@@ -1,5 +1,13 @@
 # Qualidade e cenários de teste
 
+## Current Phase 2 completion evidence
+
+The local text workflow is complete: immutable revisions, optimistic concurrency, revision-bound approval and selected JSON/Markdown export. Current suite: **42 tests** (27 backend, 3 media, 3 infrastructure, 9 tooling). Eight integration tests add review/restart/provenance, concurrent edit and edit/approval races, historical approval/export, brand scoping, invalid selectors/content, corrupt chains/approvals, failed export and CLI command composition. Recovery after an edit preserves later revisions.
+
+The compiled CLI was separately exercised in isolated state: edit, selected show, approve, history, export and list, with provider credentials removed. No IA call was made; the operator's usage file fingerprint was unchanged. Full-gate evidence for the clean staged snapshot and remote head is recorded in the delivery PR.
+
+Approval is an explicit local operator decision, not verified HTTP identity or automatic factual validation. Earlier test totals and PR states below are historical milestones; they do not supersede this completion state.
+
 O backend local usa node:test e TypeScript estrito; comandos e limites no [README do backend](../backend/README.md). Arte e infraestrutura têm experimentos separados. Verificações documentais não contam como validação de runtime ou provider.
 
 ## Checks por incremento de código
@@ -14,7 +22,7 @@ As contagens anteriores de 15 testes (viabilidade) e 24 testes (primeira fatia f
 
 Primeira fatia da Fase 2 acrescenta testes de versão de marca, gravação imutável concorrente, preservação de registros após serialização interrompida, corrupção explícita, metadados obrigatórios, histórico por marca, recuperação idempotente sem nova chamada e bloqueio quando nem a pausa pode ser persistida. A CLI foi usada para importar/listar Spendwise; o build também executou brands:list. O fluxo de geração/histórico foi validado com provider sintético, sem nova chamada real nem reset do consumo existente.
 
-Edição, aprovação, exportação dedicada, segurança HTTP, integração texto/arte, Linux/cloud e publicação continuam fora dessa evidência. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) está aberto, sem merge; cada novo head precisa de sua própria CI aprovada. Checks verdes não comprovam proteção de branches configurada no servidor.
+Naquele marco, edição/aprovação/exportação ainda não existiam; a conclusão da Fase 2 acima registra os testes atuais. Segurança HTTP, integração texto/arte, Linux/cloud e publicação continuam futuras. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi posteriormente integrado em develop; cada novo head precisa de sua própria CI aprovada. Checks verdes não comprovam proteção de branches configurada no servidor.
 
 Instalação reproduzível por lockfile, lint, formatação, typecheck, testes relevantes e build do pacote alterado. Configurar comandos reais na fundação; não documentar scripts inexistentes como executados. Testes comuns determinísticos, com rede externa bloqueada e dados sintéticos.
 

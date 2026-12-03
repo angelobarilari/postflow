@@ -4,9 +4,15 @@ Modelo alvo para a API futura. O gerador atual guarda JSON; o experimento de inf
 
 ## Modelo local já implementado
 
-O backend local usa `packages/contracts/src/library.ts`: marca identificada por slug validado, versões numéricas imutáveis com contexto/hash/data; request UUID com input/snapshot e IDs pré-atribuídos dos três drafts; checkpoint da resposta; geração UUID com três drafts UUID em revisão 1/status DRAFT e metadados do provider. Timestamps UTC ISO. Snapshot preserva o contexto original mesmo após atualizar a marca.
+Contratos públicos em packages/contracts/src/brands.ts, generation.ts e drafts.ts. Schemas privados de checkpoints e revisões em backend/src/features/contents/schemas. Marca por slug, versões numéricas imutáveis e contexto/hash/data. Requests e gerações usam UUID, com três drafts por geração e metadados originais preservados.
 
-Esse modelo não implementa as tabelas SaaS abaixo, autenticação entre usuários, edição/aprovação ou migração dos arquivos antigos. O agrupamento de três drafts em um JSON permite publicar um registro completo por gravação, sem banco. Arquivos inválidos falham explicitamente, sem histórico vazio fictício.
+A geração JSON original conserva revisão 1/status DRAFT. Revisões 2+ são arquivos append-only por draft: corpo, claims, warnings, IDs de origem, número, data, hash do conteúdo e hash da revisão anterior. A revisão 1 é derivada da geração original, sem migração. Leitura valida sequência, identidade e hashes; JSON corrompido não vira histórico vazio.
+
+Aprovações são arquivos separados por revisão, com IDs, hash e approvedAt. Só a revisão atual pode receber uma nova aprovação; repetição retorna a aprovação existente. Uma edição cria novo DRAFT sem herdar aprovação. Aprovações de versões anteriores continuam consultáveis e exportáveis, sem autorizar publicação ou tornar a revisão atual aprovada.
+
+Edição exige expectedRevision e compartilha lock por draft com aprovação. Leitores observam snapshots append-only, lendo a lista de aprovações antes da lista de revisões. Exportações publicam um diretório completo com draft.json e draft.md, incluindo revisão explícita, snapshot original, metadados e aprovação; requiresHumanReview é verdadeiro para DRAFT.
+
+Este modelo não implementa as tabelas SaaS abaixo, atores HTTP ou migração dos arquivos antigos. Um operador local confiável; hashes detectam inconsistências acidentais, não constituem assinatura contra quem pode reescrever os arquivos.
 
 ## Primeiro corte
 

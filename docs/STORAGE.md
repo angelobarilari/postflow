@@ -38,3 +38,9 @@ Validated locally in workerd: SQLite migrations, Drizzle CRUD, cross-workspace a
 Before adopting D1 in production: confirm actual account limits, costs, region/data handling, backup/restore, migrations, pagination, and measured workload. Migrating to PostgreSQL later would require reviewed schema/queries/data migration and tests; no transparent switch is promised.
 
 Sources consulted: [SQLite use cases](https://www.sqlite.org/whentouse.html), [D1 overview](https://developers.cloudflare.com/d1/), [D1 batch API](https://developers.cloudflare.com/d1/worker-api/d1-database/).
+
+## Completed Phase 2 review storage
+
+Original generation JSON remains immutable. Per-draft revisions 2+ are exclusive-created under drafts/<id>/revisions/<number>.json; revision 1 is read from the original generation. Approvals use drafts/<id>/approvals/<number>.json and bind content hashes. Edit/approve share a draft.lock; stale expectedRevision fails rather than overwriting. These operations never touch provider usage.
+
+Historical reads validate contiguous revision numbers, source identities and content/parent hashes. Approvals are enumerated before revisions so observed approvals cannot reference a concurrently unobserved append. Temporary incomplete files are ignored; corrupt committed files fail explicitly. Export builds draft.json/draft.md in a hidden staging directory and renames the complete bundle into exports/. Interrupted staging may remain and must not be treated as a completed export. This preserves normal-operation completeness, not a guarantee against all power-loss/filesystem failures. No silent migration of original spike exports or database adoption.

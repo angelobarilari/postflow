@@ -38,3 +38,7 @@ This is a required code-review criterion across backend, contracts, spikes and t
 ## Project-wide pattern
 
 The adopted [design pattern](./DESIGN_PATTERN.md) is mandatory across the repository: feature-oriented modules, functional core/imperative shell, repositories for persistence and adapters for external effects. New code and changes to existing code must use these responsibility boundaries. Apply the cohesive-function rules above to all features, experiments, tooling and test support; use the concrete examples in the design guide rather than adding speculative layers.
+
+## Local revision integrity
+
+Original generation records and committed revisions are immutable. Edits require expectedRevision under the same per-draft lock used for approval. Approval must bind the current revision number and content hash; new edits never inherit approval. Explicitly selected historical exports preserve their own review state. Keep pure revision/provenance rules separate from JSON coordination and artifact writes; retain source context/provider metadata and the existing generation budget. Review/export operations must not invoke the provider or silently migrate old experiment files.
