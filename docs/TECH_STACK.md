@@ -4,7 +4,7 @@ Current engineering baseline follows Spendwise where applicable; it does not cop
 
 | Area                         | Current direction                             | Evidence / boundary                                                                                               |
 | ---------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Language                     | Strict TypeScript, ESM, Node 22               | Both experiments typechecked                                                                                      |
+| Language                     | Strict TypeScript, ESM, Node 22               | Backend, experiments and quality scripts typechecked                                                              |
 | Workspace                    | npm workspaces, one root lockfile             | Same package-manager model as Spendwise; replaces the initial pnpm proposal                                       |
 | Contracts                    | Zod 4 in packages/contracts                   | Shared input/output schemas; production OpenAPI still pending                                                     |
 | Text                         | Groq Free, fixed gpt-oss-120b                 | Real draft generation tested; no paid fallback                                                                    |
@@ -19,4 +19,6 @@ Current engineering baseline follows Spendwise where applicable; it does not cop
 
 Continue JSON for the next local increments while sufficient. PostgreSQL/Supabase/Hyperdrive are not current requirements and are not the planned next migration: reassess only in distant expansion with demonstrated need. An interface alone does not justify changing databases. Runtime Node with local SQLite remains a later alternative to D1 if hosting direction changes. The difference between JSON, SQLite and D1 is recorded in STORAGE.
 
-No React, Mantine, Zustand, interface localization framework, browser E2E framework or microservices are installed. Production foundation, generated OpenAPI, CI, cloud limits and billing remain future work.
+CI is implemented and validated: clean installation, commit/title checks and the 28-test aggregate gate. Husky is active for local commits/pushes; CI sets HUSKY=0 and runs the checks independently. See DEVELOPMENT_WORKFLOW and QUALITY for evidence and remaining server-side protection limits.
+
+No React, Mantine, Zustand, interface localization framework, browser E2E framework or microservices are installed. HTTP/API authentication, generated OpenAPI, production provisioning, cloud limits and billing validation remain future work. The local CLI foundation exists; it is not a deployed service.

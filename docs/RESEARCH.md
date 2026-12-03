@@ -19,6 +19,8 @@ Viabilidade de texto e template local concluída: [media-template](../spikes/med
 
 Fase 2, primeira fatia: [backend local](../backend/README.md) implementa contexto versionado e histórico JSON. Testes com provider sintético validam gerar/salvar/listar/consultar, origem preservada após atualização da marca e recuperação de resposta salva sem nova chamada. Importação e listagem pela CLI executadas com contexto educativo Spendwise. Nenhuma nova chamada real, migração do histórico antigo ou mudança no ledger de consumo do usuário foi realizada.
 
+Baseline de qualidade validada localmente e em runner limpo do GitHub: [CI do commit 26f7f50](https://github.com/angelobarilari/postflow/actions/runs/47097137282). Passaram instalação, commitlint do range/título e o gate com 28 testes. Hooks de commit/push foram executados localmente. Essa evidência não inclui proteção de branches, Linux, deploy ou publicação; veja TECHNOLOGY_DECISIONS para adoções e adiamentos.
+
 ## Referências a verificar no momento do spike
 
 - [Workers: limites](https://developers.cloudflare.com/workers/platform/limits/)

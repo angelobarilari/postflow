@@ -1,8 +1,8 @@
 # Guia de implementação
 
-Leia brief → decisões → regras editoriais → roadmap → arquitetura e contratos → qualidade. A primeira tarefa de código é um spike de texto; não construir o monorepo inteiro antes de validar a dependência externa.
+Leia brief → decisões → regras editoriais → roadmap → arquitetura e contratos → qualidade. Os spikes de texto/arte e a primeira fatia do backend local já existem. Retome pelo roadmap e pelo README do backend, sem reconstruir a fase de viabilidade nem iniciar banco/interface antecipadamente.
 
-## Primeira fatia concreta
+## Histórico da primeira fatia de viabilidade
 
 Entrada: contexto sintético ou confirmado, plataforma Threads, tema, objetivo e idioma. Saída: draft estruturado com texto, fatos usados, avisos, provider/modelo e versões de prompt/marca. Persistência e API entram na fase 2.
 
@@ -25,6 +25,12 @@ A primeira fatia funcional foi implementada em backend: importar contexto versio
 Próxima fatia: edição com nova revisão, conflito de edição, aprovação vinculada à revisão e exportação dedicada. Autenticação administrativa HTTP só entra se a API for exposta. Não ativar o banco do spike para essas melhorias locais; manter o orçamento e as pausas existentes.
 
 SQLite é avaliado mais adiante, no gate de persistência do roadmap ou quando houver limitação comprovada dos arquivos. PostgreSQL é uma alternativa distante, somente com necessidade demonstrada; criar interface não exige sua adoção. Schema completo, jobs duráveis, OpenAPI e idempotência HTTP entram conforme a fase que os exigir, não como pré-requisito de toda melhoria do gerador.
+
+## Retomada e entrega
+
+A baseline de ferramentas do Spendwise foi aplicada: prepare/Husky, lint-staged, commitlint, Biome/Prettier, scripts tipados, links Markdown e CI. Instalar com npm ci, manter Conventional Commits e preencher o template de PR com itens aplicáveis/N/A. `npm run check` é o gate local; `npm run check:ci` é o equivalente remoto.
+
+O [PR #1](https://github.com/angelobarilari/postflow/pull/1) continua aberto para develop, com [CI aprovada no commit 26f7f50](https://github.com/angelobarilari/postflow/actions/runs/47097137282). Isso registra a entrega e não significa merge. Nova revisão deve ter seu próprio check verde. A próxima fatia é revisão/aprovação/exportação dos drafts, não outra migração de estrutura ou stack.
 
 ## Como adaptar Spendwise
 

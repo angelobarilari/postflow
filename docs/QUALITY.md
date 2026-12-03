@@ -4,19 +4,23 @@ O backend local usa node:test e TypeScript estrito; comandos e limites no [READM
 
 ## Checks por incremento de código
 
-The quality baseline follows Spendwise: Husky installs via npm prepare, lint-staged checks staged files, commitlint validates commit messages and PR titles, Biome lints, and Prettier checks formatting. `npm run docs:check` validates local Markdown links without an external service; `npm run check:ci` is the CI entry point. Scripts and tests for this tooling are typechecked. Hooks provide local feedback; CI independently runs the full gate with HUSKY=0.
+A baseline segue o Spendwise: Husky instalado via prepare, lint-staged nos arquivos staged, commitlint nas mensagens/títulos, Biome para lint e Prettier para formatação. `npm run docs:check` verifica links locais; `npm run check:ci` executa o gate remoto. Scripts também passam pelo TypeScript. Hooks dão feedback local; a CI roda independentemente com HUSKY=0.
 
-The PR template uses Spendwise's phase/implementation/security/verification sections, adapted to the JSON CLI. Firebase, frontend testing and OpenAPI drift gates are N/A until corresponding features exist. This does not authorize adding those technologies ahead of the roadmap.
+O template de PR usa fase/escopo, implementação, segurança/privacidade e verificação, adaptados à CLI JSON. Firebase, frontend e drift de OpenAPI são N/A até existir necessidade dessas funcionalidades; não fazem parte da baseline entregue.
 
-Tooling validation: the repository-local hooks path is .husky/\_, all current implementation commits pass commitlint, and an invalid subject was rejected in a direct validator check. The aggregate check passed with 28 tests (18 backend, 3 art, 3 infrastructure, 4 documentation-tooling), typechecked scripts and 30 Markdown files checked for local links. Original reference documentation was excluded from formatting. Actual commit/push hooks and the final remote CI are also verified as part of this delivery; the PR carries their current results.
+**Evidência consolidada:** [CI aprovada em 26f7f50](https://github.com/angelobarilari/postflow/actions/runs/47097137282), com instalação limpa, commitlint do range/título, lint, formatação, tipos, builds e **28 testes**: 18 backend, 3 arte, 3 infraestrutura e 4 tooling. Foram verificados links de 30 Markdown; a referência original foi preservada fora da formatação. Hooks reais executaram no commit/push, com caminho local `.husky/_`. Uma mensagem inválida foi rejeitada pelo validador em teste direto.
 
-Encerramento da viabilidade local: `npm run check` passou com lint, formatação, tipos, build e 15 testes (9 geração/consumo, 3 arte e 3 integração de infraestrutura). Arte EN/pt-BR inspecionada visualmente em PNG/JPEG; testes de metadados não substituem essa inspeção. Nova integração texto/arte, mídia cloud e publicação continuam sem implementação.
+As contagens anteriores de 15 testes (viabilidade) e 24 testes (primeira fatia funcional) são marcos históricos, não o total atual. Arte EN/pt-BR foi inspecionada visualmente em PNG/JPEG; testes de metadados não substituem essa inspeção.
 
 Primeira fatia da Fase 2 acrescenta testes de versão de marca, gravação imutável concorrente, preservação de registros após serialização interrompida, corrupção explícita, metadados obrigatórios, histórico por marca, recuperação idempotente sem nova chamada e bloqueio quando nem a pausa pode ser persistida. A CLI foi usada para importar/listar Spendwise; o build também executou brands:list. O fluxo de geração/histórico foi validado com provider sintético, sem nova chamada real nem reset do consumo existente.
 
-Resultado desta entrega: `npm run check` passou com 24 testes (18 backend, 3 arte e 3 infraestrutura), lint, formatação, tipos e builds. Links locais verificados sem erros. Edição, aprovação, exportação dedicada e segurança HTTP continuam fora dessa evidência.
+Edição, aprovação, exportação dedicada, segurança HTTP, integração texto/arte, Linux/cloud e publicação continuam fora dessa evidência. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) está aberto, sem merge; cada novo head precisa de sua própria CI aprovada. Checks verdes não comprovam proteção de branches configurada no servidor.
 
 Instalação reproduzível por lockfile, lint, formatação, typecheck, testes relevantes e build do pacote alterado. Configurar comandos reais na fundação; não documentar scripts inexistentes como executados. Testes comuns determinísticos, com rede externa bloqueada e dados sintéticos.
+
+## Matriz alvo por fase
+
+A matriz abaixo inclui requisitos futuros. Estado implementado é determinado pelos testes/evidências acima e pelo roadmap; não interpretar aprovação, isolamento HTTP ou publicação como disponíveis apenas por constarem como cenário esperado.
 
 | Fronteira    | Cenário e resultado esperado                                                                                                                                                   |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

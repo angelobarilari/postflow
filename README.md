@@ -4,6 +4,8 @@ Motor independente para planejar, criar, revisar e, em fases posteriores, public
 
 **Status em 2026-12-03:** Fases 0 e 1 concluídas para viabilidade local. Primeira fatia da Fase 2 implementada em backend: contexto de marca versionado, geração e histórico de drafts em JSON. Template de arte e Workers/SQLite continuam experimentos separados. Edição, aprovação, API HTTP, integração texto/arte, deploy e publicação ainda pendentes.
 
+Baseline do Spendwise aplicada e validada: hooks locais, lint/format, Conventional Commits, links de documentação e CI com 28 testes. Entrega no [PR #1](https://github.com/angelobarilari/postflow/pull/1), ainda sem merge; [resultado validado no commit 26f7f50](https://github.com/angelobarilari/postflow/actions/runs/47097137282). Próximo incremento: edição versionada, aprovação e exportação de drafts em JSON.
+
 ## Executar na raiz
 
 ```powershell

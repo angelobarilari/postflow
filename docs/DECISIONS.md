@@ -37,6 +37,8 @@ Estas propostas não são decisões técnicas aprovadas ou spikes concluídos. M
 
 ## Pendências de produto e operação
 
+Baseline de engenharia implementada conforme a revisão do Spendwise: template/processo de PR, branches por fase para novas entregas, Husky/lint-staged/commitlint, Biome/Prettier, scripts tipados, links locais e CI com 28 testes. Entrega consolidada no PR #1; CI verde em 26f7f50 não implica merge nem aprovação de funcionalidades ainda pendentes. Não substituir essa baseline nem adicionar Firebase/frontend/banco sem necessidade da fase.
+
 PostgreSQL foi antecipado sem necessidade comprovada. JSON permanece na etapa atual e nos próximos incrementos locais enquanto suficiente; SQLite é uma opção posterior, não a próxima tarefa obrigatória. D1 só é candidato se mantivermos Workers. PostgreSQL será reavaliado ainda mais adiante, se necessário. Npm workspaces e lockfile único adotados, junto das convenções de organização do Spendwise, inclusive nos experimentos.
 
 O usuário avaliou os primeiros textos como bons e autorizou continuar o desenvolvimento em paralelo ao refinamento dos prompts. Isso não aprova automaticamente todo texto futuro nem autoriza publicação nas redes.
