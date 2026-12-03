@@ -19,3 +19,9 @@ Antes do envio, revalidar conta, revisão aprovada, contexto, autorização, or�
 ## Futuro
 
 Importador de URLs exige proteção SSRF e limites, mas não faz parte do primeiro corte. SaaS exige identidade de usuários, RBAC, revisão de privacidade/exclusão e requisitos oficiais para terceiros. Não antecipar essas integrações para gerar drafts.
+
+## Local Phase 2 review boundary
+
+The CLI trusts one local operator and filesystem permissions. New revision/approval/export operations enforce brand scoping and bind approval to IDs, revision and content hash; edits require an optimistic concurrency token under a per-draft lock. The approval records no independently authenticated actor and is not a digital signature or factual verification. Anyone with write access to all local files could alter content and recompute hashes. HTTP identity/authorization remains a later gate.
+
+DRAFT export is allowed for human review and labeled accordingly. An approved historical export never approves a later edit or publishes anything. Review commands do not load .env, call IA, reset usage or bypass a pause. Custom output directories are operator-selected local destinations; keep private exports out of public repositories and shared folders.

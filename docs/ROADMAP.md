@@ -1,19 +1,19 @@
 # Roadmap
 
-Status em 2026-12-03: Fases 0 e 1 concluídas para viabilidade local; Fase 2 em andamento com o fluxo gerar → salvar → listar → consultar, contexto de marca versionado e recuperação local de resposta salva. Edição, aprovação e exportação dedicada ainda pendentes. Cloud, identidade oficial da marca e publicação permanecem futuras. Esta sequência substitui a ordem operacional da especificação original; a numeração é independente do Spendwise.
+Status em 2026-12-03: Fases 0, 1 e 2 concluídas para o escopo local. A CLI importa contexto, gera e guarda texto, mantém revisões imutáveis, trata conflitos, aprova uma revisão específica e exporta JSON/Markdown. A próxima fase é integrar planejamento, texto e arte com qualidade editorial. Cloud, identidade oficial da marca e publicação permanecem futuras. A numeração é independente do Spendwise.
 
 ## Situação consolidada e próxima entrega
 
-| Frente                 | Situação                           | Evidência / limite                                                                                                                                                     |
-| ---------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                                                                                   |
-| Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                                                                                   |
-| Fase 2                 | Primeira fatia implementada        | Marca versionada, gerar/salvar/listar/consultar e recuperação JSON; edição/aprovação/exportação ainda abertas                                                          |
-| Baseline de engenharia | Implementada e validada            | Husky, lint-staged, commitlint, Biome, Prettier, links locais e CI com 28 testes                                                                                       |
-| Fases 3–7              | Pendentes                          | Spikes não substituem integração, release ou operação real                                                                                                             |
-| Entrega Git            | PR aberto, sem merge               | [PR #1](https://github.com/angelobarilari/postflow/pull/1) para develop; [CI aprovada em 26f7f50](https://github.com/angelobarilari/postflow/actions/runs/47097137282) |
+| Frente                 | Situação                           | Evidência / limite                                                                                                                      |
+| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                                                    |
+| Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                                                    |
+| Fase 2                 | Concluída localmente               | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown                         |
+| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 42 testes; ver QUALITY                                                                     |
+| Fases 3–7              | Pendentes                          | Spikes não substituem integração, release ou operação real                                                                              |
+| Entrega Git            | PR #1 integrado em develop         | Conclusão da Fase 2 no [PR #2](https://github.com/angelobarilari/postflow/pull/2), branch phase/02-text-revisions; sem merge automático |
 
-**Próxima entrega funcional:** editar um draft gerando nova revisão, rejeitar edição sobre versão desatualizada, aprovar uma revisão específica e exportar a revisão selecionada. Manter contexto original, histórico e orçamento; uma edição posterior não herda aprovação. Tudo local e em JSON, com os testes correspondentes. Autenticação HTTP só é necessária se esse transporte entrar no escopo.
+**Próxima entrega funcional:** Fase 3: planner simples, prevenção de duplicação exata, integração de texto com template de arte e revisão/exportação dos posts completos. Não iniciar publicação, banco ou interface antecipadamente.
 
 ## Fase 0 — Refinamento e exemplos
 
@@ -48,22 +48,23 @@ Depende do escopo da fase 0; usar contexto sintético se a marca ainda não esti
 
 ## Fase 2 — Fundação e primeira fatia de texto
 
-**Persistência nesta fase:** arquivos JSON para contexto, drafts, revisões e consumo, mantendo operação local com um operador e escritas protegidas. Não introduzir SQLite, D1 ou PostgreSQL como requisito da geração. O spike de banco existente é evidência isolada, não uma dependência desta entrega.
+**Persistência:** arquivos JSON, um operador local e escritas protegidas. SQLite/D1/PostgreSQL continuam adiados; autenticação HTTP só entra quando esse transporte for exposto.
 
-- [x] Consolidar workspace npm, lockfile único, TypeScript estrito e backend local organizado. A fundação está parcialmente implementada; o restante da fase depende dos fluxos de revisão/exportação abaixo.
-- [x] Aplicar padrão de PR/branches do Spendwise e registrar entregas no Git, com hooks reais e CI independente; ver baseline transversal.
-- [x] Implementar importação/versionamento de contexto e snapshots preservados nos drafts. Autenticação HTTP/workspace fica pendente para quando esse transporte for necessário; CLI atual é de um operador local.
-- [x] Promover contratos, provider, prompts e consumo para backend, com persistência JSON protegida e sem dependência dos spikes ou fila distribuída.
-- [x] Entregar gerar → salvar três drafts identificados → listar histórico por marca → consultar draft com origem e metadados. Fluxo integrado validado com provider sintético, sem nova chamada real; CLI de importação/listagem validada localmente.
-- [x] Salvar resposta validada antes de materializar histórico; recuperar checkpoint sem nova chamada, sem duplicar drafts e sem alterar reserva de consumo.
-- [ ] Editar criando novas revisões, tratar conflito de edição e aprovar revisão específica.
-- [ ] Exportar draft/revisão por comando dedicado; manter os JSON/Markdown antigos do spike sem migração implícita. Jobs consultáveis entram apenas se houver necessidade assíncrona.
-- [x] Registrar provider/modelo/prompt, versão/hash/contexto da marca, idioma/tom e uso nos novos registros; preservar orçamento/pausa anteriores e diagnósticos controlados.
-- [x] Testar separação por marca, criação concorrente sem sobrescrita, serialização com falha, arquivo temporário interrompido, JSON corrompido, erro do provider e recuperação sem gasto adicional. Conflitos de edição e segurança HTTP permanecem gates abertos.
+- [x] Workspace npm, lockfile único, TypeScript estrito, padrão de projeto, hooks e CI.
+- [x] Importar/versionar contexto e preservar snapshots/hash nos drafts.
+- [x] Promover provider, prompts e consumo para backend sem depender dos spikes.
+- [x] Gerar, salvar três drafts identificados, listar por marca e consultar origem/metadados.
+- [x] Recuperar resposta salva sem outra chamada, sem duplicar drafts ou alterar reserva.
+- [x] Editar com expectedRevision obrigatório, nova revisão imutável e conflito explícito para versão desatualizada; lock por draft coordena edição/aprovação.
+- [x] Aprovar a revisão atual explicitamente, com hash e data; repetição é idempotente. Nova edição não herda aprovação; aprovações históricas ficam vinculadas à revisão original.
+- [x] Consultar/listar estado atual, selecionar revisão e consultar histórico completo.
+- [x] Exportar uma revisão explícita para um bundle JSON/Markdown completo, com origem e aprovação. Draft sem aprovação pode ser exportado para revisão e continua sinalizado como DRAFT.
+- [x] Preservar geração original, exportações antigas do spike, contexto, metadados e orçamento/pausa; nenhuma migração implícita.
+- [x] Validar conflitos, concorrência edição/aprovação, corrupção e integridade dos hashes, separação por marca, recuperação após edição e exportação selecionada sem gasto adicional.
 
-**Saída:** operador gera, guarda, revisa e exporta texto real por CLI com arquivos locais; API administrativa somente conforme necessidade. Testes comuns não dependem de IA real. Nenhuma publicação externa ou migração de banco exigida.
+**Saída atendida:** fluxo local gerar → guardar → revisar → aprovar → exportar por CLI. Provider real foi validado na viabilidade; os novos fluxos usam provider sintético e a CLI compilada em estado isolado, sem chave ou chamada real adicional. Isso comprova o comportamento, não aprova conteúdo promocional real ou publicação.
 
-**Ainda não encerrada:** faltam edição versionada, conflitos de edição, aprovação por revisão, exportação dedicada e validação integrada desses novos fluxos. Geração real anterior comprova o provider, mas a nova fatia de histórico foi validada com provider sintético, preservando a pausa de consumo existente.
+**Conclusão:** não restam itens funcionais da Fase 2 nesse escopo. A suíte tem 42 testes (27 backend, 3 arte, 3 infraestrutura, 9 tooling). Estado HTTP/SaaS, integração texto/arte, planner, cloud e publicação pertencem às próximas fases. O merge da nova entrega exige autorização e checks verdes do head atual.
 
 ## Fase 3 — Posts completos e qualidade editorial
 
@@ -138,7 +139,7 @@ Baseline de qualidade refinada no mesmo PR: template/processo do Spendwise adapt
 - [x] Biome, Prettier e TypeScript cobrindo código, configurações, scripts e docs conforme seus escopos.
 - [x] Verificador local de links Markdown, com quatro testes e sem consulta externa.
 - [x] CI com instalação limpa, mensagens de commits, título do PR e gate completo; 28 testes aprovados no head 26f7f50.
-- [ ] Merge do PR de consolidação após autorização e checks verdes do head atual. A aprovação registrada de um commit anterior não substitui o check de uma nova revisão.
+- [x] PR #1 de consolidação integrado em develop pelo usuário. Novas entregas seguem PR própria e checks do head atual; esse merge não autoriza outros merges.
 
 Proteção de branches no servidor, matriz Linux, autenticação HTTP e OpenAPI permanecem fora da baseline já comprovada; não tratá-los como habilitados.
 

@@ -1,6 +1,6 @@
 # Guia de implementação
 
-Leia brief → decisões → regras editoriais → roadmap → arquitetura e contratos → qualidade. Os spikes de texto/arte e a primeira fatia do backend local já existem. Retome pelo roadmap e pelo README do backend, sem reconstruir a fase de viabilidade nem iniciar banco/interface antecipadamente.
+Leia brief → decisões → regras editoriais → roadmap → arquitetura e contratos → qualidade. Os spikes de texto/arte e a Fase 2 local já estão concluídos. Retome pelo roadmap e pelo README do backend, sem reconstruir a fase de viabilidade nem iniciar banco/interface antecipadamente.
 
 ## Histórico da primeira fatia de viabilidade
 
@@ -22,7 +22,7 @@ O gerador usa JSON e Groq; o experimento de persistência usa SQLite/D1 com Hono
 
 A primeira fatia funcional foi implementada em backend: importar contexto versionado, gerar/salvar drafts, listar por marca e consultar com metadados/snapshot. Provider, prompts e consumo foram promovidos do spike sem duplicação. Persistência JSON e checkpoints permitem recuperar uma resposta já salva sem chamar IA novamente; isso não equivale a coordenação distribuída.
 
-Próxima fatia: edição com nova revisão, conflito de edição, aprovação vinculada à revisão e exportação dedicada. Autenticação administrativa HTTP só entra se a API for exposta. Não ativar o banco do spike para essas melhorias locais; manter o orçamento e as pausas existentes.
+A Fase 2 está concluída: edição com expectedRevision, novas revisões imutáveis, aprovação vinculada ao número/hash, consulta do histórico e exportação dedicada. Próxima entrega é a Fase 3: planner e texto/arte integrados. Não ativar o banco do spike nem remover o orçamento/pausa existentes.
 
 SQLite é avaliado mais adiante, no gate de persistência do roadmap ou quando houver limitação comprovada dos arquivos. PostgreSQL é uma alternativa distante, somente com necessidade demonstrada; criar interface não exige sua adoção. Schema completo, jobs duráveis, OpenAPI e idempotência HTTP entram conforme a fase que os exigir, não como pré-requisito de toda melhoria do gerador.
 
@@ -30,7 +30,7 @@ SQLite é avaliado mais adiante, no gate de persistência do roadmap ou quando h
 
 A baseline de ferramentas do Spendwise foi aplicada: prepare/Husky, lint-staged, commitlint, Biome/Prettier, scripts tipados, links Markdown e CI. Instalar com npm ci, manter Conventional Commits e preencher o template de PR com itens aplicáveis/N/A. `npm run check` é o gate local; `npm run check:ci` é o equivalente remoto.
 
-O [PR #1](https://github.com/angelobarilari/postflow/pull/1) continua aberto para develop, com [CI aprovada no commit 26f7f50](https://github.com/angelobarilari/postflow/actions/runs/47097137282). Isso registra a entrega e não significa merge. Nova revisão deve ter seu próprio check verde. A próxima fatia é revisão/aprovação/exportação dos drafts, não outra migração de estrutura ou stack.
+O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop. A conclusão da Fase 2 está no [PR #2](https://github.com/angelobarilari/postflow/pull/2), branch phase/02-text-revisions, sem merge. Cada novo head exige checks próprios; nenhum merge, deploy ou publicação é automático.
 
 ## Como adaptar Spendwise
 

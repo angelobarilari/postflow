@@ -16,7 +16,7 @@ O domínio não conhece SDK, HTTP ou banco. Não é necessário extrair packages
 
 ## Geração confiável
 
-Fluxo local implementado em backend: carregar versão/snapshot da marca → validar entrada → obter lock/reservar consumo em JSON → salvar request com IDs de drafts → gerar → validar e salvar resposta → materializar três drafts em um registro completo de histórico. Consulta e listagem não chamam IA. Checkpoint permite recuperação idempotente quando a resposta existe; não há repetição automática de efeito remoto incerto. Edição, aprovação e exportação dedicada ainda pendentes. O fluxo de API/jobs abaixo é alvo da etapa assíncrona futura.
+Fluxo local implementado em backend: carregar versão/snapshot da marca → validar entrada → obter lock/reservar consumo em JSON → salvar request com IDs de drafts → gerar → validar e salvar resposta → materializar três drafts em um registro completo de histórico. Consulta e listagem não chamam IA. Checkpoint permite recuperação idempotente quando a resposta existe; não há repetição automática de efeito remoto incerto. Edição, aprovação por revisão e exportação dedicada estão implementadas na CLI local; revisões e aprovações são append-only e não reescrevem a geração original. O fluxo de API/jobs abaixo é alvo da etapa assíncrona futura.
 
 Autenticar → autorizar workspace → validar e reservar limite → registrar job com contexto/prompt versionados → gerar → validar → persistir revisão e uso → concluir job. Uma falha não vira draft vazio bem-sucedido.
 

@@ -57,3 +57,7 @@ The [design pattern](./DESIGN_PATTERN.md) is now an explicit repository-wide imp
 - Existing infrastructure middleware/routes, SQL CRUD, native raster adapter, schema modules, CLI composition and quality tooling retain their explicit owners. Small cohesive checks remain with their operation.
 
 Production-module count is now 67 (three responsibility modules added). No new dependencies, public CLI commands, schema format, storage migration or live provider calls were introduced. Existing behavior tests and artifact export smoke checks validate compatibility; details in QUALITY.
+
+## Phase 2 completion
+
+Editing/revision conflicts, approval by revision, history and dedicated text export are now implemented. Earlier "pending Phase 2" notes above describe the scope at those historical commits. The new implementation follows the adopted pattern: public DTOs in contracts/drafts, private persisted schema under contents/schemas, pure rules/mappings, append-only repository and one CLI operation per module. No schema construction was added to operational code. Scope and verification: [roadmap](./ROADMAP.md#fase-2--fundação-e-primeira-fatia-de-texto), [backend](../backend/README.md), [quality](./QUALITY.md).

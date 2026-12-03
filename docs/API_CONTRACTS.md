@@ -26,3 +26,7 @@ Exemplo de resultado do job: `{status:"SUCCEEDED", contentId:"…", revisionId:"
 O parâmetro `tone` usa os presets definidos no [experimento de geração](./GENERATOR_EXPERIMENT.md); quando omitido, usar o padrão da marca. Persistir o tom efetivo junto da revisão para rastreabilidade. O spike local aceita contexto diretamente; isso não transforma o contrato HTTP futuro em API sem autenticação.
 
 OAuth connect/callback, social-accounts/disconnect, publications/create/publish/cancel, automations e pause. Não criar stubs públicos que indiquem publicação disponível antes da fase social. CLI é cliente fino destes contratos, sem duplicar regras.
+
+## Implemented local review contract
+
+The HTTP table remains proposed. Current CLI commands are drafts:edit (full post JSON and expectedRevision), drafts:approve (explicit current revision), drafts:history, drafts:show (optional selected revision) and drafts:export (required revision, optional output directory). Canonical DTOs live in contracts/drafts; see [backend usage](../backend/README.md). Historical approved revisions remain exportable after a newer DRAFT exists. Revision conflicts use LOCAL_CONFLICT, active locks LOCAL_LOCKED, missing revision REVISION_NOT_FOUND and corrupt provenance LOCAL_DATA_INVALID. No HTTP authentication or social publication is implied.

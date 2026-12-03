@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Estado consolidado: Fases 0/1 concluídas localmente; Fase 2 parcial, com histórico JSON implementado e revisão/aprovação/exportação pendentes. Baseline de qualidade validada com 34 testes. O PR #1 continua aberto, sem merge; roadmap, guia de implementação e qualidade registram evidências e próximos passos.
+Estado consolidado: Fases 0/1/2 concluídas localmente. Geração, revisões, conflitos, aprovação e exportação JSON/Markdown estão implementados por CLI; suíte atual com 42 testes. O PR #1 foi integrado em develop; a conclusão funcional está no [PR #2](https://github.com/angelobarilari/postflow/pull/2), sem merge. Próxima fase: planner e integração texto/arte, conforme o roadmap.
 
 ## Produto e sequência
 

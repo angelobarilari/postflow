@@ -21,7 +21,13 @@ async function main() {
         generate:
           '--brand <slug> --topic <text> [--tone playful|serious|gentle|educational|bold] [--language en|pt-BR]',
         'drafts:list': '--brand <slug>',
-        'drafts:show': '--brand <slug> --id <draft UUID>',
+        'drafts:show': '--brand <slug> --id <draft UUID> [--revision <number>]',
+        'drafts:history': '--brand <slug> --id <draft UUID>',
+        'drafts:edit':
+          '--brand <slug> --id <draft UUID> --expected-revision <number> --file <post.json>',
+        'drafts:approve': '--brand <slug> --id <draft UUID> --revision <number>',
+        'drafts:export':
+          '--brand <slug> --id <draft UUID> --revision <number> [--output <directory>]',
         'drafts:recover':
           '--brand <slug> --generation <generation UUID>; saved responses only, no IA call',
       },

@@ -43,7 +43,7 @@ PostgreSQL foi antecipado sem necessidade comprovada. JSON permanece na etapa at
 
 O usuário avaliou os primeiros textos como bons e autorizou continuar o desenvolvimento em paralelo ao refinamento dos prompts. Isso não aprova automaticamente todo texto futuro nem autoriza publicação nas redes.
 
-Primeira entrega da Fase 2: backend local e CLI com importação de marca versionada e fluxo gerar/salvar/listar/consultar em JSON. Provider/prompt/consumo foram promovidos do spike; exemplos antigos ficam preservados, sem migração silenciosa. Um operador local, sem credenciais de API para ler arquivos e sem servidor HTTP; autenticação entre usuários, edição/aprovação e exportação dedicada continuam futuras. Reservas e pausa existentes não foram reiniciadas.
+Primeira entrega da Fase 2: backend local e CLI com importação de marca versionada e fluxo gerar/salvar/listar/consultar em JSON. Provider/prompt/consumo foram promovidos do spike; exemplos antigos ficam preservados, sem migração silenciosa. Um operador local, sem credenciais de API para ler arquivos e sem servidor HTTP; naquele incremento, edição/aprovação/exportação ainda estavam pendentes; a conclusão da Fase 2 abaixo registra sua implementação. Autenticação entre usuários continua futura. Reservas e pausa existentes não foram reiniciadas.
 
 Provider escolhido para o primeiro spike: Groq, plano Free confirmado pelo usuário, modelo `openai/gpt-oss-120b`. Gemini permanece alternativa. Limites locais: 10 chamadas e 50 mil tokens reservados/dia UTC, sem retry/fallback. Política não verifica plano remotamente nem garante ausência de cobrança se ele mudar. Chave somente em `.env`.
 
@@ -64,3 +64,9 @@ Apply Spendwise's schema/operation boundary to every workspace, including experi
 ## Adopt a project-wide implementation pattern
 
 Adopt the feature-oriented modular monolith with functional core/imperative shell described in [DESIGN_PATTERN](./DESIGN_PATTERN.md). Apply it consistently to production features, experiments, scripts and test support. Rules, transformations, coordination and external effects have explicit owners; existing small cohesive operations need no speculative service/interface layers. Preserve current JSON storage, locks, provider limits and roadmap scope.
+
+## Conclusão da Fase 2 local
+
+Revisões e aprovações ficam em arquivos JSON separados da geração original, sem migração. Edição usa expectedRevision obrigatório; aprovação só aceita a revisão atual, explicitamente selecionada, e vincula número/hash/data. Uma edição nova é DRAFT; aprovações antigas não são transferidas. Exportação seleciona um número de revisão e permite DRAFT para revisão humana, com sinalização explícita. Aprovação é ato do operador local e não equivale a identidade HTTP, verificação factual ou autorização de publicação.
+
+O PR #1 já foi integrado em develop. A nova entrega usa phase/02-text-revisions. Validação sintética e CLI compilada sem credenciais preservam a pausa/consumo reais; nenhuma nova chamada de IA é necessária para encerrar a fase. Próximo escopo é a Fase 3.
