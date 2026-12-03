@@ -1,21 +1,24 @@
-# Stack e justificativas
+# Stack and rationale
 
-Direção derivada da especificação, ainda sem versões fixadas ou compatibilidade testada. Não é recomendação baseada em consulta atual de preços/serviços.
+Current engineering baseline follows Spendwise where applicable; it does not copy Firebase or frontend dependencies. Runtime/cloud selections remain subject to operational validation.
 
-| Área | Proposta | Motivo / condição |
-| --- | --- | --- |
-| Linguagem | TypeScript estrito, ESM | Contratos tipados e consistência com os projetos existentes |
-| Workspace | pnpm | Organização original; lockfile e versão fixados na fundação |
-| HTTP | Hono | Direção para Workers; confirmar runtime e geração OpenAPI |
-| Contratos | Zod + OpenAPI gerado | Uma fonte de schemas; checar drift em CI |
-| Runtime cloud | Cloudflare Workers | Cron e execução sem computador; validar limites reais |
-| Dados | PostgreSQL/Supabase + Drizzle | Transações, constraints e reivindicação de jobs; testar driver/pool |
-| Texto | Gemini como primeiro candidato | Validar conta, modelo, termos e saída estruturada; Groq/OpenRouter posteriores |
-| Mídia | Templates; Workers AI opcional | Arte legível sem depender de geração de letras por IA |
-| Storage | R2 como candidato | Adicionar quando houver mídia; confirmar cobrança e acesso temporário |
-| Qualidade | Vitest, Biome lint, Prettier | Reaproveitar baseline de engenharia do Spendwise |
-| CI/deploy | GitHub Actions, Wrangler | Somente após repositório/remoto e ambiente definidos |
+| Area                         | Current direction                             | Evidence / boundary                                                                                               |
+| ---------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Language                     | Strict TypeScript, ESM, Node 22               | Backend, experiments and quality scripts typechecked                                                              |
+| Workspace                    | npm workspaces, one root lockfile             | Same package-manager model as Spendwise; replaces the initial pnpm proposal                                       |
+| Contracts                    | Zod 4 in packages/contracts                   | Shared input/output schemas; production OpenAPI still pending                                                     |
+| Text                         | Groq Free, fixed gpt-oss-120b                 | Real draft generation tested; no paid fallback                                                                    |
+| Current persistence          | JSON/Markdown                                 | Used by the generator; no database required                                                                       |
+| Later structured persistence | Evaluate SQLite; D1 only if Workers is chosen | Spike tested locally; adoption deferred until a concrete need or the continuous-cloud gate                        |
+| HTTP                         | Hono                                          | Feature-owned brand routes tested in workerd; not a production API                                                |
+| Runtime                      | Workers candidate; Node runs the CLI          | Local Worker compatibility date pinned to 2026-08-01, supported by installed Miniflare                            |
+| Quality                      | Biome, Prettier, TypeScript, node:test        | Central root commands; no Vitest dependency needed for these experiments                                          |
+| Local Git feedback           | Husky, lint-staged, commitlint                | Staged lint/format, Conventional Commits and pre-push types; no replacement for CI                                |
+| Documentation gate           | Dependency-free Node Markdown checker         | Local links/images checked in the aggregate gate; external URLs/anchors are not tested                            |
+| Media                        | Deterministic template with local Node/Sharp  | PNG/JPEG EN/pt-BR validated; cloud renderer, remote storage and optional generative image provider remain pending |
 
-Não escolher D1 como troca transparente: muda semântica de transações e locks e exige revisão do modelo. Runtime Node é alternativa se mídia ou banco não forem viáveis em Workers; registrar a decisão antes de implementar adaptadores.
+Continue JSON for the next local increments while sufficient. PostgreSQL/Supabase/Hyperdrive are not current requirements and are not the planned next migration: reassess only in distant expansion with demonstrated need. An interface alone does not justify changing databases. Runtime Node with local SQLite remains a later alternative to D1 if hosting direction changes. The difference between JSON, SQLite and D1 is recorded in STORAGE.
 
-Não adicionar React, Mantine, Zustand, TanStack, Lingui de interface, Playwright de navegador, microserviços ou frameworks de agentes ao primeiro corte. O Studio terá sua stack reavaliada quando houver requisito concreto.
+CI is implemented and validated: clean installation, commit/title checks and the 42-test aggregate gate. Husky is active for local commits/pushes; CI sets HUSKY=0 and runs the checks independently. See DEVELOPMENT_WORKFLOW and QUALITY for evidence and remaining server-side protection limits.
+
+No React, Mantine, Zustand, interface localization framework, browser E2E framework or microservices are installed. HTTP/API authentication, generated OpenAPI, production provisioning, cloud limits and billing validation remain future work. The local CLI foundation exists; it is not a deployed service.

@@ -4,6 +4,8 @@ Monólito modular. CLI/HTTP → casos de uso → regras e portas → adaptadores
 
 ## Primeiro corte
 
+Implementação inicial local: contexto, drafts, revisões e consumo em arquivos JSON, com exportação Markdown e mídia local conforme entrar no escopo. Os módulos abaixo descrevem responsabilidades progressivas; jobs persistidos em banco e autenticação HTTP não são pré-requisitos do gerador. Adoção de SQLite é posterior e condicional; PostgreSQL fica para avaliação distante, conforme STORAGE e ROADMAP.
+
 - `brands`: contexto e versões; somente fatos confirmados.
 - `contents`: solicitações, revisões, validação, aprovação e exportação.
 - `jobs`: execução persistida, lease e status consultável. No ambiente local, comando administrativo processa jobs; não precisa cron cloud nesta etapa.
@@ -14,6 +16,8 @@ O domínio não conhece SDK, HTTP ou banco. Não é necessário extrair packages
 
 ## Geração confiável
 
+Fluxo local implementado em backend: carregar versão/snapshot da marca → validar entrada → obter lock/reservar consumo em JSON → salvar request com IDs de drafts → gerar → validar e salvar resposta → materializar três drafts em um registro completo de histórico. Consulta e listagem não chamam IA. Checkpoint permite recuperação idempotente quando a resposta existe; não há repetição automática de efeito remoto incerto. Edição, aprovação por revisão e exportação dedicada estão implementadas na CLI local; revisões e aprovações são append-only e não reescrevem a geração original. O fluxo de API/jobs abaixo é alvo da etapa assíncrona futura.
+
 Autenticar → autorizar workspace → validar e reservar limite → registrar job com contexto/prompt versionados → gerar → validar → persistir revisão e uso → concluir job. Uma falha não vira draft vazio bem-sucedido.
 
 Mesmo job não cria duas revisões finais. Timeout de IA pode consumir cota sem resposta: manter reserva incerta, limitar tentativas e reconciliar quando possível. Não pressupor idempotência do provider.
@@ -23,3 +27,11 @@ Mesmo job não cria duas revisões finais. Timeout de IA pode consumir cota sem 
 Publicação referencia revisão aprovada imutável e conta autorizada. Persistir container antes do envio final. Estado remoto incerto vira UNKNOWN e exige reconciliação ou revisão operacional.
 
 Cron apenas desperta o dispatcher; estado fica no banco. Usar UTC para instantes e IANA para regras locais. Ao retomar indisponibilidade, expirar ou espaçar posts conforme política, sem rajada automática. Jobs curtos e mídia em adaptador compatível com o runtime.
+
+## Applied responsibility boundaries
+
+The [structural review](./ARCHITECTURE_REVIEW.md) records the implemented boundaries across all workspaces. Public schemas are domain contracts; private validators belong to schemas/ directories. CLI composers wire individual commands; repositories persist data; pure provenance checks have no filesystem work. npm run architecture:check enforces targeted boundaries in the normal delivery gate. See [repository structure](../MONOREPO_STRUCTURE.md) for the concrete layout.
+
+## Adopted implementation pattern
+
+The active implementation follows the [project design pattern](./DESIGN_PATTERN.md): feature-oriented modular monolith with pure rules/mappings, coordinating operations, repositories and external adapters. Proposed HTTP/jobs/social flows above remain future scope. Concrete current code does not require a port/interface for each repository or a separate domain package. Apply the same boundaries to all workspaces and tooling.

@@ -1,45 +1,76 @@
 # Roadmap
 
-Status em 2026-12-03: documentação inicial criada; nenhuma fase de implementação concluída. Esta sequência substitui a ordem operacional da especificação original para permitir validar criação antes de integrações sociais. As fases têm numeração própria, independente do Spendwise.
+Status em 2026-12-03: Fases 0, 1 e 2 concluídas para o escopo local. A CLI importa contexto, gera e guarda texto, mantém revisões imutáveis, trata conflitos, aprova uma revisão específica e exporta JSON/Markdown. A próxima fase é integrar planejamento, texto e arte com qualidade editorial. Cloud, identidade oficial da marca e publicação permanecem futuras. A numeração é independente do Spendwise.
+
+## Situação consolidada e próxima entrega
+
+| Frente                 | Situação                           | Evidência / limite                                                                                                                      |
+| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                                                    |
+| Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                                                    |
+| Fase 2                 | Concluída localmente               | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown                         |
+| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 42 testes; ver QUALITY                                                                     |
+| Fases 3–7              | Pendentes                          | Spikes não substituem integração, release ou operação real                                                                              |
+| Entrega Git            | PR #1 integrado em develop         | Conclusão da Fase 2 no [PR #2](https://github.com/angelobarilari/postflow/pull/2), branch phase/02-text-revisions; sem merge automático |
+
+**Próxima entrega funcional:** Fase 3: planner simples, prevenção de duplicação exata, integração de texto com template de arte e revisão/exportação dos posts completos. Não iniciar publicação, banco ou interface antecipadamente.
 
 ## Fase 0 — Refinamento e exemplos
 
 - [x] Preservar especificação, criar brief, contratos propostos e documentação por responsabilidade.
 - [x] Separar criação, publicação, automação e Studio.
-- [ ] Confirmar fatos e materiais divulgáveis do Spendwise.
-- [ ] Revisar exemplos editoriais e defaults propostos em DECISIONS.
-- [ ] Selecionar um provider disponível para experimento e limites iniciais de uso.
+- [x] Registrar gerador genérico para testes, Spendwise como exemplo, inglês inicial e tom por geração.
+- [x] Preparar amostras editoriais dos tons; usuário avaliou os textos iniciais como bons e autorizou continuidade.
+- [x] Delimitar Spendwise como contexto educativo de teste, sem alegações promocionais não confirmadas. URL, assets e funcionalidades divulgáveis permanecem pendentes antes do primeiro lote promocional, sem bloquear esta fase.
+- [x] Registrar o escopo acordado: exemplos iniciais considerados bons pelo usuário, inglês principal, tons selecionáveis, revisão humana, JSON atual e bancos adiados conforme DECISIONS. Escolhas técnicas ainda propostas não se tornam aprovadas por esta marcação.
+- [x] Selecionar Groq Free para experimento e limites locais iniciais de uso; ver README do spike.
 
-**Saída:** contexto piloto confirmado, exemplos de conteúdo aceitável/inaceitável e escopo do primeiro corte registrados. Não exige contas Meta ou frontend.
+**Saída:** contexto de teste delimitado, exemplos de conteúdo aceitável/inaceitável e escopo do primeiro corte registrados. O usuário autorizou começar com gerador genérico e Spendwise de exemplo; confirmação de fatos promocionais e assets é necessária antes de conteúdo promocional real, sem bloquear o spike educativo. Não exige contas Meta ou frontend.
+
+**Conclusão:** esse critério foi atendido para o escopo genérico educativo. Não restam decisões do usuário que impeçam o avanço técnico; a confirmação da marca para divulgação real fica no gate editorial correspondente.
 
 ## Fase 1 — Spikes de viabilidade
 
 Depende do escopo da fase 0; usar contexto sintético se a marca ainda não estiver confirmada.
 
-- [ ] Gerar um texto com provider remoto, validar resposta estruturada, erro de cota e uso observado.
-- [ ] Testar Workers/Hono, conexão PostgreSQL/Drizzle e isolamento por workspace com dados sintéticos.
-- [ ] Testar template → imagem exportável, sem presumir compatibilidade de Sharp/Playwright com Workers.
-- [ ] Comparar execução de mídia no runtime escolhido; registrar alternativa se inviável.
-- [ ] Verificar condições e limites atuais dos serviços necessários e registrar evidências em RESEARCH.
+- [x] Gerar texto com provider remoto, validar resposta estruturada e uso observado; testar erro de cota 429 com transporte simulado. Cota real não foi esgotada intencionalmente e a falha real posterior não teve causa identificada.
+- [x] Comparar um tema em inglês nos cinco presets do [experimento](./GENERATOR_EXPERIMENT.md), sem banco ou interface; usuário avaliou os textos iniciais como bons. Novos prompts e lotes continuam sujeitos a revisão.
+- [x] Executar a comparação estrutural: cinco tons, 15 rascunhos e 3.333 tokens reais na Groq. Prompt v2 também testado em uma chamada (3 rascunhos, 798 tokens); revisão de futuras versões continua necessária.
+- [x] Testar Workers/Hono + SQLite/D1/Drizzle e isolamento por workspace com dados sintéticos. PostgreSQL deixou de ser requisito; serviços cloud não foram provisionados.
+- [x] Separar contratos, features, providers, rotas, infraestrutura e testes conforme convenções do Spendwise.
+- [x] Testar template → PNG/JPEG exportável em 1080×1350, com texto exato, EN/pt-BR, metadados JSON e inspeção visual; ver spike media-template.
+- [x] Validar composição local Node/Sharp e registrar o limite de runtime: não presumir compatibilidade com Workers. Para nuvem, host Node compatível ou renderer portátil precisa de validação posterior.
+- [x] Conferir limites, cobrança, uso/dados da Groq e requisitos do renderer local; registrar fontes e limites da revisão em SERVICE_VALIDATION e RESEARCH. Serviços cloud adiados serão conferidos quando necessários.
 
 **Saída:** stack revisada com evidência e um caminho viável para texto e arte; limitações registradas. Bloqueio de mídia pode permitir fundação/texto enquanto a alternativa é resolvida, mas não encerra o primeiro corte completo.
 
+**Conclusão:** caminho local comprovado: Groq para texto, Sharp/Node para arte determinística e arquivos JSON/Markdown/PNG/JPEG. Testes, exportação real e inspeção das amostras registrados. Isso encerra viabilidade, não as funcionalidades integradas da Fase 3. A pausa de IA existente foi preservada e sua falha original continua sem causa identificada.
+
 ## Fase 2 — Fundação e primeira fatia de texto
 
-- [ ] Criar workspace pnpm, versões verificadas, TypeScript estrito e checks básicos.
-- [ ] Implementar contexto de marca versionado, autenticação administrativa e workspace derivado da credencial.
-- [ ] Implementar contratos, persistência, jobs e um adaptador de texto.
-- [ ] Entregar solicitar geração → consultar job → ler draft → editar/revisar → exportar JSON/Markdown.
-- [ ] Registrar provider, prompt, revisão da marca, uso e erro; bloquear consumo fora da política.
-- [ ] Testar isolamento, idempotência, erro de provider e recuperação de job.
+**Persistência:** arquivos JSON, um operador local e escritas protegidas. SQLite/D1/PostgreSQL continuam adiados; autenticação HTTP só entra quando esse transporte for exposto.
 
-**Saída:** operador gera e exporta texto real revisável por CLI/API; testes comuns não dependem de IA real. Nenhuma publicação externa.
+- [x] Workspace npm, lockfile único, TypeScript estrito, padrão de projeto, hooks e CI.
+- [x] Importar/versionar contexto e preservar snapshots/hash nos drafts.
+- [x] Promover provider, prompts e consumo para backend sem depender dos spikes.
+- [x] Gerar, salvar três drafts identificados, listar por marca e consultar origem/metadados.
+- [x] Recuperar resposta salva sem outra chamada, sem duplicar drafts ou alterar reserva.
+- [x] Editar com expectedRevision obrigatório, nova revisão imutável e conflito explícito para versão desatualizada; lock por draft coordena edição/aprovação.
+- [x] Aprovar a revisão atual explicitamente, com hash e data; repetição é idempotente. Nova edição não herda aprovação; aprovações históricas ficam vinculadas à revisão original.
+- [x] Consultar/listar estado atual, selecionar revisão e consultar histórico completo.
+- [x] Exportar uma revisão explícita para um bundle JSON/Markdown completo, com origem e aprovação. Draft sem aprovação pode ser exportado para revisão e continua sinalizado como DRAFT.
+- [x] Preservar geração original, exportações antigas do spike, contexto, metadados e orçamento/pausa; nenhuma migração implícita.
+- [x] Validar conflitos, concorrência edição/aprovação, corrupção e integridade dos hashes, separação por marca, recuperação após edição e exportação selecionada sem gasto adicional.
+
+**Saída atendida:** fluxo local gerar → guardar → revisar → aprovar → exportar por CLI. Provider real foi validado na viabilidade; os novos fluxos usam provider sintético e a CLI compilada em estado isolado, sem chave ou chamada real adicional. Isso comprova o comportamento, não aprova conteúdo promocional real ou publicação.
+
+**Conclusão:** não restam itens funcionais da Fase 2 nesse escopo. A suíte tem 42 testes (27 backend, 3 arte, 3 infraestrutura, 9 tooling). Estado HTTP/SaaS, integração texto/arte, planner, cloud e publicação pertencem às próximas fases. O merge da nova entrega exige autorização e checks verdes do head atual.
 
 ## Fase 3 — Posts completos e qualidade editorial
 
 - [ ] Planner simples por pilares, histórico e prevenção de duplicação exata.
 - [ ] Legenda Instagram + template de arte com texto/logo determinísticos; fundo gerado opcional.
-- [ ] Storage e exportação do arquivo, revisão por versão e invalidação após edição.
+- [ ] Arquivos locais de mídia e metadados JSON, exportação, revisão por versão e invalidação após edição; storage cloud somente quando a publicação exigir.
 - [ ] Validar limites de canal, links, fatos e arte; coletar amostra proposta de 10 posts.
 - [ ] Documentar qualidade, tempo de revisão e consumo observado.
 
@@ -56,6 +87,15 @@ Depende do escopo da fase 0; usar contexto sintético se a marca ainda não esti
 **Saída:** IDs remotos reais registrados; ausência de retry cego em estado incerto. Se permissões bloquearem, manter exportação disponível e fase aberta.
 
 ## Fase 5 — Automação na nuvem
+
+### Gate anterior à operação contínua: avaliar SQLite
+
+- [ ] Medir se arquivos JSON ainda atendem histórico, revisões, consultas e coordenação das escritas. Não migrar por antecipação.
+- [ ] Se necessário, adotar SQLite como primeira opção de banco; D1 é candidato somente se Workers continuar sendo o runtime escolhido.
+- [ ] Antes de operar na nuvem, selecionar persistência durável compatível com o host; arquivos JSON locais não são armazenamento persistente de Workers.
+- [ ] Se a migração for adotada, implementar schema, importação dos JSONs, backup/restauração e testes de integridade, preservando versões e consumo. Validar o caso real além do spike.
+
+Esse gate pode ser antecipado se surgir uma limitação concreta dos arquivos. SQLite não bloqueia o desenvolvimento atual de texto e arte; PostgreSQL não faz parte desta fase por padrão.
 
 - [ ] Cron, agenda IANA/UTC, jobs duráveis, leases, dedupe e retries limitados.
 - [ ] Janela de atraso, prevenção de rajada, kill switch e alertas.
@@ -77,6 +117,53 @@ Depende do escopo da fase 0; usar contexto sintético se a marca ainda não esti
 
 Frontend, onboarding SaaS, chat, calendário, times, billing, novas redes, vídeos e métricas avançadas. Cada incremento depende de validação própria; não instalar a stack de interface antecipadamente. Publicar para terceiros exige requisitos e permissões verificados antes de liberar acesso.
 
+### Avaliação distante e condicional de PostgreSQL
+
+- [ ] Somente se houver necessidade medida, comparar PostgreSQL com a persistência em uso: concorrência de escrita, consultas, volume e requisitos operacionais.
+- [ ] Documentar evidência, benefício, custo e plano de migração antes de adotá-lo. Manter SQLite se continuar suficiente.
+
+Criar interface, adicionar usuários ou chegar a esta fase não obriga trocar de banco. PostgreSQL é uma alternativa futura, sem implementação ou migração já autorizada pelo roadmap.
+
 ## Regra transversal
 
 Atualizar checklist com evidência reproduzível, sem confundir documento criado com comportamento implementado. Não há estimativa de prazo aprovada.
+
+Cada incremento precisa de commits, checks e PR para develop conforme DEVELOPMENT_WORKFLOW. O acúmulo anterior das fases iniciais está registrado no [PR #1](https://github.com/angelobarilari/postflow/pull/1), para develop, com os commits `5081893` (implementação consolidada) e `719bb34` (CI/workflow). Abertura do PR não implica merge nem altera os critérios técnicos de conclusão. Não iniciar nova entrega mantendo trabalho anterior sem registro no Git.
+
+Baseline de qualidade refinada no mesmo PR: template/processo do Spendwise adaptados, Husky/lint-staged/commitlint, verificação de links, scripts tipados e checks locais/remotos. Esse refinamento não conclui as pendências funcionais de edição/aprovação da Fase 2 nem antecipa banco, interface ou publicação.
+
+### Baseline de engenharia entregue
+
+- [x] Template de PR com fase/escopo, implementação, segurança/privacidade e verificação, com N/A explícito quando aplicável.
+- [x] Husky instalado via prepare: pre-commit com lint-staged, commit-msg com commitlint e pre-push com tipos; hooks executados na entrega real.
+- [x] Biome, Prettier e TypeScript cobrindo código, configurações, scripts e docs conforme seus escopos.
+- [x] Verificador local de links Markdown, com quatro testes e sem consulta externa.
+- [x] CI com instalação limpa, mensagens de commits, título do PR e gate completo; 28 testes aprovados no head 26f7f50.
+- [x] PR #1 de consolidação integrado em develop pelo usuário. Novas entregas seguem PR própria e checks do head atual; esse merge não autoriza outros merges.
+
+Proteção de branches no servidor, matriz Linux, autenticação HTTP e OpenAPI permanecem fora da baseline já comprovada; não tratá-los como habilitados.
+
+### Structural review following Spendwise
+
+- [x] Review production modules in backend, contracts and all spikes; separate schemas from operations and contracts by domain.
+- [x] Isolate experimental D1 contracts and private recovery schemas; organize CLI operations under feature commands/.
+- [x] Add architecture:check to the full CI gate, regression tests and a provider wire compatibility test.
+- [x] Validate the refactor locally with 32 tests and both builds; preserve JSON formats and existing operator state.
+
+Evidence and scope: [architecture review](./ARCHITECTURE_REVIEW.md). This does not complete editing/approval/export or authorize merge of PR #1.
+
+### Function responsibility review
+
+- [x] Separate AST traversal from import/export rules and review analogous cases across all production workspaces/tooling.
+- [x] Separate spacing analysis, Markdown destination validation and Groq transport/status/output responsibilities with private helpers.
+- [x] Add diagnostic-preservation regression coverage and require cohesive-function review in conventions and PR template.
+
+This refactor preserves the functional Phase 2 scope. Details: [review follow-up](./ARCHITECTURE_REVIEW.md#function-responsibility-follow-up).
+
+### Project-wide pattern adoption
+
+- [x] Adopt and document the feature-oriented modular monolith with functional core/imperative shell for every workspace and tooling.
+- [x] Separate remaining brand/draft/checkpoint transformations, ledger reading, legacy parsing and export content construction from coordinating IO.
+- [x] Reference the pattern from architecture, conventions, concrete structure and the AI project guide; preserve current storage and Phase 2 scope.
+
+Details: [design pattern](./DESIGN_PATTERN.md) and [review](./ARCHITECTURE_REVIEW.md#project-wide-pattern-adoption).
