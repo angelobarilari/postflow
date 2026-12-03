@@ -110,3 +110,5 @@ Criar interface, adicionar usuários ou chegar a esta fase não obriga trocar de
 ## Regra transversal
 
 Atualizar checklist com evidência reproduzível, sem confundir documento criado com comportamento implementado. Não há estimativa de prazo aprovada.
+
+Cada incremento precisa de commits, checks e PR para develop conforme DEVELOPMENT_WORKFLOW. O acúmulo anterior das fases iniciais está sendo regularizado em um PR de consolidação; isso não altera os critérios técnicos de conclusão nem implica merge já realizado. Não iniciar nova entrega mantendo trabalho anterior sem registro no Git.
