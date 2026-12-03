@@ -1,0 +1,28 @@
+export type OperationCode =
+  | 'PROVIDER_QUOTA'
+  | 'PROVIDER_AUTH'
+  | 'PROVIDER_UNAVAILABLE'
+  | 'PROVIDER_REJECTED'
+  | 'PROVIDER_INVALID_OUTPUT'
+  | 'LOCAL_LIMIT'
+  | 'LOCAL_PAUSED'
+  | 'LOCAL_USAGE_INVALID'
+  | 'LOCAL_LOCKED'
+  | 'INVALID_CONFIGURATION'
+  | 'INVALID_INPUT'
+  | 'LOCAL_DATA_INVALID'
+  | 'LOCAL_CONFLICT'
+  | 'BRAND_NOT_FOUND'
+  | 'DRAFT_NOT_FOUND'
+  | 'CHECKPOINT_NOT_FOUND'
+  | 'WRITE_INCOMPLETE'
+  | 'GENERATION_FAILED';
+
+/** Only these controlled codes may be included in CLI diagnostics and the usage ledger. */
+export class OperationError extends Error {
+  readonly code: OperationCode;
+  constructor(code: OperationCode, message: string) {
+    super(message);
+    this.code = code;
+  }
+}

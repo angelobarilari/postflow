@@ -2,6 +2,8 @@
 
 Leia o [brief](./PROJECT_BRIEF.md), as [decisões](./docs/DECISIONS.md), o [roadmap](./docs/ROADMAP.md) e o [workflow](./docs/DEVELOPMENT_WORKFLOW.md) antes de implementar.
 
+Siga também as [convenções obrigatórias](./docs/PROJECT_CONVENTIONS.md) e a [estrutura vigente](./MONOREPO_STRUCTURE.md), inclusive nos spikes. A escolha de persistência está em [STORAGE](./docs/STORAGE.md): JSON agora e nos próximos incrementos locais enquanto suficiente; SQLite adiado para necessidade concreta ou operação contínua; PostgreSQL ainda mais distante e apenas se necessário, sem migração automática ao criar interface.
+
 - O roadmap registra status; decisões registram regras e perguntas abertas. A especificação original é referência histórica.
 - Primeiro criar posts sem frontend. Não antecipar Studio, billing, chat, novas redes ou dependências de interface.
 - Não copiar a stack Firebase/React do Spendwise automaticamente. Reutilizar organização, contratos, isolamento, critérios de saída e evidência.

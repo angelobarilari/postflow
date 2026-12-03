@@ -6,6 +6,8 @@
 
 ## 1. Visão e decisões
 
+**Atualização de implementação:** JSON permanece na geração e nos próximos incrementos locais. SQLite será avaliado mais adiante, quando necessário; D1 só é candidato se mantivermos Workers. PostgreSQL fica ainda mais distante, condicionado a necessidade real, sem adoção automática junto da interface. O workspace usa npm. Consulte [STORAGE](./docs/STORAGE.md), [TECH_STACK](./docs/TECH_STACK.md), [roadmap vigente](./docs/ROADMAP.md) e [convenções](./docs/PROJECT_CONVENTIONS.md). As integrações e automações abaixo descrevem a visão ampla futura, não requisitos do gerador atual.
+
 Construir um motor independente que planeja, gera, agenda e publica conteúdo em redes sociais sem intervenção diária. Validar primeiro com o Spendwise, utilizando aquisição orgânica, sem anúncios e sem GPU local. Posteriormente, oferecer uma interface SaaS que utiliza a mesma API. O projeto se chama PostFlow; PostFlow Engine identifica o motor e PostFlow Studio identifica a futura interface.
 
 - **Etapa 1 — PostFlow Engine:** backend headless, hospedado na nuvem, configurado por CLI/Postman/OpenAPI; Instagram e Threads; processamento de IA remoto; execução mesmo com computador desligado.
@@ -45,7 +47,7 @@ flowchart TD
   CLI[CLI / Postman / OpenAPI] --> API[PostFlow Engine - Hono]
   UI[PostFlow Studio - futuro] --> API
   CRON[Cloudflare Cron] --> JOB[Job dispatcher]
-  API --> DB[(PostgreSQL)]
+  API --> DB[(Persistência por etapa)]
   API --> JOB
   JOB --> PLAN[Planner + Brand Context]
   PLAN --> AI[Gemini / Groq / OpenRouter]
@@ -67,8 +69,9 @@ Separar domínio, casos de uso e adaptadores. O frontend nunca chama provedores 
 | API | Hono | Fastify em runtime Node tradicional |
 | Backend | Cloudflare Workers | Render (free pode hibernar) |
 | Cron | Cloudflare Cron Triggers | scheduler externo autorizado |
-| Banco | Supabase PostgreSQL | D1 se optar por SQLite e aceitar diferenças |
-| ORM | Drizzle | driver compatível com Workers; testar Hyperdrive/pooler ou acesso HTTP |
+| Persistência atual | Arquivos JSON | Sem banco para os próximos incrementos locais |
+| Banco posterior | Avaliar SQLite quando necessário | D1 se Workers for escolhido; PostgreSQL somente em avaliação distante e justificada |
+| ORM posterior | Drizzle como candidato | Não obrigatório para a etapa JSON; adoção junto da escolha posterior do banco |
 | Auth | Supabase Auth | token admin temporário no MVP |
 | Validação | Zod | schemas compartilhados |
 | Documentação | OpenAPI / Swagger | acesso administrativo protegido |
@@ -76,7 +79,7 @@ Separar domínio, casos de uso e adaptadores. O frontend nunca chama provedores 
 | Imagem | Cloudflare Workers AI (ex. FLUX Schnell) | templates programáticos |
 | Storage | Cloudflare R2 | URL temporária acessível à Meta |
 | Front futuro | React + Vite + Mantine + Zustand | Cloudflare Pages |
-| Testes | Vitest | mocks HTTP e integração PostgreSQL |
+| Testes atuais | node:test | Transporte simulado e experimento local SQLite/D1; banco não é dependência do gerador |
 | CI/CD | GitHub Actions + Wrangler | deploy separado por ambiente |
 | Vídeo futuro | FFmpeg + TTS remoto | worker Node/container dedicado |
 
@@ -118,11 +121,11 @@ postflow/
   packages/
     contracts/ schemas/ api-client/
   docs/
-  pnpm-workspace.yaml
+  package-lock.json
   package.json
 ```
 
-Usar pnpm workspaces; não exigir Nx/Turborepo. Cada módulo contém domínio, application, infrastructure e HTTP quando necessário. Dependências apontam para contratos do domínio; SDKs externos ficam nos adaptadores. Configuração por ambiente, migrations versionadas, fixtures de teste, README de setup. Não armazenar secrets no Git.
+Usar npm workspaces com lockfile único; não exigir Nx/Turborepo. A árvore acima é a visão futura; a organização efetiva está em MONOREPO_STRUCTURE.md. Features, rotas, contratos e adaptadores seguem as convenções do Spendwise, sem camadas vazias. Configuração por ambiente, fixtures de teste e README de setup. Migrations entram apenas quando um banco for adotado; o spike existente não antecipa essa etapa. Não armazenar secrets no Git.
 
 ## 7. Modelo de dados
 
@@ -290,17 +293,19 @@ Cores ilustrativas; confirmar identidade real. Não assumir URL ou funcionalidad
 
 ## 14. Roadmap de implementação
 
+Esta sequência ampla de origem foi substituída pelo [roadmap vigente](./docs/ROADMAP.md). Não executar os requisitos de banco abaixo como pré-condição da criação de posts: JSON agora, SQLite quando houver necessidade posterior e PostgreSQL somente em avaliação distante. Testes sociais também não bloqueiam o gerador.
+
 ### Fase 0 — Prova de viabilidade (antes de construir tudo)
-- [ ] Criar contas Cloudflare/Supabase e conferir franquias/uso comercial.
+- [ ] Conferir serviços cloud e franquias apenas quando necessários à etapa correspondente.
 - [ ] Criar app Meta e autorizar contas próprias; testar post de texto Threads e imagem Instagram.
 - [ ] Testar uma geração de texto e uma imagem remotas; medir uso e latência.
-- [ ] Testar cron Worker, acesso ao PostgreSQL e ingestão de URL R2 pela Meta.
+- [ ] Na etapa de automação, testar cron, persistência durável escolhida e ingestão de mídia pela Meta; não exigir PostgreSQL.
 - [ ] Documentar restrições, escopos e versões reais.
 
 Saída: publicação real autorizada em cada canal e custo observado; se bloqueado, manter modo dry-run e resolver permissões antes de prometer automação.
 
 ### Fase 1 — Fundação
-- [ ] Monorepo, Hono, Wrangler, Drizzle, migrations, Zod, OpenAPI.
+- [ ] Workspace, contratos, geração e persistência JSON; API, ORM e migrations somente conforme necessidade das etapas futuras.
 - [ ] Workspaces, memberships, brands, social_accounts, contents, jobs.
 - [ ] Auth administrativa, secrets, CI e ambientes.
 
@@ -384,4 +389,4 @@ Hipóteses de planos (não lançar sem cálculo): Free R$0, 1 marca/2 contas/10 
 
 Decisões provisórias: Hono/Workers, Supabase/Drizzle, Gemini/Groq, Workers AI/R2, Pages para Studio, horários Brasília, volume 4 posts/dia útil, nomes e preços. Confirmar identidade visual e funcionalidades reais do Spendwise, licenças, cotas, versões APIs, orçamento e permissões. Nenhum deploy, teste real ou aprovação foi realizado neste documento.
 
-**Primeiro próximo passo:** executar Fase 0 com um post Threads e uma imagem Instagram em contas próprias autorizadas, medir custo e registrar os contratos reais. Somente depois construir o motor completo. Não desenvolver frontend antes de comprovar o fluxo autônomo.
+**Próximo passo vigente:** continuar o gerador organizado por features, refinar prompts e implementar histórico/revisão em arquivos JSON. Seguir o roadmap vigente para arte, publicação, eventual adoção de SQLite e automação. PostgreSQL não é requisito dessas entregas; interface também não o torna obrigatório.

@@ -1,0 +1,17 @@
+{
+  "name": "@postflow/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./generation": "./src/generation.ts",
+    "./brands": "./src/brands.ts",
+    "./art": "./src/art.ts",
+    "./library": "./src/library.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

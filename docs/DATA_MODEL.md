@@ -1,6 +1,12 @@
 # Modelo de dados proposto
 
-Não há migrations implementadas. IDs UUID; instantes UTC; dados de negócio com workspace_id. Garantir referências no mesmo workspace por constraints compostas e autorização server-side, não apenas por filtros convencionais.
+Modelo alvo para a API futura. O gerador atual guarda JSON; o experimento de infraestrutura implementa somente workspaces, brands e jobs em SQLite/D1, com migration própria, sem representar o modelo completo. IDs UUID em TEXT; instantes UTC ISO para registros e epoch em milissegundos para leases. Garantir referências no mesmo workspace por constraints compostas e autorização server-side, não apenas por filtros convencionais.
+
+## Modelo local já implementado
+
+O backend local usa `packages/contracts/src/library.ts`: marca identificada por slug validado, versões numéricas imutáveis com contexto/hash/data; request UUID com input/snapshot e IDs pré-atribuídos dos três drafts; checkpoint da resposta; geração UUID com três drafts UUID em revisão 1/status DRAFT e metadados do provider. Timestamps UTC ISO. Snapshot preserva o contexto original mesmo após atualizar a marca.
+
+Esse modelo não implementa as tabelas SaaS abaixo, autenticação entre usuários, edição/aprovação ou migração dos arquivos antigos. O agrupamento de três drafts em um JSON permite publicar um registro completo por gravação, sem banco. Arquivos inválidos falham explicitamente, sem histórico vazio fictício.
 
 ## Primeiro corte
 

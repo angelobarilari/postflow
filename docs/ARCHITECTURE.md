@@ -4,6 +4,8 @@ Monólito modular. CLI/HTTP → casos de uso → regras e portas → adaptadores
 
 ## Primeiro corte
 
+Implementação inicial local: contexto, drafts, revisões e consumo em arquivos JSON, com exportação Markdown e mídia local conforme entrar no escopo. Os módulos abaixo descrevem responsabilidades progressivas; jobs persistidos em banco e autenticação HTTP não são pré-requisitos do gerador. Adoção de SQLite é posterior e condicional; PostgreSQL fica para avaliação distante, conforme STORAGE e ROADMAP.
+
 - `brands`: contexto e versões; somente fatos confirmados.
 - `contents`: solicitações, revisões, validação, aprovação e exportação.
 - `jobs`: execução persistida, lease e status consultável. No ambiente local, comando administrativo processa jobs; não precisa cron cloud nesta etapa.
@@ -13,6 +15,8 @@ Monólito modular. CLI/HTTP → casos de uso → regras e portas → adaptadores
 O domínio não conhece SDK, HTTP ou banco. Não é necessário extrair packages/domain até existir compartilhamento real. A API nunca depende do Studio.
 
 ## Geração confiável
+
+Fluxo local implementado em backend: carregar versão/snapshot da marca → validar entrada → obter lock/reservar consumo em JSON → salvar request com IDs de drafts → gerar → validar e salvar resposta → materializar três drafts em um registro completo de histórico. Consulta e listagem não chamam IA. Checkpoint permite recuperação idempotente quando a resposta existe; não há repetição automática de efeito remoto incerto. Edição, aprovação e exportação dedicada ainda pendentes. O fluxo de API/jobs abaixo é alvo da etapa assíncrona futura.
 
 Autenticar → autorizar workspace → validar e reservar limite → registrar job com contexto/prompt versionados → gerar → validar → persistir revisão e uso → concluir job. Uma falha não vira draft vazio bem-sucedido.
 

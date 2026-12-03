@@ -1,0 +1,49 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash, randomUUID } from 'node:crypto';
+import { resolve } from 'node:path';
+import type { renderCard } from './render-card.ts';
+
+export async function exportCard(
+  directory: string,
+  card: Awaited<ReturnType<typeof renderCard>>,
+  elapsedMs: number,
+) {
+  await mkdir(directory, { recursive: true });
+  const stem = `${Date.now()}-${card.input.language}-${randomUUID()}`;
+  const pngPath = resolve(directory, `${stem}.png`),
+    jpegPath = resolve(directory, `${stem}.jpg`);
+  const metadataPath = resolve(directory, `${stem}.json`);
+  await writeFile(pngPath, card.png);
+  await writeFile(jpegPath, card.jpeg);
+  await writeFile(
+    metadataPath,
+    JSON.stringify(
+      {
+        input: card.input,
+        templateVersion: card.templateVersion,
+        ...card.dimensions,
+        elapsedMs,
+        runtime: process.version,
+        sharpVersions: card.sharpVersions,
+        font: 'Arial (host-installed)',
+        requiresHumanReview: true,
+        officialBrandArtwork: false,
+        files: {
+          png: {
+            path: pngPath,
+            bytes: card.png.length,
+            sha256: createHash('sha256').update(card.png).digest('hex'),
+          },
+          jpeg: {
+            path: jpegPath,
+            bytes: card.jpeg.length,
+            sha256: createHash('sha256').update(card.jpeg).digest('hex'),
+          },
+        },
+      },
+      null,
+      2,
+    ),
+  );
+  return { pngPath, jpegPath, metadataPath };
+}

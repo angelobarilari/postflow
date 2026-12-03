@@ -8,7 +8,17 @@ O usuário definiu inglês (`en`) como idioma principal do piloto e português b
 
 O usuário escolheu **PostFlow** como nome do projeto. Pasta e identificador técnico: `postflow`. O motor é **PostFlow Engine** e a interface futura é **PostFlow Studio**. A escolha do nome não representa verificação de marca ou domínio.
 
+**Sequência de persistência confirmada:** continuar com JSON nos incrementos atuais. Adiar SQLite para quando arquivos deixarem de atender ou for necessário preparar operação contínua na nuvem. PostgreSQL fica ainda mais distante, como avaliação condicional na expansão/SaaS, somente com necessidade real demonstrada. Interface não é motivo automático para migrar. O spike SQLite/D1 existente não autoriza antecipar sua adoção.
+
 ## Defaults propostos para implementação
+
+### Primeiro experimento confirmado
+
+Começar com um gerador genérico para testes, usando Spendwise como contexto de exemplo e posts inicialmente em inglês. Fatos promocionais, URL e assets definitivos não bloqueiam esse experimento: usar conteúdo educativo e não alegar funcionalidades ou disponibilidade pública não confirmadas.
+
+O tom será um parâmetro de geração, preparado para um seletor na interface futura. Presets iniciais propostos: `playful` (divertido), `serious` (sério), `gentle` (suave), `educational` (educativo) e `bold` (direto/provocativo). O usuário definiu a direção; os nomes e limites dos presets são propostas de implementação. Tom não altera fatos nem permite promessas financeiras.
+
+O experimento recebe contexto, tema, idioma e tom e devolve um draft exportável. Não exige banco, OAuth, deploy, interface ou jobs persistentes. A fundação local também começa com arquivos; jobs e banco entram apenas na fase em que forem necessários. Ver [exemplos e contrato do experimento](./GENERATOR_EXPERIMENT.md).
 
 | Tema | Proposta | Validação necessária |
 | --- | --- | --- |
@@ -16,7 +26,7 @@ O usuário escolheu **PostFlow** como nome do projeto. Pasta e identificador té
 | Interface operacional | CLI/API administrativa | Spike de contrato e runtime |
 | Publicação | Fase posterior à criação, sob comando antes de recorrência | Acesso oficial às contas próprias |
 | Arquitetura | Monólito modular API-first, workspace em dados de negócio | Spikes de persistência e isolamento |
-| Stack | TypeScript, Hono, Zod, Drizzle/PostgreSQL, Workers | Ver TECH_STACK e RESEARCH |
+| Stack | TypeScript, Hono, Zod, JSON no gerador; SQLite/Drizzle/D1 no experimento de persistência | Ver TECH_STACK, STORAGE e RESEARCH |
 | Imagem | Template determinístico primeiro; fundo gerado opcional | Rasterização e qualidade reais |
 | IA | Um provider de texto primeiro; adaptador substituível | Disponibilidade, licença, qualidade e cota |
 | Custo | Chamadas pagas desligadas; sem fallback pago automático | Cotas e controle técnico comprovados |
@@ -27,8 +37,18 @@ Estas propostas não são decisões técnicas aprovadas ou spikes concluídos. M
 
 ## Pendências de produto e operação
 
+PostgreSQL foi antecipado sem necessidade comprovada. JSON permanece na etapa atual e nos próximos incrementos locais enquanto suficiente; SQLite é uma opção posterior, não a próxima tarefa obrigatória. D1 só é candidato se mantivermos Workers. PostgreSQL será reavaliado ainda mais adiante, se necessário. Npm workspaces e lockfile único adotados, junto das convenções de organização do Spendwise, inclusive nos experimentos.
+
+O usuário avaliou os primeiros textos como bons e autorizou continuar o desenvolvimento em paralelo ao refinamento dos prompts. Isso não aprova automaticamente todo texto futuro nem autoriza publicação nas redes.
+
+Primeira entrega da Fase 2: backend local e CLI com importação de marca versionada e fluxo gerar/salvar/listar/consultar em JSON. Provider/prompt/consumo foram promovidos do spike; exemplos antigos ficam preservados, sem migração silenciosa. Um operador local, sem credenciais de API para ler arquivos e sem servidor HTTP; autenticação entre usuários, edição/aprovação e exportação dedicada continuam futuras. Reservas e pausa existentes não foram reiniciadas.
+
+Provider escolhido para o primeiro spike: Groq, plano Free confirmado pelo usuário, modelo `openai/gpt-oss-120b`. Gemini permanece alternativa. Limites locais: 10 chamadas e 50 mil tokens reservados/dia UTC, sem retry/fallback. Política não verifica plano remotamente nem garante ausência de cobrança se ele mudar. Chave somente em `.env`.
+
+Viabilidade de arte: template determinístico com Sharp 0.35.6 no Node local, sem IA de imagem, GPU ou banco. PNG/JPEG EN e pt-BR validados e inspecionados. Fonte do host e cores de teste não são assets oficiais da marca. Não levar Sharp ao Worker por suposição; hospedagem de composição é decisão posterior. Fontes de limites/uso/dados dos serviços estão em SERVICE_VALIDATION. Fases 0 e 1 encerradas para esse escopo local; fundação integrada permanece na Fase 2.
+
 - Confirmar fatos, URL pública, funcionalidades divulgáveis e assets oficiais do Spendwise antes do primeiro lote promocional.
-- Escolher conta/provider disponível para o spike e verificar condições atuais; não assumir gratuidade.
+- [x] Escolher Groq Free para o spike; condições e limites consultados, geração real validada. Billing não auditado no painel.
 - Confirmar se o objetivo de R$ 0 admite serviços que exigem cartão. Até lá, não provisionar recurso faturável.
 - Definir retenção de conteúdo/mídia antes do piloto na nuvem e responsáveis pela operação.
 - Confirmar canais/contas próprias quando iniciar a fase social; não bloquear criação offline de drafts por falta de OAuth.

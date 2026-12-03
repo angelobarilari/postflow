@@ -1,0 +1,41 @@
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+import { parseArguments, type Command, type Options } from './config/cli-arguments.ts';
+import { brandCommands } from './features/brands/brand-commands.ts';
+import { draftCommands } from './features/contents/draft-commands.ts';
+import { generateCommand } from './features/contents/generate-command.ts';
+import { OperationError } from './lib/operation-error.ts';
+
+async function main() {
+  const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
+  const context = { projectRoot, stateDir: resolve(projectRoot, '.postflow') };
+  const { command, options } = parseArguments(process.argv.slice(2));
+  const handlers: Record<Command, (options: Options) => unknown> = {
+    help: () => ({
+      commands: {
+        'brands:import': '--brand <slug> --file <context.json relative to repository>',
+        'brands:list': '',
+        'brands:show': '--brand <slug>',
+        generate:
+          '--brand <slug> --topic <text> [--tone playful|serious|gentle|educational|bold] [--language en|pt-BR]',
+        'drafts:list': '--brand <slug>',
+        'drafts:show': '--brand <slug> --id <draft UUID>',
+        'drafts:recover':
+          '--brand <slug> --generation <generation UUID>; saved responses only, no IA call',
+      },
+    }),
+    ...brandCommands(context),
+    ...draftCommands(context),
+    generate: (options) => generateCommand(context, options),
+  };
+  console.log(JSON.stringify(await handlers[command](options), null, 2));
+}
+
+main().catch((error: unknown) => {
+  if (error instanceof OperationError) console.error(`${error.code}: ${error.message}`);
+  else
+    console.error(
+      'OPERATION_FAILED: check input and local files. No automatic retry or paid fallback.',
+    );
+  process.exitCode = 1;
+});

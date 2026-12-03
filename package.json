@@ -1,0 +1,37 @@
+{
+  "name": "postflow",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.0 <23"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "backend",
+    "spikes/text-generation",
+    "spikes/infrastructure",
+    "spikes/media-template"
+  ],
+  "scripts": {
+    "postflow": "npm run cli --workspace=@postflow/backend --",
+    "generate": "npm run generate --workspace=@postflow/backend --",
+    "spike:text": "npm run generate --workspace=@postflow/text-generation-spike --",
+    "art": "npm run render --workspace=@postflow/media-template-spike --",
+    "lint": "biome lint --error-on-warnings backend packages spikes --max-diagnostics=30",
+    "format": "prettier --write package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json",
+    "format:check": "prettier --check package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspace=@postflow/backend && npm run build --workspace=@postflow/infrastructure-spike",
+    "test": "npm run test --workspace=@postflow/backend && npm run test --workspace=@postflow/media-template-spike",
+    "test:infrastructure": "npm run build && npm run test --workspace=@postflow/infrastructure-spike",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:infrastructure"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@cloudflare/workers-types": "5.20261201.1",
+    "@types/node": "22.20.7",
+    "esbuild": "0.27.3",
+    "prettier": "3.8.3",
+    "typescript": "5.9.3"
+  }
+}
