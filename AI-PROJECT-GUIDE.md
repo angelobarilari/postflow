@@ -1,0 +1,13 @@
+# Guia do projeto PostFlow
+
+Leia o [brief](./PROJECT_BRIEF.md), as [decisões](./docs/DECISIONS.md), o [roadmap](./docs/ROADMAP.md) e o [workflow](./docs/DEVELOPMENT_WORKFLOW.md) antes de implementar.
+
+- O roadmap registra status; decisões registram regras e perguntas abertas. A especificação original é referência histórica.
+- Primeiro criar posts sem frontend. Não antecipar Studio, billing, chat, novas redes ou dependências de interface.
+- Não copiar a stack Firebase/React do Spendwise automaticamente. Reutilizar organização, contratos, isolamento, critérios de saída e evidência.
+- TypeScript estrito, schemas compartilhados, regras puras e adaptadores externos isolados são a direção proposta. Runtime e versões dependem dos spikes.
+- Não criar pastas vazias nem microserviços. Adicionar módulos quando houver comportamento.
+- Preservar alterações do usuário. Nunca registrar secrets ou dados financeiros do Spendwise.
+- Testes comuns usam fixtures e providers simulados; chamadas reais ficam explícitas e separadas.
+- Atualizar docs junto da implementação e informar exatamente quais checks foram executados.
+- Não marcar hipótese, teste planejado, aprovação ou deploy como concluído sem evidência.

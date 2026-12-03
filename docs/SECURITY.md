@@ -1,0 +1,21 @@
+# Segurança e operação
+
+## Primeiro corte
+
+- Credenciais no ambiente/secret manager; ignorar `.env` e fornecer apenas exemplos sem valores reais.
+- Autenticar no servidor e vincular credencial administrativa a ator/workspace. Validar autorização em toda leitura, escrita e exportação.
+- Limitar volume, tamanho, tempo e concorrência de geração. Não enviar secrets ou dados pessoais ao modelo.
+- Reservar consumo atomicamente antes de chamar provider; bloquear quando cota ou custo forem incertos. Sem fallback pago implícito.
+- Logs com requestId/jobId, provider e resultado sanitizado; sem tokens, prompts privados completos ou dados financeiros.
+- Storage privado; exportação por acesso autenticado ou URL temporária com validade adequada.
+- Definir retenção e exclusão antes de uso contínuo; backups e restauração antes de depender de persistência cloud.
+
+## Antes de publicar
+
+OAuth state aleatório de uso único vinculado a ator/marca/workspace, expiração e redirect controlado. Tokens cifrados com chave fora do banco e rotação. Verificar scopes e expiração atuais. Revogação/desconexão pausa envios e cancela jobs futuros pertinentes.
+
+Antes do envio, revalidar conta, revisão aprovada, contexto, autorização, orçamento e pausa. Timeout com efeito remoto incerto bloqueia retry cego. Kill switch deve impedir novos envios; requisição já transmitida pode concluir e precisa de reconciliação.
+
+## Futuro
+
+Importador de URLs exige proteção SSRF e limites, mas não faz parte do primeiro corte. SaaS exige identidade de usuários, RBAC, revisão de privacidade/exclusão e requisitos oficiais para terceiros. Não antecipar essas integrações para gerar drafts.
