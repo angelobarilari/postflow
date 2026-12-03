@@ -6,6 +6,8 @@
 
 ## 1. Visão e decisões
 
+**Atualização de implementação:** JSON permanece na geração e nos próximos incrementos locais. SQLite será avaliado mais adiante, quando necessário; D1 só é candidato se mantivermos Workers. PostgreSQL fica ainda mais distante, condicionado a necessidade real, sem adoção automática junto da interface. O workspace usa npm. Consulte [STORAGE](./docs/STORAGE.md), [TECH_STACK](./docs/TECH_STACK.md), [roadmap vigente](./docs/ROADMAP.md) e [convenções](./docs/PROJECT_CONVENTIONS.md). As integrações e automações abaixo descrevem a visão ampla futura, não requisitos do gerador atual.
+
 Construir um motor independente que planeja, gera, agenda e publica conteúdo em redes sociais sem intervenção diária. Validar primeiro com o Spendwise, utilizando aquisição orgânica, sem anúncios e sem GPU local. Posteriormente, oferecer uma interface SaaS que utiliza a mesma API. O projeto se chama PostFlow; PostFlow Engine identifica o motor e PostFlow Studio identifica a futura interface.
 
 - **Etapa 1 — PostFlow Engine:** backend headless, hospedado na nuvem, configurado por CLI/Postman/OpenAPI; Instagram e Threads; processamento de IA remoto; execução mesmo com computador desligado.
@@ -22,19 +24,19 @@ Proposta de valor: “Conecte suas redes, conte sobre seu negócio e deixe a IA 
 
 ## 3. Escopo e não objetivos
 
-| Recurso | Engine | Studio inicial | Futuro |
-|---|---|---|---|
-| Marcas, workspaces e contexto | Sim | Interface | Equipes avançadas |
-| Threads e Instagram | Sim | Interface | Mais canais |
-| Texto e imagem | Sim | Editor e prévia | Vídeo e carrossel avançado |
-| Agenda, fila e publicação | Sim | Calendário | Otimização por métricas |
-| Aprovação manual/automática | Sim | Interface | Fluxos de equipe |
-| Histórico e logs | Sim | Dashboard | Analytics avançado |
-| Chat e tool calling | Não | Sim | Agente orientado a objetivos |
-| Importação de site | Opcional após motor | Sim | Documentos e RAG |
-| LinkedIn | Não | Após validação | Páginas empresariais |
-| TikTok e YouTube Shorts | Não | Não | Após revisão de políticas |
-| Pagamentos | Não | Após beta | Planos e créditos |
+| Recurso                       | Engine              | Studio inicial  | Futuro                       |
+| ----------------------------- | ------------------- | --------------- | ---------------------------- |
+| Marcas, workspaces e contexto | Sim                 | Interface       | Equipes avançadas            |
+| Threads e Instagram           | Sim                 | Interface       | Mais canais                  |
+| Texto e imagem                | Sim                 | Editor e prévia | Vídeo e carrossel avançado   |
+| Agenda, fila e publicação     | Sim                 | Calendário      | Otimização por métricas      |
+| Aprovação manual/automática   | Sim                 | Interface       | Fluxos de equipe             |
+| Histórico e logs              | Sim                 | Dashboard       | Analytics avançado           |
+| Chat e tool calling           | Não                 | Sim             | Agente orientado a objetivos |
+| Importação de site            | Opcional após motor | Sim             | Documentos e RAG             |
+| LinkedIn                      | Não                 | Após validação  | Páginas empresariais         |
+| TikTok e YouTube Shorts       | Não                 | Não             | Após revisão de políticas    |
+| Pagamentos                    | Não                 | Após beta       | Planos e créditos            |
 
 Não treinar modelos, não exigir GPU, não criar aplicativo mobile, não implementar editor gráfico completo ou publicar comentários em massa no MVP.
 
@@ -45,7 +47,7 @@ flowchart TD
   CLI[CLI / Postman / OpenAPI] --> API[PostFlow Engine - Hono]
   UI[PostFlow Studio - futuro] --> API
   CRON[Cloudflare Cron] --> JOB[Job dispatcher]
-  API --> DB[(PostgreSQL)]
+  API --> DB[(Persistência por etapa)]
   API --> JOB
   JOB --> PLAN[Planner + Brand Context]
   PLAN --> AI[Gemini / Groq / OpenRouter]
@@ -61,24 +63,25 @@ Separar domínio, casos de uso e adaptadores. O frontend nunca chama provedores 
 
 ## 5. Stack e hospedagem
 
-| Camada | Escolha inicial | Alternativa / observação |
-|---|---|---|
-| Linguagem | TypeScript | strict mode |
-| API | Hono | Fastify em runtime Node tradicional |
-| Backend | Cloudflare Workers | Render (free pode hibernar) |
-| Cron | Cloudflare Cron Triggers | scheduler externo autorizado |
-| Banco | Supabase PostgreSQL | D1 se optar por SQLite e aceitar diferenças |
-| ORM | Drizzle | driver compatível com Workers; testar Hyperdrive/pooler ou acesso HTTP |
-| Auth | Supabase Auth | token admin temporário no MVP |
-| Validação | Zod | schemas compartilhados |
-| Documentação | OpenAPI / Swagger | acesso administrativo protegido |
-| Texto | Gemini API | Groq, OpenRouter como fallback |
-| Imagem | Cloudflare Workers AI (ex. FLUX Schnell) | templates programáticos |
-| Storage | Cloudflare R2 | URL temporária acessível à Meta |
-| Front futuro | React + Vite + Mantine + Zustand | Cloudflare Pages |
-| Testes | Vitest | mocks HTTP e integração PostgreSQL |
-| CI/CD | GitHub Actions + Wrangler | deploy separado por ambiente |
-| Vídeo futuro | FFmpeg + TTS remoto | worker Node/container dedicado |
+| Camada             | Escolha inicial                          | Alternativa / observação                                                              |
+| ------------------ | ---------------------------------------- | ------------------------------------------------------------------------------------- |
+| Linguagem          | TypeScript                               | strict mode                                                                           |
+| API                | Hono                                     | Fastify em runtime Node tradicional                                                   |
+| Backend            | Cloudflare Workers                       | Render (free pode hibernar)                                                           |
+| Cron               | Cloudflare Cron Triggers                 | scheduler externo autorizado                                                          |
+| Persistência atual | Arquivos JSON                            | Sem banco para os próximos incrementos locais                                         |
+| Banco posterior    | Avaliar SQLite quando necessário         | D1 se Workers for escolhido; PostgreSQL somente em avaliação distante e justificada   |
+| ORM posterior      | Drizzle como candidato                   | Não obrigatório para a etapa JSON; adoção junto da escolha posterior do banco         |
+| Auth               | Supabase Auth                            | token admin temporário no MVP                                                         |
+| Validação          | Zod                                      | schemas compartilhados                                                                |
+| Documentação       | OpenAPI / Swagger                        | acesso administrativo protegido                                                       |
+| Texto              | Gemini API                               | Groq, OpenRouter como fallback                                                        |
+| Imagem             | Cloudflare Workers AI (ex. FLUX Schnell) | templates programáticos                                                               |
+| Storage            | Cloudflare R2                            | URL temporária acessível à Meta                                                       |
+| Front futuro       | React + Vite + Mantine + Zustand         | Cloudflare Pages                                                                      |
+| Testes atuais      | node:test                                | Transporte simulado e experimento local SQLite/D1; banco não é dependência do gerador |
+| CI/CD              | GitHub Actions + Wrangler                | deploy separado por ambiente                                                          |
+| Vídeo futuro       | FFmpeg + TTS remoto                      | worker Node/container dedicado                                                        |
 
 ### 5.1 Custos e limites
 
@@ -87,6 +90,7 @@ Os planos gratuitos citados na conversa são referências a confirmar, não cota
 Antes de deploy, conferir limites de CPU, duração, subrequests, cron, tamanho de mídia, banco, egress, retenção e política comercial. Configurar orçamento por provider, limite de geração por dia e alertas. Um alerta não é um hard cap: bloquear chamadas no próprio código antes de exceder orçamento; reservar consumo estimado atomicamente, reconciliar uso real, pausar quando incerto. Não habilitar fallback pago sem autorização explícita. Custos futuros incluem IA, mídia, banco, infraestrutura, domínio, impostos e pagamentos.
 
 Links oficiais para validação (não reconsultados nesta especificação):
+
 - https://developers.cloudflare.com/workers/platform/limits/
 - https://developers.cloudflare.com/workers-ai/platform/pricing/
 - https://developers.cloudflare.com/r2/pricing/
@@ -118,33 +122,33 @@ postflow/
   packages/
     contracts/ schemas/ api-client/
   docs/
-  pnpm-workspace.yaml
+  package-lock.json
   package.json
 ```
 
-Usar pnpm workspaces; não exigir Nx/Turborepo. Cada módulo contém domínio, application, infrastructure e HTTP quando necessário. Dependências apontam para contratos do domínio; SDKs externos ficam nos adaptadores. Configuração por ambiente, migrations versionadas, fixtures de teste, README de setup. Não armazenar secrets no Git.
+Usar npm workspaces com lockfile único; não exigir Nx/Turborepo. A árvore acima é a visão futura; a organização efetiva está em MONOREPO_STRUCTURE.md. Features, rotas, contratos e adaptadores seguem as convenções do Spendwise, sem camadas vazias. Configuração por ambiente, fixtures de teste e README de setup. Migrations entram apenas quando um banco for adotado; o spike existente não antecipa essa etapa. Não armazenar secrets no Git.
 
 ## 7. Modelo de dados
 
 Todas as entidades de negócio possuem workspace_id, timestamps e IDs UUID. FK composta ou validação transacional garante que referências pertencem ao mesmo workspace. Índices para buscas por workspace, status e data.
 
-| Entidade | Campos principais |
-|---|---|
-| users | id, auth_subject, email |
-| workspaces | id, name, timezone, status |
-| memberships | workspace_id, user_id, role (owner/admin/editor/viewer) |
-| brands | id, workspace_id, name, website, description, audience, tone, languages, goals, colors, guidelines, version |
-| brand_sources | brand_id, type, url, extracted_text, verified_at, status |
-| social_accounts | brand_id, platform, external_id, username, token_ciphertext, expires_at, scopes, status |
-| content_plans | brand_id, date, goal, pillar, format, status |
-| contents | brand_id, platform, title, body, format, prompt_version, model, status, revision |
-| media_assets | content_id, object_key, mime, size, checksum, expires_at |
-| automations | brand_id, enabled, timezone, schedule, rules, approval_mode, next_run_at |
-| publications | content_id, account_id, scheduled_at, status, external_id, container_id, idempotency_key, published_at |
-| jobs | type, payload, status, attempts, run_at, lease_until, last_error, dedupe_key |
-| provider_usage | provider, model, tokens/units, estimated_cost, actual_cost, timestamp |
-| analytics_snapshots | publication_id, metrics_json, collected_at |
-| audit_logs | actor_id, action, entity, metadata, created_at |
+| Entidade            | Campos principais                                                                                           |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| users               | id, auth_subject, email                                                                                     |
+| workspaces          | id, name, timezone, status                                                                                  |
+| memberships         | workspace_id, user_id, role (owner/admin/editor/viewer)                                                     |
+| brands              | id, workspace_id, name, website, description, audience, tone, languages, goals, colors, guidelines, version |
+| brand_sources       | brand_id, type, url, extracted_text, verified_at, status                                                    |
+| social_accounts     | brand_id, platform, external_id, username, token_ciphertext, expires_at, scopes, status                     |
+| content_plans       | brand_id, date, goal, pillar, format, status                                                                |
+| contents            | brand_id, platform, title, body, format, prompt_version, model, status, revision                            |
+| media_assets        | content_id, object_key, mime, size, checksum, expires_at                                                    |
+| automations         | brand_id, enabled, timezone, schedule, rules, approval_mode, next_run_at                                    |
+| publications        | content_id, account_id, scheduled_at, status, external_id, container_id, idempotency_key, published_at      |
+| jobs                | type, payload, status, attempts, run_at, lease_until, last_error, dedupe_key                                |
+| provider_usage      | provider, model, tokens/units, estimated_cost, actual_cost, timestamp                                       |
+| analytics_snapshots | publication_id, metrics_json, collected_at                                                                  |
+| audit_logs          | actor_id, action, entity, metadata, created_at                                                              |
 
 Constraints: unique(workspace_id, platform, external_id) conforme política de conexão; unique de idempotency_key e dedupe_key; índices jobs(status, run_at), publications(status, scheduled_at). Tokens criptografados com chave fora do banco, versão de chave e rotação. RLS como defesa adicional quando aplicável; service role nunca no browser. Não armazenar token em logs.
 
@@ -174,27 +178,27 @@ Referências oficiais: https://developers.facebook.com/docs/instagram-platform/ 
 
 Prefixo `/v1`; JSON, paginação por cursor, timestamps ISO 8601, erros estruturados `{code,message,requestId}`. Mutations sensíveis exigem autenticação, RBAC e idempotency key. Swagger protegido; callback OAuth público apenas com state validado.
 
-| Método | Endpoint | Ação |
-|---|---|---|
-| GET/POST | /brands | listar/criar |
-| GET/PATCH | /brands/:id | consultar/editar contexto |
-| GET | /social-accounts | listar conexões sem tokens |
-| GET | /oauth/:platform/connect | iniciar autorização |
-| GET | /oauth/:platform/callback | concluir autorização |
-| DELETE | /social-accounts/:id | desconectar |
-| POST | /contents/generate | enfileirar geração (202 + jobId) |
-| GET | /contents | histórico |
-| PATCH | /contents/:id | editar draft e incrementar revisão |
-| POST | /contents/:id/approve | aprovar revisão específica |
-| GET/POST | /publications | consultar/criar agenda |
-| POST | /publications/:id/publish | solicitar publicação imediata |
-| POST | /publications/:id/cancel | cancelar antes do envio |
-| GET/POST | /automations | listar/criar regras |
-| PATCH | /automations/:id | editar/pausar |
-| GET | /jobs/:id | consultar execução |
-| GET | /analytics | métricas disponíveis |
-| POST | /workspaces/:id/pause | kill switch |
-| GET | /health | saúde mínima sem secrets |
+| Método    | Endpoint                  | Ação                               |
+| --------- | ------------------------- | ---------------------------------- |
+| GET/POST  | /brands                   | listar/criar                       |
+| GET/PATCH | /brands/:id               | consultar/editar contexto          |
+| GET       | /social-accounts          | listar conexões sem tokens         |
+| GET       | /oauth/:platform/connect  | iniciar autorização                |
+| GET       | /oauth/:platform/callback | concluir autorização               |
+| DELETE    | /social-accounts/:id      | desconectar                        |
+| POST      | /contents/generate        | enfileirar geração (202 + jobId)   |
+| GET       | /contents                 | histórico                          |
+| PATCH     | /contents/:id             | editar draft e incrementar revisão |
+| POST      | /contents/:id/approve     | aprovar revisão específica         |
+| GET/POST  | /publications             | consultar/criar agenda             |
+| POST      | /publications/:id/publish | solicitar publicação imediata      |
+| POST      | /publications/:id/cancel  | cancelar antes do envio            |
+| GET/POST  | /automations              | listar/criar regras                |
+| PATCH     | /automations/:id          | editar/pausar                      |
+| GET       | /jobs/:id                 | consultar execução                 |
+| GET       | /analytics                | métricas disponíveis               |
+| POST      | /workspaces/:id/pause     | kill switch                        |
+| GET       | /health                   | saúde mínima sem secrets           |
 
 ## 10. Contexto da marca e pipeline de IA
 
@@ -221,7 +225,16 @@ interface SocialPublisher {
 Gemini principal, Groq alternativa, OpenRouter opcional. Workers AI para imagem. Adaptadores convertem resposta para schema Zod, registram modelo/versão/uso e classificam erros. Fallback apenas para erro transitório/cota com provider autorizado e orçamento disponível; nunca para burlar moderação. Timeout, backoff e circuit breaker. Sem GPU local. Preferir saída estruturada, por exemplo:
 
 ```json
-{"pillar":"educacao_financeira","goal":"engagement","platform":"threads","format":"text","body":"...","cta":"...","claims":[],"mediaPrompt":null}
+{
+  "pillar": "educacao_financeira",
+  "goal": "engagement",
+  "platform": "threads",
+  "format": "text",
+  "body": "...",
+  "cta": "...",
+  "claims": [],
+  "mediaPrompt": null
+}
 ```
 
 ### 10.2 Qualidade e segurança editorial
@@ -251,15 +264,15 @@ Retry: 429 respeita Retry-After; 5xx/rede usa backoff exponencial com jitter (ex
 
 ```json
 {
-  "name":"Spendwise",
-  "description":"Aplicativo de organização financeira pessoal",
-  "audience":"Pessoas que desejam entender e organizar seus gastos",
-  "tone":"Casual, educativo, acessível",
-  "language":"en",
-  "secondaryLanguage":"pt-BR",
-  "goal":"organic_user_acquisition",
-  "pillars":["educação financeira","organização de despesas","economia","produto"],
-  "colors":{"primary":"#173B28","secondary":"#96E4B6"}
+  "name": "Spendwise",
+  "description": "Aplicativo de organização financeira pessoal",
+  "audience": "Pessoas que desejam entender e organizar seus gastos",
+  "tone": "Casual, educativo, acessível",
+  "language": "en",
+  "secondaryLanguage": "pt-BR",
+  "goal": "organic_user_acquisition",
+  "pillars": ["educação financeira", "organização de despesas", "economia", "produto"],
+  "colors": { "primary": "#173B28", "secondary": "#96E4B6" }
 }
 ```
 
@@ -267,12 +280,22 @@ Cores ilustrativas; confirmar identidade real. Não assumir URL ou funcionalidad
 
 ```json
 {
-  "timezone":"America/Sao_Paulo",
-  "enabled":false,
-  "approvalRequired":true,
-  "schedules":[
-    {"platform":"threads","times":["09:00","14:00","19:00"],"days":["mon","tue","wed","thu","fri"],"format":"text"},
-    {"platform":"instagram","times":["12:00"],"days":["mon","tue","wed","thu","fri"],"format":"image"}
+  "timezone": "America/Sao_Paulo",
+  "enabled": false,
+  "approvalRequired": true,
+  "schedules": [
+    {
+      "platform": "threads",
+      "times": ["09:00", "14:00", "19:00"],
+      "days": ["mon", "tue", "wed", "thu", "fri"],
+      "format": "text"
+    },
+    {
+      "platform": "instagram",
+      "times": ["12:00"],
+      "days": ["mon", "tue", "wed", "thu", "fri"],
+      "format": "image"
+    }
   ]
 }
 ```
@@ -290,23 +313,28 @@ Cores ilustrativas; confirmar identidade real. Não assumir URL ou funcionalidad
 
 ## 14. Roadmap de implementação
 
+Esta sequência ampla de origem foi substituída pelo [roadmap vigente](./docs/ROADMAP.md). Não executar os requisitos de banco abaixo como pré-condição da criação de posts: JSON agora, SQLite quando houver necessidade posterior e PostgreSQL somente em avaliação distante. Testes sociais também não bloqueiam o gerador.
+
 ### Fase 0 — Prova de viabilidade (antes de construir tudo)
-- [ ] Criar contas Cloudflare/Supabase e conferir franquias/uso comercial.
+
+- [ ] Conferir serviços cloud e franquias apenas quando necessários à etapa correspondente.
 - [ ] Criar app Meta e autorizar contas próprias; testar post de texto Threads e imagem Instagram.
 - [ ] Testar uma geração de texto e uma imagem remotas; medir uso e latência.
-- [ ] Testar cron Worker, acesso ao PostgreSQL e ingestão de URL R2 pela Meta.
+- [ ] Na etapa de automação, testar cron, persistência durável escolhida e ingestão de mídia pela Meta; não exigir PostgreSQL.
 - [ ] Documentar restrições, escopos e versões reais.
 
 Saída: publicação real autorizada em cada canal e custo observado; se bloqueado, manter modo dry-run e resolver permissões antes de prometer automação.
 
 ### Fase 1 — Fundação
-- [ ] Monorepo, Hono, Wrangler, Drizzle, migrations, Zod, OpenAPI.
+
+- [ ] Workspace, contratos, geração e persistência JSON; API, ORM e migrations somente conforme necessidade das etapas futuras.
 - [ ] Workspaces, memberships, brands, social_accounts, contents, jobs.
 - [ ] Auth administrativa, secrets, CI e ambientes.
 
 Saída: cadastrar marca e consultar API protegida em deploy cloud.
 
 ### Fase 2 — Geração
+
 - [ ] Providers remotos, orçamento, fallback, prompts versionados.
 - [ ] Brand Memory, histórico, planner, validação, drafts.
 - [ ] Imagem remota, templates e storage; preview por URL protegida.
@@ -314,6 +342,7 @@ Saída: cadastrar marca e consultar API protegida em deploy cloud.
 Saída: gerar conteúdo de ambos os canais sem publicação e sem GPU.
 
 ### Fase 3 — Integrações sociais
+
 - [ ] OAuth Threads/Instagram, token encryption, renovação, disconnect.
 - [ ] Publisher por plataforma, containers, status e reconciliação.
 - [ ] Publicação manual por endpoint e aprovação de revisão.
@@ -321,6 +350,7 @@ Saída: gerar conteúdo de ambos os canais sem publicação e sem GPU.
 Saída: publicar conteúdo autorizado e registrar ID remoto.
 
 ### Fase 4 — Automação
+
 - [ ] Regras recorrentes, timezone, cron, jobs duráveis, locks e dedupe.
 - [ ] Retry, DLQ, UNKNOWN, limites, kill switch e alertas.
 - [ ] Testar computador desligado, concorrência e recuperação após falha.
@@ -328,6 +358,7 @@ Saída: publicar conteúdo autorizado e registrar ID remoto.
 Saída: agenda executa autonomamente sem duplicações nos cenários testados.
 
 ### Fase 5 — Validação Spendwise
+
 - [ ] Primeiros dias em dry-run/revisão manual.
 - [ ] Habilitar autopilot progressivamente, monitorar por 30 dias.
 - [ ] Registrar tempo economizado, qualidade, falhas, custos e aquisição.
@@ -336,6 +367,7 @@ Saída: agenda executa autonomamente sem duplicações nos cenários testados.
 Saída: evidências de utilidade e custo antes de investir no Studio.
 
 ### Fase 6 — PostFlow Studio
+
 - [ ] Frontend independente, login, onboarding, marcas e contas.
 - [ ] Chat com IA, quick actions, editor, preview e calendário.
 - [ ] Autopilot visual, histórico, métricas e configuração de providers.
@@ -343,6 +375,7 @@ Saída: evidências de utilidade e custo antes de investir no Studio.
 - [ ] Assinaturas após validar custo unitário e disposição a pagar.
 
 ### Fase 7 — Expansão
+
 LinkedIn, carrosséis, reaproveitamento, campanhas, equipes, analytics avançado, experimentos, vídeos, TikTok/YouTube somente se APIs e políticas permitirem. Não expandir antes de estabilizar o motor.
 
 ## 15. Testes e critérios de aceite
@@ -371,17 +404,17 @@ Hipóteses de planos (não lançar sem cálculo): Free R$0, 1 marca/2 contas/10 
 
 ## 18. Riscos, decisões abertas e checklist de lançamento
 
-| Risco | Mitigação |
-|---|---|
-| Meta não autoriza escopos | Prova de viabilidade primeiro; dry-run; App Review antes de terceiros |
-| IA gratuita muda cotas/termos | Adaptadores, orçamento, pausa e revisão de preços |
-| Conteúdo genérico/repetitivo | Memória, histórico, pilares, aprovação e métricas |
-| Post duplicado após timeout | Idempotência local, container persistido, reconciliação, UNKNOWN |
-| Worker excede limites | Jobs curtos, lotes pequenos, runtime alternativo para mídia pesada |
-| Vazamento de tokens/dados | Criptografia, RBAC, isolamento, secrets, auditoria |
-| Supabase pausa ou indisponibilidade | Monitorar, recuperar jobs e evitar rajadas atrasadas |
-| SaaS não encontra demanda | Validar uso próprio e entrevistar clientes antes de ampliar |
+| Risco                               | Mitigação                                                             |
+| ----------------------------------- | --------------------------------------------------------------------- |
+| Meta não autoriza escopos           | Prova de viabilidade primeiro; dry-run; App Review antes de terceiros |
+| IA gratuita muda cotas/termos       | Adaptadores, orçamento, pausa e revisão de preços                     |
+| Conteúdo genérico/repetitivo        | Memória, histórico, pilares, aprovação e métricas                     |
+| Post duplicado após timeout         | Idempotência local, container persistido, reconciliação, UNKNOWN      |
+| Worker excede limites               | Jobs curtos, lotes pequenos, runtime alternativo para mídia pesada    |
+| Vazamento de tokens/dados           | Criptografia, RBAC, isolamento, secrets, auditoria                    |
+| Supabase pausa ou indisponibilidade | Monitorar, recuperar jobs e evitar rajadas atrasadas                  |
+| SaaS não encontra demanda           | Validar uso próprio e entrevistar clientes antes de ampliar           |
 
 Decisões provisórias: Hono/Workers, Supabase/Drizzle, Gemini/Groq, Workers AI/R2, Pages para Studio, horários Brasília, volume 4 posts/dia útil, nomes e preços. Confirmar identidade visual e funcionalidades reais do Spendwise, licenças, cotas, versões APIs, orçamento e permissões. Nenhum deploy, teste real ou aprovação foi realizado neste documento.
 
-**Primeiro próximo passo:** executar Fase 0 com um post Threads e uma imagem Instagram em contas próprias autorizadas, medir custo e registrar os contratos reais. Somente depois construir o motor completo. Não desenvolver frontend antes de comprovar o fluxo autônomo.
+**Próximo passo vigente:** continuar o gerador organizado por features, refinar prompts e implementar histórico/revisão em arquivos JSON. Seguir o roadmap vigente para arte, publicação, eventual adoção de SQLite e automação. PostgreSQL não é requisito dessas entregas; interface também não o torna obrigatório.

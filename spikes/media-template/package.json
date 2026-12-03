@@ -1,0 +1,14 @@
+{
+  "name": "@postflow/media-template-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node --experimental-strip-types src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/features/art/*.test.ts"
+  },
+  "dependencies": {
+    "@postflow/contracts": "*",
+    "sharp": "0.35.6"
+  }
+}

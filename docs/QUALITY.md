@@ -1,26 +1,54 @@
 # Qualidade e cenários de teste
 
-Nenhum teste foi executado: não há código ainda. Verificações documentais não contam como validação de runtime ou provider.
+O backend local usa node:test e TypeScript estrito; comandos e limites no [README do backend](../backend/README.md). Arte e infraestrutura têm experimentos separados. Verificações documentais não contam como validação de runtime ou provider.
 
 ## Checks por incremento de código
 
+A baseline segue o Spendwise: Husky instalado via prepare, lint-staged nos arquivos staged, commitlint nas mensagens/títulos, Biome para lint e Prettier para formatação. `npm run docs:check` verifica links locais; `npm run check:ci` executa o gate remoto. Scripts também passam pelo TypeScript. Hooks dão feedback local; a CI roda independentemente com HUSKY=0.
+
+O template de PR usa fase/escopo, implementação, segurança/privacidade e verificação, adaptados à CLI JSON. Firebase, frontend e drift de OpenAPI são N/A até existir necessidade dessas funcionalidades; não fazem parte da baseline entregue.
+
+**Evidência consolidada:** [CI aprovada em 26f7f50](https://github.com/angelobarilari/postflow/actions/runs/47097137282), com instalação limpa, commitlint do range/título, lint, formatação, tipos, builds e **28 testes**: 18 backend, 3 arte, 3 infraestrutura e 4 tooling. Foram verificados links de 30 Markdown; a referência original foi preservada fora da formatação. Hooks reais executaram no commit/push, com caminho local `.husky/_`. Uma mensagem inválida foi rejeitada pelo validador em teste direto.
+
+As contagens anteriores de 15 testes (viabilidade) e 24 testes (primeira fatia funcional) são marcos históricos, não o total atual. Arte EN/pt-BR foi inspecionada visualmente em PNG/JPEG; testes de metadados não substituem essa inspeção.
+
+Primeira fatia da Fase 2 acrescenta testes de versão de marca, gravação imutável concorrente, preservação de registros após serialização interrompida, corrupção explícita, metadados obrigatórios, histórico por marca, recuperação idempotente sem nova chamada e bloqueio quando nem a pausa pode ser persistida. A CLI foi usada para importar/listar Spendwise; o build também executou brands:list. O fluxo de geração/histórico foi validado com provider sintético, sem nova chamada real nem reset do consumo existente.
+
+Edição, aprovação, exportação dedicada, segurança HTTP, integração texto/arte, Linux/cloud e publicação continuam fora dessa evidência. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) está aberto, sem merge; cada novo head precisa de sua própria CI aprovada. Checks verdes não comprovam proteção de branches configurada no servidor.
+
 Instalação reproduzível por lockfile, lint, formatação, typecheck, testes relevantes e build do pacote alterado. Configurar comandos reais na fundação; não documentar scripts inexistentes como executados. Testes comuns determinísticos, com rede externa bloqueada e dados sintéticos.
 
-| Fronteira | Cenário e resultado esperado |
-| --- | --- |
-| Contexto | Marca sem fato confirmado não produz alegação de disponibilidade |
-| Provider | Saída inválida, timeout ou cota gera falha explícita, sem conteúdo de sucesso |
-| Orçamento | Chamadas concorrentes não gastam a mesma reserva; uso desconhecido não libera saldo automaticamente |
-| Idempotência | Mesmo key/payload retorna mesmo job; payload diferente retorna conflito |
-| Revisão | Edição concorrente rejeitada; revisão nova não herda aprovação |
-| Isolamento | Workspace B não lê, edita, aprova, consulta job ou exporta mídia de A, inclusive por troca direta de IDs |
-| Persistência | Reinício não perde draft ou job; lease vencido não duplica revisão final |
-| Editorial | Texto vazio, duplicado, idioma/formato inválido e alegação sem suporte são sinalizados/bloqueados; validar inglês (`en`) principal e português brasileiro (`pt-BR`) secundário |
-| Imagem | Arquivo exportado abre, corresponde à revisão e preserva legibilidade e logo |
-| Exportação | Texto, arte e metadados pertencem à mesma revisão autorizada |
+## Matriz alvo por fase
 
-Integração usa PostgreSQL local isolado; mocks HTTP testam comportamento do adaptador, não provam compatibilidade real do banco/provider. Spikes reais registram ambiente, comando, data, modelo/versão, consumo e limitações sem secrets.
+A matriz abaixo inclui requisitos futuros. Estado implementado é determinado pelos testes/evidências acima e pelo roadmap; não interpretar aprovação, isolamento HTTP ou publicação como disponíveis apenas por constarem como cenário esperado.
+
+| Fronteira    | Cenário e resultado esperado                                                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Contexto     | Marca sem fato confirmado não produz alegação de disponibilidade                                                                                                               |
+| Provider     | Saída inválida, timeout ou cota gera falha explícita, sem conteúdo de sucesso                                                                                                  |
+| Orçamento    | Chamadas concorrentes não gastam a mesma reserva; uso desconhecido não libera saldo automaticamente                                                                            |
+| Idempotência | Mesmo key/payload retorna mesmo job; payload diferente retorna conflito                                                                                                        |
+| Revisão      | Edição concorrente rejeitada; revisão nova não herda aprovação                                                                                                                 |
+| Isolamento   | Workspace B não lê, edita, aprova, consulta job ou exporta mídia de A, inclusive por troca direta de IDs                                                                       |
+| Persistência | Reinício não perde draft ou job; lease vencido não duplica revisão final                                                                                                       |
+| Editorial    | Texto vazio, duplicado, idioma/formato inválido e alegação sem suporte são sinalizados/bloqueados; validar inglês (`en`) principal e português brasileiro (`pt-BR`) secundário |
+| Imagem       | Arquivo exportado abre, corresponde à revisão e preserva legibilidade e logo                                                                                                   |
+| Exportação   | Texto, arte e metadados pertencem à mesma revisão autorizada                                                                                                                   |
+
+Integração usa SQLite/D1 local no runtime workerd; o gerador usa arquivos JSON com testes de lock, pausa após falha e ledger inválido. Mocks HTTP não provam qualidade editorial nem quotas reais. Checks centrais: `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run test:infrastructure`. Spikes reais registram ambiente, comando, data, modelo/versão, consumo e limitações sem secrets.
 
 Na fase social, adicionar state replay, token expirado, 429/Retry-After, timeout após publish, UNKNOWN, pausa, concorrência, mídia expirada e reconciliação. Publicações reais ficam em execução separada, explicitamente autorizada para conta/conteúdo; teste padrão nunca publica.
 
 Na automação, testar timezone, horário ambíguo/inexistente, retomada após falha, prevenção de rajada e computador desligado. Não prometer exactly-once remoto. Não há meta arbitrária global de coverage; priorizar invariantes e efeitos externos.
+
+## Structural refactor verification
+
+The [Spendwise architecture review](./ARCHITECTURE_REVIEW.md) supersedes the test total above: 32 passing tests (19 backend, 3 media, 3 infrastructure and 7 tooling). npm run architecture:check scans 64 production modules using the installed TypeScript AST. Three regression tests cover rejected schema/operation and package boundary violations; one backend test verifies that the derived provider schema preserves the previous request shape. check:ci includes this gate. The earlier 28-test CI is historical evidence; each new head still requires its own remote check.
+
+## Function responsibility follow-up
+
+Current suite: 34 tests (19 backend, 3 media, 3 infrastructure, 9 tooling). Two new architecture tests verify exact ordered diagnostics with normalized file names, multiple exported function values and allowed private/type declarations. Existing provider, Markdown and recovery tests cover the extracted responsibilities. See [review follow-up](./ARCHITECTURE_REVIEW.md#function-responsibility-follow-up). Function cohesion is a code-review criterion, not a property claimed by the AST gate.
+
+## Project-wide pattern adoption verification
+
+The full check:ci gate passed after applying the adopted design pattern: 67 production modules scanned, 32 Markdown files checked, lint/import spacing/formatting/types, both builds and the existing 34 behavior tests. An additional synthetic export smoke verified exact Markdown/JSON content and PNG/JPEG file paths, byte counts, SHA-256 hashes, elapsed time and runtime/review metadata. No provider call or existing operator-state change was needed. See [pattern](./DESIGN_PATTERN.md) and [review](./ARCHITECTURE_REVIEW.md#project-wide-pattern-adoption).
