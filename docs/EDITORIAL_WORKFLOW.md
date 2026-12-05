@@ -1,6 +1,6 @@
 # Structured generation, planning and editorial review
 
-This completes the technical Phase 3 workflow around the complete-post CLI. Instagram copy can be produced through the existing Groq Free adapter, planned by pillars and checked against normalized history. Local preflight and a reproducible ten-post manual sample support review. Human factual/brand approval remains an explicit gate; no publication, deployment or database is added.
+This completes the technical Phase 3 workflow around the complete-post CLI. Instagram copy can be produced through the existing Groq Free adapter, planned by pillars and checked against normalized history. Local preflight and a reproducible ten-post manual sample support review. Each new revision still requires explicit factual/brand review; no publication, deployment or database is added.
 
 ## Plan and generate
 
@@ -79,4 +79,4 @@ The v1 result parsed and rendered, but its takeaway promised fewer missed paymen
 
 ## Final release gates
 
-Human review of the ten proposals, actual human review duration, confirmed public brand facts/assets for promotion, and evaluation of future v2 model outputs remain pending. The engine cannot fabricate those decisions. Posts stay local and require an explicit operator approval; Phase 4 publication remains separate.
+The user has now reviewed and accepted these ten educational proposals. Their revision-1 approvals and new exports were registered locally; original artifacts remain. Human review duration was not measured and remains null. This acceptance closes Phase 3 for the local educational scope. Confirmed public facts/assets remain required before promotional use, and future model outputs/revisions require their own review. The separate live example was not included in this ten-post approval. Phase 4 publication remains separately authorized.

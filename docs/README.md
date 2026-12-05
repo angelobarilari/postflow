@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Estado em 2026-12-05: Fase 3 ampliada com geração estruturada, planner, antirrepetição e preflight. Dez propostas manuais e uma chamada real avaliada estão documentadas; revisão humana e identidade/fatos promocionais permanecem abertas. Suíte atual: 60 testes.
+Estado em 2026-12-05: Fases 0–3 concluídas para o escopo educativo local. Dez revisões da amostra aceitas pelo usuário e aprovadas, com exports rastreáveis. Tempo humano não medido; fatos/assets promocionais, novas saídas de IA e publicação mantêm gates próprios. Suíte técnica: 60 testes.
 
 ## Produto e sequência
 

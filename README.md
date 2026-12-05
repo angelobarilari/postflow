@@ -2,7 +2,7 @@
 
 Motor independente para planejar, criar, revisar e, em fases posteriores, publicar posts. Spendwise é o primeiro caso de uso. Nome do projeto: **PostFlow**; pasta e futuro identificador técnico: `postflow`.
 
-**Status em 2026-12-05:** motor local com posts completos, geração estruturada, planner, antirrepetição e preflight editorial. A Fase 3 tem dez propostas exportadas e uma chamada real medida, mas continua aberta para revisão humana/fatos/identidade. Sem publicação, UI, deploy ou banco novo.
+**Status em 2026-12-05:** Fases 0–3 concluídas para o piloto local educativo. Geração estruturada, planner, antirrepetição, preflight e exportação estão implementados; o usuário aceitou os dez posts da amostra e suas revisões foram aprovadas localmente. Próxima fase: contas/publicação sob comando, com autorização própria. Sem UI, deploy ou banco novo.
 
 Baseline do Spendwise aplicada: padrão de projeto, hooks, lint/format, Conventional Commits, arquitetura, links, tipos e CI. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop; a Fase 2 foi integrada pelo [PR #2](https://github.com/angelobarilari/postflow/pull/2). A suíte atual tem 60 testes; evidências em [QUALITY](./docs/QUALITY.md). A Fase 3 está na branch phase/03-complete-posts e na [PR #4](https://github.com/angelobarilari/postflow/pull/4). Veja [posts completos](./docs/COMPLETE_POSTS.md).
 

@@ -1,20 +1,20 @@
 # Roadmap
 
-Status em 2026-12-05: Fases 0–2 concluídas localmente. A parte técnica da Fase 3 agora inclui planner por pilares, antirrepetição por marca/canal, geração estruturada com checkpoints e preflight editorial/mídia. Dez propostas manuais (8 EN/2 pt-BR) estão exportadas para revisão. Uma chamada real foi medida; sua promessa de resultado foi bloqueada e corrigida numa revisão local. A revisão humana dos exemplos, tempo real de revisão e identidade/fatos promocionais ainda são gates abertos. Sem publicação, interface ou banco novo.
+Status em 2026-12-05: Fases 0–3 concluídas para o escopo local educativo. O usuário revisou e considerou bons os dez posts manuais da amostra; as aprovações foram registradas por revisão, sem chamadas de IA. O tempo humano não foi medido. A próxima fase é contas/publicação sob comando, com seus próprios gates. A aceitação não confirma identidade oficial, fatos promocionais, conteúdo futuro ou autorização para publicar.
 
 ## Situação consolidada e próxima entrega
 
-| Frente                 | Situação                           | Evidência / limite                                                                                              |
-| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                            |
-| Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                            |
-| Fase 2                 | Concluída localmente               | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown |
-| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 60 testes; ver QUALITY                                             |
-| Fase 3                 | Implementação técnica ampliada     | Entrada JSON manual → revisão → arte → aprovação → exportação; demais gates abaixo seguem abertos               |
-| Fases 4–7              | Pendentes                          | Contas, publicação, automação e Studio seguem futuros                                                           |
-| Entrega Git            | Fase 2 integrada em develop        | Primeira fatia da Fase 3 em phase/03-complete-posts, via PR própria; sem merge automático                       |
+| Frente                 | Situação                                | Evidência / limite                                                                                              |
+| ---------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Fase 0                 | Concluída para o gerador educativo      | Escopo, idioma, tons, provider e sequência de persistência definidos                                            |
+| Fase 1                 | Concluída para viabilidade local        | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                            |
+| Fase 2                 | Concluída localmente                    | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown |
+| Baseline de engenharia | Implementada e validada                 | Hooks, CI, arquitetura, lint/format, tipos e 60 testes; ver QUALITY                                             |
+| Fase 3                 | Concluída para o piloto local educativo | Engine validado, amostra de dez revisões aceita pelo usuário e aprovações registradas; tempo humano não medido  |
+| Fases 4–7              | Pendentes                               | Contas, publicação, automação e Studio seguem futuros                                                           |
+| Entrega Git            | Fase 2 integrada em develop             | Primeira fatia da Fase 3 em phase/03-complete-posts, via PR própria; sem merge automático                       |
 
-**Próximo gate:** revisar as dez propostas e a saída real corrigida, registrar decisões/tempo humanos e confirmar fatos/assets se o piloto for promocional. O prompt v2 precisa de avaliação editorial continuada; não confundir testes estruturais ou propostas manuais com qualidade de IA comprovada. Publicação continua na Fase 4.
+**Próxima etapa:** Fase 4, com verificação das APIs/permissões e desenho de contas/publicação sob comando. Qualquer publicação real exige autorização própria. Fatos/assets oficiais são pré-condições para conteúdo promocional, sem reabrir a amostra educativa já aceita.
 
 ## Fase 0 — Refinamento e exemplos
 
@@ -76,10 +76,10 @@ Depende do escopo da fase 0; usar contexto sintético se a marca ainda não esti
 - [x] Preflight de limites oficiais estáticos, links/allowlist, claims declarados, promessas explícitas e JPEG decodificado; aprovação/exportação bloqueiam erros e mantêm revisão factual humana obrigatória.
 - [x] Preparar/exportar dez propostas manuais educativas EN/pt-BR, com prancha, relatórios e tempos automatizados; zero chamadas nessa amostra.
 - [x] Medir uma chamada real: 798 tokens reportados, reserva local de 6665; sem retry. Guardar saída original, achado editorial e revisão local, ainda sem aprovação.
-- [ ] Revisão humana dos dez posts, fatos, alinhamento texto/arte e decisões de aceitação, com tempo humano observado.
-- [ ] Confirmar identidade e fatos públicos antes de piloto promocional; avaliar futuras saídas do prompt v2, sem inferir qualidade de IA a partir da amostra manual.
+- [x] Usuário revisou e considerou bons os dez posts educativos da amostra (8 EN/2 pt-BR). Aprovar as dez revisões 1 e gerar exports aprovados, preservando os exports originais. Tempo humano: não medido/não informado; nenhum valor foi inventado.
+- [x] Registrar a fronteira do aceite: amostra educativa local com assets provisórios, sem autorização de publicação. Identidade/fatos promocionais e revisão de cada nova saída de IA continuam gates condicionais para o uso correspondente.
 
-Uso, fontes oficiais, normalização, recuperação e evidências: [fluxo editorial](./EDITORIAL_WORKFLOW.md). **A fase não foi declarada encerrada:** código e amostra não substituem esses gates humanos. Não há publicação externa autorizada.
+Uso, fontes oficiais, normalização, recuperação e evidências: [fluxo editorial](./EDITORIAL_WORKFLOW.md). **Conclusão local:** a revisão solicitada foi recebida e registrada. A fase está encerrada para o escopo educativo aceito; isso não certifica fatos promocionais, mede tempo não observado ou autoriza publicação.
 
 ### Primeiro incremento: post completo por entrada manual
 
@@ -92,7 +92,7 @@ Uso, fontes oficiais, normalização, recuperação e evidências: [fluxo editor
 
 Uso e limites: [posts completos](./COMPLETE_POSTS.md). O template continua conceito visual de teste, com wordmark e aviso visível; não é identidade oficial confirmada.
 
-**Saída do primeiro corte:** posts Threads e Instagram exportáveis com revisão humana e rastreabilidade. A implementação local existe; a Fase 3 continua aberta pelos gates humanos/editoriais acima.
+**Saída do primeiro corte:** posts Threads e Instagram exportáveis com revisão humana e rastreabilidade. Implementação e amostra local educativa aceitas pelo usuário; próximos usos mantêm revisão por versão e gates próprios.
 
 ## Fase 4 — Contas e publicação sob comando
 

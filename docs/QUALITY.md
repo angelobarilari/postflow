@@ -4,7 +4,7 @@
 
 Current suite: **60 tests** (48 backend, 3 infrastructure, 9 tooling). Ten additional integration tests cover pillar/history selection and exhaustion, generated metadata/manual edits, duplicate races/history in both channels, saved-response recovery after storage failure, paused ledger invariance, structured Groq request/schema/language, unsupported claims, link/media/approval/export preflight and the isolated ten-post manual sample. Shared transport retains existing Threads failure/wire-shape coverage.
 
-The sample has 8 EN and 2 pt-BR manual educational proposals, all structurally valid and unapproved. Contact sheet visually inspected without clipping/accent issues. Observed automated render/export durations: 179–584 ms, sample median 219 ms on this host; not human review time or a benchmark guarantee. Provider requests/tokens for that sample are zero; human decisions/time are PENDING/null.
+The sample has 8 EN and 2 pt-BR manual educational proposals, all structurally valid and initially unapproved; the later user acceptance is recorded below. Contact sheet visually inspected without clipping/accent issues. Observed automated render/export durations: 179–584 ms, sample median 219 ms on this host; not human review time or a benchmark guarantee. Provider requests/tokens for that sample are zero; human decisions were initially PENDING and are now accepted for this sample; review duration remains null.
 
 One separate real Groq generation reported 579 input + 219 completion = 798 total tokens, with local reservation 6665 under the existing daily UTC rollover. Its v1 outcome promise was an editorial defect: original retained, explicit preflight rule added, prompt tightened to v2 without another call, and a separate local MANUAL revision rendered/exported for review. No auto-approval or publication. New v2 output quality is not claimed from synthetic tests. Source details, policy references and remaining gates: [editorial workflow](./EDITORIAL_WORKFLOW.md).
 
@@ -76,3 +76,9 @@ Current suite: 34 tests (19 backend, 3 media, 3 infrastructure, 9 tooling). Two 
 ## Project-wide pattern adoption verification
 
 The full check:ci gate passed after applying the adopted design pattern: 67 production modules scanned, 32 Markdown files checked, lint/import spacing/formatting/types, both builds and the existing 34 behavior tests. An additional synthetic export smoke verified exact Markdown/JSON content and PNG/JPEG file paths, byte counts, SHA-256 hashes, elapsed time and runtime/review metadata. No provider call or existing operator-state change was needed. See [pattern](./DESIGN_PATTERN.md) and [review](./ARCHITECTURE_REVIEW.md#project-wide-pattern-adoption).
+
+## User acceptance of the educational sample
+
+The user reviewed and accepted the ten manual educational sample posts on 2026-12-05. Their exact revision-1 hashes were approved through the existing approval/preflight flow; ten new approved exports were created while preserving the initial review exports/report. Source sample ID: 60cdac4c-1df5-4a3a-b706-d9b9be24c3c8. Local report/index now record APPROVED and retain humanReviewMinutes=null because duration was not measured. A separate decision record captures scope and the user's statement. No provider call or usage change occurred.
+
+This closes local educational sample acceptance, not approval of the separate live-generation example, future revisions, official identity/promotional facts or publication. Earlier PENDING statuses above describe evidence before this user decision. Code remains covered by the existing 60-test gate; this increment changes documentation and ignored local approval/export artifacts only.

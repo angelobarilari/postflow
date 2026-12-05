@@ -80,3 +80,9 @@ Implementar primeiro entrada JSON de legenda/texto da arte para testar o ciclo c
 Implement balanced pillar/topic planning and exact normalized text prevention per brand/channel, with no scheduler, semantic similarity service or DB. Reuse the Groq transport and budget; store request/result before a generated source commit so recovery never spends again. Generated origins have real metadata; manual edits/samples never claim provider output. Approval/export require versioned structural preflight and explicit operator action, without pretending that checks prove truth.
 
 Ten manual educational proposals were rendered/exported for review with zero calls for that sample. One separate live v1 request used 798 actual tokens; its outcome promise was found, blocked and corrected in a local unapproved revision. Prompt v2 was refined without another request. Human sample decisions/time and confirmed promotional identity/facts remain pending; do not mark the full Phase 3 gate complete without them.
+
+## Aceite da amostra educativa (2026-12-05)
+
+O usuário informou que revisou os posts e que parecem bons. Esse aceite se aplica às dez propostas manuais educativas anteriormente entregues (8 EN/2 pt-BR), revisão 1, na amostra identificada por 60cdac4c-1df5-4a3a-b706-d9b9be24c3c8. Foram registradas dez aprovações locais vinculadas aos hashes e gerados novos exports aprovados; os exports originais e o relatório anterior foram preservados. Nenhuma chamada de IA ou mudança no consumo foi necessária.
+
+Tempo humano não medido/não informado, mantido como null. O timestamp registra a decisão, não o início/duração da leitura. Não estender o aceite ao post real separado, futuras revisões/saídas, identidade oficial ou fatos promocionais. Nenhuma publicação, deploy ou merge foi autorizado. A revisão fecha a Fase 3 para o piloto local educativo originalmente delimitado; requisitos promocionais continuam condicionais antes desse uso.

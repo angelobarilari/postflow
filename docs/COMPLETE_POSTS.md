@@ -84,4 +84,8 @@ Sharp 0.35.6 and the renderer/tests were promoted from the media spike into back
 
 ## Remaining Phase 3 scope
 
-Structured generation, planner, normalized duplicates and preflight are implemented; ten manual proposals and one real-call finding are recorded in EDITORIAL_WORKFLOW. Human review time/decisions, confirmed official assets/facts for promotional use and continued v2 output evaluation remain pending. This increment is the local complete-post foundation, not closure of Phase 3.
+Structured generation, planner, normalized duplicates and preflight are implemented; ten manual proposals and one real-call finding are recorded in EDITORIAL_WORKFLOW. The user accepted the educational ten-post sample as recorded below. Human duration was not measured. Official assets/facts for promotional use and review of future v2 outputs remain conditional gates for those uses; Phase 3 is complete locally.
+
+## Educational sample accepted
+
+The user accepted the ten manual educational sample posts on 2026-12-05. Their revision-1 approvals and fresh exports were registered without provider calls; initial artifacts remain. Human review duration is unknown, not zero. Phase 3 is complete for this local educational scope. This does not approve the separate live example, future revisions, official branding, promotional claims or publication.
