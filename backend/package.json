@@ -15,7 +15,8 @@
     "generate": "node --experimental-strip-types src/cli.ts generate",
     "typecheck": "tsc --noEmit",
     "build": "node build.mjs",
-    "test": "node --experimental-strip-types --test tests/features/art/*.test.ts tests/features/brands/*.test.ts tests/features/contents/*.test.ts tests/features/usage/*.test.ts tests/infrastructure/*.test.ts tests/integration/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/features/art/*.test.ts tests/features/brands/*.test.ts tests/features/contents/*.test.ts tests/features/usage/*.test.ts tests/infrastructure/*.test.ts tests/integration/*.test.ts",
+    "sample": "node --experimental-strip-types src/sample-posts-cli.ts"
   },
   "dependencies": {
     "@postflow/contracts": "*",

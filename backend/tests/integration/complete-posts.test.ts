@@ -72,6 +72,7 @@ test('render, approve and export bind exact caption and verified PNG/JPEG bytes 
     'post.json',
     'post.md',
     'post.png',
+    'validation.json',
   ]);
   const artifact = completePostExportSchema.parse(
     JSON.parse(await readFile(output.jsonPath, 'utf8')),

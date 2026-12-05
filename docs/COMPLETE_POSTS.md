@@ -1,6 +1,6 @@
 # Complete posts — first Phase 3 increment
 
-The local CLI now composes an Instagram caption and deterministic art as one revisioned post. Input is manual JSON, using the same contract a later structured AI generator can produce. There are no provider calls, UI, planning/scheduling, remote storage or social publication in this increment. Threads draft commands from Phase 2 remain available.
+The local CLI now composes an Instagram caption and deterministic art as one revisioned post. The initial manual JSON path remains available; structured generation and planning now feed the same copy contract through the [editorial workflow](./EDITORIAL_WORKFLOW.md). Manual/review/sample commands make no provider calls. Only posts:generate uses the configured provider; scheduling, UI, remote storage and social publication remain future scope. Threads draft commands from Phase 2 remain available.
 
 ## Run
 
@@ -18,7 +18,7 @@ npm run postflow -- posts:history --brand spendwise --id <post-uuid>
 
 Use [English input](../backend/fixtures/instagram-post.json) or [pt-BR input](../backend/fixtures/instagram-post-pt-br.json). Each JSON contains language (default en), caption, and art with category/headline/body/takeaway. Brand display name comes from the imported context; callers cannot replace the source brand in the art input. The current template accepts at most 40 characters for the display name; use a suitable short brand name rather than silently truncating it.
 
-Caption is preserved separately from image copy. The 2000-character caption cap and template text caps are conservative local policies, not verified current Instagram API limits. Overflow fails instead of truncating or shrinking text. Format/link/fact checks against official channel rules are a later Phase 3 gate.
+Caption is preserved separately from image copy. The 2000-character caption cap and template text caps are conservative local policies, not verified current Instagram API limits. Overflow fails instead of truncating or shrinking text. Versioned channel/link/media checks and factual-review warnings are now implemented; full human factual approval remains a gate.
 
 The current template is a visibly labeled test concept with a text wordmark, provisional colors and host-installed Arial. It is not confirmed Spendwise identity. Official logo/assets and promotional claims must be confirmed before promotional output. No customer data, balances or credentials are read from Spendwise.
 
@@ -48,7 +48,8 @@ Each export creates a new directory under .postflow/exports, or a local --output
 - post.png and post.jpg: exact verified image bytes;
 - caption.txt: exact selected caption;
 - post.json: source MANUAL, brand context, full copy/revision/hash, render manifest, approval and export metadata;
-- post.md: caption, local image reference and provenance/review state.
+- post.md: caption, local image reference and provenance/review state;
+- validation.json: versioned preflight report, with factual human review still required.
 
 Both render and export bundles use same-parent .tmp-\* staging and a final directory rename. Interrupted staging may remain; it is not a completed artifact. Export copies the same buffered image bytes that passed checksum validation. Normal-operation completeness is not a guarantee against every power-loss/filesystem failure.
 
@@ -77,10 +78,10 @@ backend/src/
   approvals/<number>.json
 ```
 
-Canonical public DTOs live in contracts/posts. Source is explicitly MANUAL; no fake generation/provider metadata is stored. Existing Threads generations, revisions, approvals, exports and usage files are untouched. JSON remains current storage.
+Canonical public DTOs live in contracts/posts. Sources are explicitly MANUAL or GENERATED. Real generated origins carry provider/request/usage metadata; later manual revisions drop generation metadata while preserving the immutable origin and editorial topic selection. Existing Threads generations, revisions, approvals, exports and usage files are untouched. JSON remains current storage.
 
 Sharp 0.35.6 and the renderer/tests were promoted from the media spike into backend; native Sharp stays external to the Node bundle and never enters the Worker experiment. The legacy npm run art command delegates to backend and keeps its old sample-export behavior. There is one renderer implementation; the spike is no longer its owner.
 
 ## Remaining Phase 3 scope
 
-Structured generation into postCopySchema, planner/pillars, normalized duplicate prevention, official channel/link/fact validation, official brand assets, a reviewed sample of 10 posts and measured editorial time/usage remain pending. This increment is the local complete-post foundation, not closure of Phase 3.
+Structured generation, planner, normalized duplicates and preflight are implemented; ten manual proposals and one real-call finding are recorded in EDITORIAL_WORKFLOW. Human review time/decisions, confirmed official assets/facts for promotional use and continued v2 output evaluation remain pending. This increment is the local complete-post foundation, not closure of Phase 3.

@@ -41,3 +41,9 @@ users/memberships e RBAC completo entram quando houver múltiplos operadores. No
 ## Phase 3 local complete posts
 
 Manual Instagram posts live separately under library/brands/<slug>/posts/<uuid>. Immutable revisions contain full original brand snapshot, caption/art copy, source MANUAL, revision/parent hashes and timestamp. One immutable render directory per revision holds PNG/JPEG and a manifest with source revision hash, exact input, template/runtime/font, bytes and checksums. Approval binds both source and render-manifest hashes. Views derive DRAFT, RENDERED or APPROVED from that selected revision's files; new revisions inherit neither media nor approval. Existing Threads draft schema/data remain unchanged.
+
+## Generated editorial origins
+
+Post revisions now accept MANUAL or GENERATED, keeping old manual records/hash serialization unchanged. A generated origin requires request/model/prompt/usage/language/tone/claims/warnings metadata and editorial selection (pillar, topic, config SHA, language/tone, exact allowed URLs). Manual edits drop generation metadata from the new revision and retain the original selection for topic accounting. Original generation metadata remains in immutable revision 1.
+
+Saved request/result pairs live in library/brands/<slug>/post-requests/<uuid>.\*.json, with preassigned post ID, brand snapshot and selection. Materialization checks provenance and current editorial rules before a new commit; already committed identical origins recover idempotently. No fabricated provider metadata is attached to manual samples. Validation reports are exported artifacts, not factual approval records.

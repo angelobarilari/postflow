@@ -1,27 +1,35 @@
 import { z } from 'zod';
+import { postCopySchema } from './post-copy.ts';
+import { editorialSelectionSchema, postProvenanceSchema } from './editorial.ts';
 import { artInputSchema } from './art.ts';
 import { brandVersionSchema } from './brands.ts';
 import { revisionNumberSchema, revisionHashSchema } from './drafts.ts';
 
+export { postCopySchema } from './post-copy.ts';
+
 export const postIdSchema = z.uuid();
-/** Conservative local copy policy; not a claim of verified Instagram API limits. */
-export const postCopySchema = z.strictObject({
-  language: artInputSchema.shape.language,
-  caption: z.string().trim().min(1).max(2000),
-  art: artInputSchema.omit({ brand: true, language: true }),
-});
-export const postRevisionSchema = z.strictObject({
-  schemaVersion: z.literal(1),
-  id: postIdSchema,
-  platform: z.literal('instagram'),
-  source: z.literal('MANUAL'),
-  revision: revisionNumberSchema,
-  brand: brandVersionSchema,
-  copy: postCopySchema.extend({ language: artInputSchema.shape.language.unwrap() }),
-  createdAt: z.iso.datetime(),
-  previousSha256: revisionHashSchema.optional(),
-  sha256: revisionHashSchema,
-});
+export const postRevisionSchema = z
+  .strictObject({
+    schemaVersion: z.literal(1),
+    id: postIdSchema,
+    platform: z.literal('instagram'),
+    source: z.enum(['MANUAL', 'GENERATED']),
+    revision: revisionNumberSchema,
+    brand: brandVersionSchema,
+    copy: postCopySchema.extend({ language: artInputSchema.shape.language.unwrap() }),
+    createdAt: z.iso.datetime(),
+    previousSha256: revisionHashSchema.optional(),
+    sha256: revisionHashSchema,
+    generation: postProvenanceSchema.optional(),
+    editorial: editorialSelectionSchema.optional(),
+  })
+  .refine(
+    (record) =>
+      record.source === 'GENERATED'
+        ? Boolean(record.generation && record.editorial)
+        : !record.generation,
+    'Generated source requires provenance and editorial selection; manual source cannot claim generation',
+  );
 export const mediaFileSchema = z.strictObject({
   bytes: z.number().int().positive(),
   sha256: revisionHashSchema,

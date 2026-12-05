@@ -100,3 +100,9 @@ Phase 2 is complete locally. Phase 3 owns planner, duplicate prevention and inte
 ## Phase 3: complete Instagram posts
 
 Use the separate posts:_ CLI commands for manual caption/art JSON, immutable revisions, native rendering, revision-bound image approval and complete export. See [complete-post guide](../docs/COMPLETE_POSTS.md) and fixtures/instagram-post.json. Phase 2 drafts:_ commands remain the Threads workflow; no existing record is migrated. Renderer/template/Sharp ownership is now backend, with the legacy media spike delegating through the explicit backend art export.
+
+## Editorial generation and preflight
+
+posts:plan previews the least-used eligible pillar/topic from backend/fixtures/editorial-plan.json. posts:generate uses that planner, the configured Groq Free declaration and the existing shared budget, saves a checkpoint and creates a GENERATED origin with metadata. posts:recover materializes a saved response without another call. posts:validate and drafts:validate report policy/media/link/claim issues; approval/export reject hard errors. Exports include validation.json. Exact normalized duplicates are blocked per brand/channel across history under shared locks. See [editorial workflow](../docs/EDITORIAL_WORKFLOW.md).
+
+npm run sample:posts produces an isolated ten-post MANUAL educational review set (8 EN/2 pt-BR) with images, reports and timings, never a provider call or approval. Human review decisions/time remain pending.

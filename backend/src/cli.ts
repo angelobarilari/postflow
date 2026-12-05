@@ -16,6 +16,12 @@ async function main() {
   const handlers: Record<Command, (options: Options) => unknown> = {
     help: () => ({
       commands: {
+        'posts:plan':
+          '--brand <slug> --file <editorial.json> [--language en|pt-BR] [--tone <preset>]',
+        'posts:generate':
+          '--brand <slug> --file <editorial.json> [--language en|pt-BR] [--tone <preset>]',
+        'posts:recover': '--brand <slug> --id <saved request UUID>; no provider call',
+        'posts:validate': '--brand <slug> --id <post UUID> [--revision <number>]',
         'posts:create': '--brand <slug> --file <post-copy.json>',
         'posts:edit':
           '--brand <slug> --id <UUID> --expected-revision <number> --file <post-copy.json>',
@@ -31,6 +37,7 @@ async function main() {
         generate:
           '--brand <slug> --topic <text> [--tone playful|serious|gentle|educational|bold] [--language en|pt-BR]',
         'drafts:list': '--brand <slug>',
+        'drafts:validate': '--brand <slug> --id <UUID> [--revision <number>]',
         'drafts:show': '--brand <slug> --id <draft UUID> [--revision <number>]',
         'drafts:history': '--brand <slug> --id <draft UUID>',
         'drafts:edit':

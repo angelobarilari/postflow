@@ -46,3 +46,7 @@ Original generation records and committed revisions are immutable. Edits require
 ## Composite content review
 
 Caption and art copy form one complete-post revision. Never attach previous revision media/approval to a new revision, even for caption-only changes. Bind approval to source and media manifest/checksums; export the exact verified buffers. Keep render/export mapping pure, native IO in adapters and each CLI command separate. When promoting an experiment, move its implementation/dependency/tests to the definitive owner and update wrappers instead of retaining a second core copy.
+
+## Editorial provenance and automated review
+
+Generated source must carry matching request/model/prompt/usage and selection metadata; manual revisions/samples must not inherit a claim of generation. Keep planning/normalization/editorial rules pure and transport/checkpoint/budget/native inspection in their owners. Prevent duplicates across historical revisions under a brand/channel lock, not with an unlocked read-before-write. Use checkpoints for recovery without retries or budget resets. Preflight reports must distinguish structural checks from human factual/identity decisions; never invent human review time or approval.

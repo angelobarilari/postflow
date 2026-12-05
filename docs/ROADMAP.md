@@ -1,6 +1,6 @@
 # Roadmap
 
-Status em 2026-12-04: Fases 0, 1 e 2 concluídas localmente. Fase 3 em andamento: posts completos de Instagram por entrada JSON manual, com legenda, renderização PNG/JPEG, revisões, aprovação e exportação integrada. Planner, geração estruturada, antirrepetição e gates editoriais permanecem abertos. Sem interface, banco novo, deploy ou publicação.
+Status em 2026-12-05: Fases 0–2 concluídas localmente. A parte técnica da Fase 3 agora inclui planner por pilares, antirrepetição por marca/canal, geração estruturada com checkpoints e preflight editorial/mídia. Dez propostas manuais (8 EN/2 pt-BR) estão exportadas para revisão. Uma chamada real foi medida; sua promessa de resultado foi bloqueada e corrigida numa revisão local. A revisão humana dos exemplos, tempo real de revisão e identidade/fatos promocionais ainda são gates abertos. Sem publicação, interface ou banco novo.
 
 ## Situação consolidada e próxima entrega
 
@@ -9,12 +9,12 @@ Status em 2026-12-04: Fases 0, 1 e 2 concluídas localmente. Fase 3 em andamento
 | Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                            |
 | Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                            |
 | Fase 2                 | Concluída localmente               | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown |
-| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 50 testes; ver QUALITY                                             |
-| Fase 3                 | Primeiro incremento implementado   | Entrada JSON manual → revisão → arte → aprovação → exportação; demais gates abaixo seguem abertos               |
+| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 60 testes; ver QUALITY                                             |
+| Fase 3                 | Implementação técnica ampliada     | Entrada JSON manual → revisão → arte → aprovação → exportação; demais gates abaixo seguem abertos               |
 | Fases 4–7              | Pendentes                          | Contas, publicação, automação e Studio seguem futuros                                                           |
 | Entrega Git            | Fase 2 integrada em develop        | Primeira fatia da Fase 3 em phase/03-complete-posts, via PR própria; sem merge automático                       |
 
-**Próxima entrega funcional:** conectar geração estruturada ao contrato de post completo, acrescentar planner/antirrepetição e cumprir os gates de qualidade da Fase 3. A base manual de legenda/arte já existe; não iniciar banco, interface ou publicação antecipadamente.
+**Próximo gate:** revisar as dez propostas e a saída real corrigida, registrar decisões/tempo humanos e confirmar fatos/assets se o piloto for promocional. O prompt v2 precisa de avaliação editorial continuada; não confundir testes estruturais ou propostas manuais com qualidade de IA comprovada. Publicação continua na Fase 4.
 
 ## Fase 0 — Refinamento e exemplos
 
@@ -69,11 +69,17 @@ Depende do escopo da fase 0; usar contexto sintético se a marca ainda não esti
 
 ## Fase 3 — Posts completos e qualidade editorial
 
-- [ ] Planner simples por pilares, histórico e prevenção de duplicação exata.
-- [ ] Geração estruturada de legenda e texto da arte; identidade/logo oficiais dependem de confirmação. Template determinístico e entrada manual já integrados; fundo gerado continua opcional.
-- [x] Arquivos locais de mídia e metadados JSON, exportação completa, revisão por versão e nenhuma herança de arte/aprovação após edição. Cloud somente quando necessário.
-- [ ] Validar limites oficiais de canal, links, fatos e arte; coletar amostra proposta de 10 posts.
-- [ ] Documentar qualidade editorial, tempo de revisão e consumo observado da geração integrada.
+- [x] Planner por pilares com histórico, rotação por menor uso e esgotamento explícito de tópicos.
+- [x] Bloquear texto exato normalizado por marca/canal em Instagram e Threads, incluindo revisões anteriores e proteção contra concorrência.
+- [x] Geração estruturada de legenda/arte, origem GENERATED e metadados reais, orçamento compartilhado, request/checkpoint e recuperação sem outra chamada.
+- [x] Arquivos locais de mídia/metadados, exportação completa, revisão e nenhuma herança de mídia/aprovação após editar.
+- [x] Preflight de limites oficiais estáticos, links/allowlist, claims declarados, promessas explícitas e JPEG decodificado; aprovação/exportação bloqueiam erros e mantêm revisão factual humana obrigatória.
+- [x] Preparar/exportar dez propostas manuais educativas EN/pt-BR, com prancha, relatórios e tempos automatizados; zero chamadas nessa amostra.
+- [x] Medir uma chamada real: 798 tokens reportados, reserva local de 6665; sem retry. Guardar saída original, achado editorial e revisão local, ainda sem aprovação.
+- [ ] Revisão humana dos dez posts, fatos, alinhamento texto/arte e decisões de aceitação, com tempo humano observado.
+- [ ] Confirmar identidade e fatos públicos antes de piloto promocional; avaliar futuras saídas do prompt v2, sem inferir qualidade de IA a partir da amostra manual.
+
+Uso, fontes oficiais, normalização, recuperação e evidências: [fluxo editorial](./EDITORIAL_WORKFLOW.md). **A fase não foi declarada encerrada:** código e amostra não substituem esses gates humanos. Não há publicação externa autorizada.
 
 ### Primeiro incremento: post completo por entrada manual
 
@@ -86,7 +92,7 @@ Depende do escopo da fase 0; usar contexto sintético se a marca ainda não esti
 
 Uso e limites: [posts completos](./COMPLETE_POSTS.md). O template continua conceito visual de teste, com wordmark e aviso visível; não é identidade oficial confirmada.
 
-**Saída do primeiro corte:** posts Threads e Instagram exportáveis com revisão humana e rastreabilidade. A base local existe; a Fase 3 continua aberta pelos gates de planejamento, geração e qualidade acima.
+**Saída do primeiro corte:** posts Threads e Instagram exportáveis com revisão humana e rastreabilidade. A implementação local existe; a Fase 3 continua aberta pelos gates humanos/editoriais acima.
 
 ## Fase 4 — Contas e publicação sob comando
 

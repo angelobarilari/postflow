@@ -10,6 +10,7 @@ import {
   type PostApproval,
 } from '@postflow/contracts/posts';
 import type { BrandVersion } from '@postflow/contracts/brands';
+import type { PostProvenance, EditorialSelection } from '@postflow/contracts/editorial';
 import { validateBrandVersion } from '../brands/brand-version.ts';
 import { OperationError } from '../../lib/operation-error.ts';
 
@@ -30,18 +31,20 @@ export function createPostRevision(
   copy: PostCopy,
   createdAt: string,
   previous?: PostRevision,
+  provenance?: { generation: PostProvenance; editorial: EditorialSelection },
 ): PostRevision {
   copy = postCopySchema.parse(copy);
   const payload = {
     schemaVersion: 1 as const,
     id,
     platform: 'instagram' as const,
-    source: 'MANUAL' as const,
+    source: provenance ? ('GENERATED' as const) : ('MANUAL' as const),
     revision: previous ? previous.revision + 1 : 1,
     brand,
     copy,
     createdAt,
     ...(previous ? { previousSha256: previous.sha256 } : {}),
+    ...(provenance ? provenance : previous?.editorial ? { editorial: previous.editorial } : {}),
   };
   const record = postRevisionSchema.parse({ ...payload, sha256: sha256(JSON.stringify(payload)) });
   postArtInput(record);
@@ -63,6 +66,12 @@ export function validatePostRevision(
     record.revision !== (previous ? previous.revision + 1 : 1) ||
     record.previousSha256 !== previous?.sha256 ||
     hash !== sha256(JSON.stringify(payload)) ||
+    (record.source === 'GENERATED' &&
+      (record.generation?.requestId !== record.id ||
+        record.generation.language !== record.copy.language ||
+        record.editorial?.language !== record.copy.language ||
+        record.generation.tone !== record.editorial?.tone ||
+        record.generation.createdAt !== record.createdAt)) ||
     (previous && JSON.stringify(record.brand) !== JSON.stringify(previous.brand))
   )
     throw new OperationError('LOCAL_DATA_INVALID', 'Post revision provenance is inconsistent.');

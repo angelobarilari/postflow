@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Estado em 2026-12-04: Fases 0–2 concluídas localmente. A primeira fatia da Fase 3 integra posts de Instagram por JSON manual, arte renderizada, revisões/aprovação e exportação completa. Suíte atual: 50 testes. A fase permanece aberta para geração estruturada, planner, antirrepetição e validação editorial.
+Estado em 2026-12-05: Fase 3 ampliada com geração estruturada, planner, antirrepetição e preflight. Dez propostas manuais e uma chamada real avaliada estão documentadas; revisão humana e identidade/fatos promocionais permanecem abertas. Suíte atual: 60 testes.
 
 ## Produto e sequência
 
@@ -8,6 +8,7 @@ Estado em 2026-12-04: Fases 0–2 concluídas localmente. A primeira fatia da Fa
 - [Decisões](./DECISIONS.md)
 - [Roadmap](./ROADMAP.md)
 - [Guia de implementação](./IMPLEMENTATION_GUIDE.md)
+- [Geração, planner e revisão editorial](./EDITORIAL_WORKFLOW.md)
 - [Posts completos: entrada manual, arte e revisão](./COMPLETE_POSTS.md)
 - [Backend local: comandos e recuperação](../backend/README.md)
 - [Regras editoriais](./CONTENT_RULES.md)

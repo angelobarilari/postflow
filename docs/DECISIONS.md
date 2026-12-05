@@ -74,3 +74,9 @@ O PR #1 já foi integrado em develop. A nova entrega usa phase/02-text-revisions
 ## Fase 3: primeira fatia manual (2026-12-04)
 
 Implementar primeiro entrada JSON de legenda/texto da arte para testar o ciclo completo sem consumo de IA. Posts Instagram são registros MANUAL separados dos drafts Threads, sem inventar metadados de geração. Promover renderer/testes/Sharp ao backend e manter o spike como wrapper. Uma renderização imutável por revisão; aprovação cobre texto e hashes dos arquivos. Até mudança só na legenda exige nova renderização/aprovação. Identidade visual segue conceito de teste. Geração estruturada, planner, duplicação e gates editoriais permanecem próximos incrementos, não requisitos já cumpridos.
+
+## Editorial engine and evidence (2026-12-05)
+
+Implement balanced pillar/topic planning and exact normalized text prevention per brand/channel, with no scheduler, semantic similarity service or DB. Reuse the Groq transport and budget; store request/result before a generated source commit so recovery never spends again. Generated origins have real metadata; manual edits/samples never claim provider output. Approval/export require versioned structural preflight and explicit operator action, without pretending that checks prove truth.
+
+Ten manual educational proposals were rendered/exported for review with zero calls for that sample. One separate live v1 request used 798 actual tokens; its outcome promise was found, blocked and corrected in a local unapproved revision. Prompt v2 was refined without another request. Human sample decisions/time and confirmed promotional identity/facts remain pending; do not mark the full Phase 3 gate complete without them.

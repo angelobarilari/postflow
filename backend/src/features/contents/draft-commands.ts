@@ -7,8 +7,11 @@ import { listDrafts } from './commands/list-drafts.ts';
 import { showDraft } from './commands/show-draft.ts';
 import { recoverDrafts } from './commands/recover-drafts.ts';
 
+import { validateDraftCommand } from './commands/validate-draft.ts';
+
 export function draftCommands(context: CliContext) {
   return {
+    'drafts:validate': (options: Options) => validateDraftCommand(context, options),
     'drafts:edit': (options: Options) => editDraft(context, options),
     'drafts:approve': (options: Options) => approveDraft(context, options),
     'drafts:export': (options: Options) => exportDraftCommand(context, options),

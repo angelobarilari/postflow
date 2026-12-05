@@ -48,3 +48,9 @@ Historical reads validate contiguous revision numbers, source identities and con
 ## Phase 3 manual post artifacts
 
 Post source revisions, per-revision render bundles and approvals remain append-only JSON/local files. Edit/render/approve share post.lock. Reads observe approval before media; committed image files must match manifest sizes/checksums and source revision. Export uses the same verified buffers, writes caption/metadata/Markdown/PNG/JPEG into a staging directory and publishes one complete bundle by rename. Interrupted staging is not a complete artifact. Historical renders stay valid with their recorded template/runtime; a new render requires a new revision. No migration or database was added.
+
+## Editorial locks and recovery
+
+Instagram creation/editing/generated materialization use posts.lock per brand around history duplicate checks and immutable source writes. Thread generation recovery/edit/approval use a separate threads.lock. Lock order is brand/channel → existing content lock for review writes; no operation under a content lock requests the budget lock. Generated Instagram uses generation.lock → checkpoint lock → brand posts lock through commit, so a subsequent generated plan observes the result. Manual writers may cause a safe conflict; they do not trigger a provider retry.
+
+Checkpoint result persistence precedes source commit. A failed source commit or blocked generated content retains its result and conservative reservation/paused state. Recovery never invokes the provider or changes usage; it does not bypass duplicate/editorial rejection for new source records. Original Threads generators retain their existing reservation semantics and saved-response recovery. JSON remains current storage.

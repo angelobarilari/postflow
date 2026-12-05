@@ -1,6 +1,14 @@
 # Qualidade e cenários de teste
 
-## Current Phase 3 first-increment evidence
+## Current editorial-engine evidence
+
+Current suite: **60 tests** (48 backend, 3 infrastructure, 9 tooling). Ten additional integration tests cover pillar/history selection and exhaustion, generated metadata/manual edits, duplicate races/history in both channels, saved-response recovery after storage failure, paused ledger invariance, structured Groq request/schema/language, unsupported claims, link/media/approval/export preflight and the isolated ten-post manual sample. Shared transport retains existing Threads failure/wire-shape coverage.
+
+The sample has 8 EN and 2 pt-BR manual educational proposals, all structurally valid and unapproved. Contact sheet visually inspected without clipping/accent issues. Observed automated render/export durations: 179–584 ms, sample median 219 ms on this host; not human review time or a benchmark guarantee. Provider requests/tokens for that sample are zero; human decisions/time are PENDING/null.
+
+One separate real Groq generation reported 579 input + 219 completion = 798 total tokens, with local reservation 6665 under the existing daily UTC rollover. Its v1 outcome promise was an editorial defect: original retained, explicit preflight rule added, prompt tightened to v2 without another call, and a separate local MANUAL revision rendered/exported for review. No auto-approval or publication. New v2 output quality is not claimed from synthetic tests. Source details, policy references and remaining gates: [editorial workflow](./EDITORIAL_WORKFLOW.md).
+
+## Phase 3 first-increment evidence (historical)
 
 Current suite: **50 tests** (38 backend, including the three promoted renderer tests and eight new complete-post integration tests; 3 infrastructure; 9 tooling). Source DTOs, revision/parent hashes, exact image bytes/checksums, render-bound approval, stale/concurrent operations, historical exports, malformed source/media/approval, overflow and EN/pt-BR CLI composition are covered. Existing Phase 2 tests still pass.
 

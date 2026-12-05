@@ -1,5 +1,9 @@
 export const commands = {
   help: [],
+  'posts:plan': ['--brand', '--file', '--language', '--tone'],
+  'posts:generate': ['--brand', '--file', '--language', '--tone'],
+  'posts:recover': ['--brand', '--id'],
+  'posts:validate': ['--brand', '--id', '--revision'],
   'posts:create': ['--brand', '--file'],
   'posts:edit': ['--brand', '--id', '--expected-revision', '--file'],
   'posts:show': ['--brand', '--id', '--revision'],
@@ -13,6 +17,7 @@ export const commands = {
   'brands:show': ['--brand'],
   generate: ['--brand', '--topic', '--tone', '--language'],
   'drafts:list': ['--brand'],
+  'drafts:validate': ['--brand', '--id', '--revision'],
   'drafts:show': ['--brand', '--id', '--revision'],
   'drafts:history': ['--brand', '--id'],
   'drafts:edit': ['--brand', '--id', '--expected-revision', '--file'],

@@ -8,7 +8,8 @@
     "./art": "./src/art.ts",
     "./drafts": "./src/drafts.ts",
     "./experimental/brands": "./src/experimental/brands.ts",
-    "./posts": "./src/posts.ts"
+    "./posts": "./src/posts.ts",
+    "./editorial": "./src/editorial.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
