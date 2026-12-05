@@ -6,7 +6,7 @@ import { artInputSchema } from '@postflow/contracts/art';
 import { renderCard } from '../../../src/features/art/render-card.ts';
 import { escapeMarkup } from '../../../src/infrastructure/raster/render-text.ts';
 
-const fixture = async (file = 'spendwise.json') =>
+const fixture = async (file = 'art-spendwise.json') =>
   artInputSchema.parse(
     JSON.parse(
       await readFile(fileURLToPath(new URL(`../../../fixtures/${file}`, import.meta.url)), 'utf8'),
@@ -14,7 +14,7 @@ const fixture = async (file = 'spendwise.json') =>
   );
 
 test('EN and pt-BR templates produce decodable PNG and JPEG at the intended dimensions', async () => {
-  for (const file of ['spendwise.json', 'spendwise-pt-br.json']) {
+  for (const file of ['art-spendwise.json', 'art-spendwise-pt-br.json']) {
     const card = await renderCard(await fixture(file));
     const { default: sharp } = await import('sharp');
     for (const buffer of [card.png, card.jpeg]) {

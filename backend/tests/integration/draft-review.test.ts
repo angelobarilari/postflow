@@ -146,7 +146,11 @@ test('approval is idempotent and bound to one revision; exports select exact rev
   assert.equal(JSON.parse(await readFile(pendingExport.jsonPath, 'utf8')).draft.status, 'DRAFT');
   const repeated = await exportDraft(state, 'a', id, 2);
   assert.notEqual(repeated.directory, reviewedExport.directory);
-  assert.deepEqual((await readdir(reviewedExport.directory)).sort(), ['draft.json', 'draft.md']);
+  assert.deepEqual((await readdir(reviewedExport.directory)).sort(), [
+    'draft.json',
+    'draft.md',
+    'validation.json',
+  ]);
 });
 
 test('review operations enforce brand scope, revision numbers and full post validation', async () => {

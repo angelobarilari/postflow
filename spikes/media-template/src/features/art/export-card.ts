@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { createHash, randomUUID } from 'node:crypto';
 import { resolve } from 'node:path';
-import type { renderCard } from './render-card.ts';
+import type { renderCard } from '@postflow/backend/art';
 
 type RenderedCard = Awaited<ReturnType<typeof renderCard>>;
 type ArtifactPaths = { pngPath: string; jpegPath: string };

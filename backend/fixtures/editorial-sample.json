@@ -1,0 +1,110 @@
+{
+  "brand": {
+    "name": "Spendwise",
+    "audience": "Freelancers and people with irregular income",
+    "context": "Educational planning examples only. No public product availability, official brand identity or promotional feature claims are confirmed.",
+    "confirmedProductClaims": []
+  },
+  "posts": [
+    {
+      "language": "en",
+      "caption": "Your balance is a starting point. List upcoming commitments before deciding what is available for a new choice.",
+      "art": {
+        "category": "A SMALL PLANNING NOTE",
+        "headline": "Your balance is a starting point.",
+        "body": "Look at upcoming commitments before choosing what comes next.",
+        "takeaway": "Clarity before a choice."
+      }
+    },
+    {
+      "language": "en",
+      "caption": "A due date is useful context. Put the next commitment where you can see it alongside the rest of your plan.",
+      "art": {
+        "category": "A SMALL PLANNING NOTE",
+        "headline": "Put the next bill on the map.",
+        "body": "A visible due date can prompt a better planning question.",
+        "takeaway": "See the next commitment."
+      }
+    },
+    {
+      "language": "en",
+      "caption": "A promised payment and received money describe different situations. Keep the distinction visible in a simple plan.",
+      "art": {
+        "category": "A SMALL PLANNING NOTE",
+        "headline": "Expected is not received.",
+        "body": "Separate a payment you expect from money already received.",
+        "takeaway": "Name the difference."
+      }
+    },
+    {
+      "language": "en",
+      "caption": "A short check-in can start with one question: what has changed since the last time you looked at your plan?",
+      "art": {
+        "category": "A SMALL PLANNING NOTE",
+        "headline": "One check-in. One useful question.",
+        "body": "Ask what changed, then look at the next commitment.",
+        "takeaway": "Keep the check-in small."
+      }
+    },
+    {
+      "language": "en",
+      "caption": "A plan can include the commitments you can already see. Start with those before adding another decision to the mix.",
+      "art": {
+        "category": "A SMALL PLANNING NOTE",
+        "headline": "Leave room for what comes next.",
+        "body": "Bring upcoming commitments into view before a new decision.",
+        "takeaway": "Look ahead, gently."
+      }
+    },
+    {
+      "language": "en",
+      "caption": "You do not need to solve every planning question at once. Pick one commitment and make the next step clear.",
+      "art": {
+        "category": "A SMALL PLANNING NOTE",
+        "headline": "Make the next step small.",
+        "body": "Choose one commitment to check rather than a perfect plan.",
+        "takeaway": "Start with one thing."
+      }
+    },
+    {
+      "language": "en",
+      "caption": "Some numbers are known and others are estimates. Labeling them differently can make the assumptions in a plan easier to see.",
+      "art": {
+        "category": "A SMALL PLANNING NOTE",
+        "headline": "Facts here. Estimates there.",
+        "body": "Make the difference between a known amount and an estimate visible.",
+        "takeaway": "Label the assumption."
+      }
+    },
+    {
+      "language": "en",
+      "caption": "Before something joins the cart, let it join the conversation with your upcoming commitments. A pause can make the choice clearer.",
+      "art": {
+        "category": "A SMALL PLANNING NOTE",
+        "headline": "Clarity before the cart.",
+        "body": "Pause to consider the next commitment before a new purchase.",
+        "takeaway": "Give the choice a moment."
+      }
+    },
+    {
+      "language": "pt-BR",
+      "caption": "O saldo é um ponto de partida. Coloque os próximos compromissos à vista antes de decidir sobre uma nova compra.",
+      "art": {
+        "category": "UMA NOTA SOBRE PLANEJAMENTO",
+        "headline": "Saldo não é o plano inteiro.",
+        "body": "Olhe os próximos compromissos antes de fazer uma nova escolha.",
+        "takeaway": "Uma pausa para enxergar."
+      }
+    },
+    {
+      "language": "pt-BR",
+      "caption": "Uma revisão pode começar por uma pergunta simples: o que mudou desde a última vez que você olhou o plano?",
+      "art": {
+        "category": "UMA NOTA SOBRE PLANEJAMENTO",
+        "headline": "Uma pergunta para recomeçar.",
+        "body": "Escolha um compromisso e confira o que mudou, sem buscar perfeição.",
+        "takeaway": "Comece pelo próximo passo."
+      }
+    }
+  ]
+}

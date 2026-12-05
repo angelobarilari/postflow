@@ -4,6 +4,7 @@ import { parseArguments } from './config/cli-arguments.ts';
 import type { Command } from './config/cli-command-catalog.ts';
 import type { Options } from './config/cli-types.ts';
 import { brandCommands } from './features/brands/brand-commands.ts';
+import { postCommands } from './features/posts/post-commands.ts';
 import { draftCommands } from './features/contents/draft-commands.ts';
 import { generateCommand } from './features/contents/commands/generate-drafts.ts';
 import { OperationError } from './lib/operation-error.ts';
@@ -15,12 +16,28 @@ async function main() {
   const handlers: Record<Command, (options: Options) => unknown> = {
     help: () => ({
       commands: {
+        'posts:plan':
+          '--brand <slug> --file <editorial.json> [--language en|pt-BR] [--tone <preset>]',
+        'posts:generate':
+          '--brand <slug> --file <editorial.json> [--language en|pt-BR] [--tone <preset>]',
+        'posts:recover': '--brand <slug> --id <saved request UUID>; no provider call',
+        'posts:validate': '--brand <slug> --id <post UUID> [--revision <number>]',
+        'posts:create': '--brand <slug> --file <post-copy.json>',
+        'posts:edit':
+          '--brand <slug> --id <UUID> --expected-revision <number> --file <post-copy.json>',
+        'posts:show': '--brand <slug> --id <UUID> [--revision <number>]',
+        'posts:list': '--brand <slug>',
+        'posts:history': '--brand <slug> --id <UUID>',
+        'posts:render': '--brand <slug> --id <UUID> --revision <number>',
+        'posts:approve': '--brand <slug> --id <UUID> --revision <number>',
+        'posts:export': '--brand <slug> --id <UUID> --revision <number> [--output <directory>]',
         'brands:import': '--brand <slug> --file <context.json relative to repository>',
         'brands:list': '',
         'brands:show': '--brand <slug>',
         generate:
           '--brand <slug> --topic <text> [--tone playful|serious|gentle|educational|bold] [--language en|pt-BR]',
         'drafts:list': '--brand <slug>',
+        'drafts:validate': '--brand <slug> --id <UUID> [--revision <number>]',
         'drafts:show': '--brand <slug> --id <draft UUID> [--revision <number>]',
         'drafts:history': '--brand <slug> --id <draft UUID>',
         'drafts:edit':
@@ -34,6 +51,7 @@ async function main() {
     }),
     ...brandCommands(context),
     ...draftCommands(context),
+    ...postCommands(context),
     generate: (options) => generateCommand(context, options),
   };
   console.log(JSON.stringify(await handlers[command](options), null, 2));

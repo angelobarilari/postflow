@@ -35,3 +35,11 @@ O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em de
 ## Como adaptar Spendwise
 
 Reutilizar a separação entre contratos, domínio e infraestrutura, organização por feature, documentação junto do código e critérios por fase. Não importar regras financeiras, contas, banco ou stack de frontend. Este produto consome somente fatos públicos confirmados da marca.
+
+## Fase 3 em andamento
+
+A base de [posts completos](./COMPLETE_POSTS.md) já aceita JSON manual e percorre renderização, revisão/aprovação e exportação. O renderer/testes foram promovidos ao backend. Retomar pelo contrato postCopySchema para geração estruturada e pelos gates de planner/antirrepetição/qualidade no roadmap. Não recriar o renderer nem iniciar UI, banco ou publicação.
+
+## Retomar pelo gate editorial
+
+Geração estruturada, planner, antirrepetição e preflight já estão implementados; comandos e amostra em [EDITORIAL_WORKFLOW](./EDITORIAL_WORKFLOW.md). Revisar as dez propostas e o achado da chamada real, registrar decisões/tempo humanos e confirmar identidade/fatos para promoção. Não repetir chamadas para contornar pausa, nem confundir amostras manuais/testes sintéticos com qualidade de IA comprovada.

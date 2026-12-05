@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
@@ -15,7 +15,13 @@ const files = requested.length
       encoding: 'utf8',
     }).split('\0');
 let failures = 0;
-for (const file of new Set(files.filter((file) => /\.(?:ts|mjs)$/.test(file)))) {
+// Git's cached list still includes files deleted or moved in the working tree.
+for (const file of new Set(
+  files.filter(
+    (file) =>
+      /\.(?:ts|mjs)$/.test(file) && (requested.length > 0 || existsSync(resolve(root, file))),
+  ),
+)) {
   const path = resolve(root, file);
   const source = readFileSync(path, 'utf8');
   const lines = source.split('\n');

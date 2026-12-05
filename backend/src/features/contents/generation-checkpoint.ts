@@ -10,6 +10,7 @@ import { readJson, writeJsonAtomic } from '../../infrastructure/files/json-file.
 import { withFileLock } from '../../infrastructure/files/file-lock.ts';
 import { OperationError } from '../../lib/operation-error.ts';
 import { brandDirectory } from '../brands/brand-files.ts';
+import { draftReviewRepository } from './draft-review-repository.ts';
 import { draftRepository } from './draft-repository.ts';
 import { materializeCheckpoint } from './checkpoint-mapping.ts';
 import { brandRepository } from '../brands/brand-repository.ts';
@@ -45,7 +46,13 @@ export function generationCheckpoint(stateDir: string) {
             'No saved response; do not repeat an uncertain provider request.',
           );
         const record = materializeCheckpoint(checkpoint, brandId, id);
-        return draftRepository(stateDir).save(record);
+        return withFileLock(
+          resolve(brandDirectory(stateDir, brandId), 'threads.lock'),
+          async () => {
+            await draftReviewRepository(stateDir).assertUniqueBodies(brandId, record.drafts);
+            return draftRepository(stateDir).save(record);
+          },
+        );
       });
     },
   };

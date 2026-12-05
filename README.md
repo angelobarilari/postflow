@@ -2,9 +2,9 @@
 
 Motor independente para planejar, criar, revisar e, em fases posteriores, publicar posts. Spendwise é o primeiro caso de uso. Nome do projeto: **PostFlow**; pasta e futuro identificador técnico: `postflow`.
 
-**Status em 2026-12-03:** Fases 0, 1 e 2 concluídas localmente. A CLI oferece contexto versionado, geração/histórico JSON, edição com conflito de revisão, aprovação por revisão e exportação JSON/Markdown. Template de arte e Workers/SQLite continuam experimentos separados. Planner, integração texto/arte, API HTTP, deploy e publicação ainda são futuros.
+**Status em 2026-12-05:** Fases 0–3 concluídas para o piloto local educativo. Geração estruturada, planner, antirrepetição, preflight e exportação estão implementados; o usuário aceitou os dez posts da amostra e suas revisões foram aprovadas localmente. Próxima fase: contas/publicação sob comando, com autorização própria. Sem UI, deploy ou banco novo.
 
-Baseline do Spendwise aplicada: padrão de projeto, hooks, lint/format, Conventional Commits, arquitetura, links, tipos e CI. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop; a conclusão da Fase 2 está no [PR #2](https://github.com/angelobarilari/postflow/pull/2), sem merge. A suíte atual tem 42 testes; evidências em [QUALITY](./docs/QUALITY.md). Próxima entrega: Fase 3, posts completos com texto e arte.
+Baseline do Spendwise aplicada: padrão de projeto, hooks, lint/format, Conventional Commits, arquitetura, links, tipos e CI. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop; a Fase 2 foi integrada pelo [PR #2](https://github.com/angelobarilari/postflow/pull/2). A suíte atual tem 60 testes; evidências em [QUALITY](./docs/QUALITY.md). A Fase 3 está na branch phase/03-complete-posts e na [PR #4](https://github.com/angelobarilari/postflow/pull/4). Veja [posts completos](./docs/COMPLETE_POSTS.md).
 
 ## Executar na raiz
 
@@ -32,6 +32,8 @@ Os próximos incrementos locais continuam com JSON. SQLite fica para uma necessi
 Fases 0 e 1 encerradas para o escopo local: o [experimento de arte](./spikes/media-template/README.md) exporta PNG/JPEG em inglês e pt-BR sem IA, GPU ou banco. A renderização usa Node/Sharp local; compatibilidade cloud e aprovação da identidade oficial continuam futuras. Condições dos serviços estão em [SERVICE_VALIDATION](./docs/SERVICE_VALIDATION.md).
 
 O primeiro incremento entrega posts revisáveis por CLI/API, sem frontend. Integrações sociais e automação vêm depois; PostFlow Studio só após validar o motor.
+
+Uso de geração/planner/validação e amostra: [fluxo editorial](./docs/EDITORIAL_WORKFLOW.md).
 
 ## Comece aqui
 
