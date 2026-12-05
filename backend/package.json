@@ -7,17 +7,20 @@
     "./prompt": "./src/features/contents/build-messages.ts",
     "./budget": "./src/features/usage/file-budget.ts",
     "./limits": "./src/config/limits.ts",
-    "./errors": "./src/lib/operation-error.ts"
+    "./errors": "./src/lib/operation-error.ts",
+    "./art": "./src/features/art/render-card.ts"
   },
   "scripts": {
     "cli": "node --experimental-strip-types src/cli.ts",
     "generate": "node --experimental-strip-types src/cli.ts generate",
     "typecheck": "tsc --noEmit",
     "build": "node build.mjs",
-    "test": "node --experimental-strip-types --test tests/features/brands/*.test.ts tests/features/contents/*.test.ts tests/features/usage/*.test.ts tests/infrastructure/*.test.ts tests/integration/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/features/art/*.test.ts tests/features/brands/*.test.ts tests/features/contents/*.test.ts tests/features/usage/*.test.ts tests/infrastructure/*.test.ts tests/integration/*.test.ts",
+    "sample": "node --experimental-strip-types src/sample-posts-cli.ts"
   },
   "dependencies": {
     "@postflow/contracts": "*",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "sharp": "0.35.6"
   }
 }

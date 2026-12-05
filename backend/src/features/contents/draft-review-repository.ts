@@ -9,6 +9,8 @@ import {
 import { readJson, writeJsonAtomic } from '../../infrastructure/files/json-file.ts';
 import { readDirectory } from '../../infrastructure/files/directory.ts';
 import { withFileLock } from '../../infrastructure/files/file-lock.ts';
+import { validateDraft } from './validate-draft.ts';
+import { contentFingerprint } from '../../lib/content-fingerprint.ts';
 import { OperationError } from '../../lib/operation-error.ts';
 import { brandDirectory } from '../brands/brand-files.ts';
 import { draftRepository } from './draft-repository.ts';
@@ -66,36 +68,73 @@ export function draftReviewRepository(stateDir: string) {
     return selected;
   }
 
+  async function assertUniqueBodies(brandId: string, bodies: { id: string; body: string }[]) {
+    const fingerprints = new Set(bodies.map((draft) => contentFingerprint(draft.body)));
+    if (fingerprints.size !== bodies.length)
+      throw new OperationError('DUPLICATE_CONTENT', 'Duplicate Threads suggestions in this batch.');
+    const excluded = new Set(bodies.map((draft) => draft.id));
+    for (const existing of await originals.list(brandId)) {
+      if (excluded.has(existing.id)) continue;
+      if (
+        (await history(brandId, existing.id)).some((draft) =>
+          fingerprints.has(contentFingerprint(draft.body)),
+        )
+      )
+        throw new OperationError(
+          'DUPLICATE_CONTENT',
+          'This text already exists in this brand/Threads history.',
+        );
+    }
+  }
+  const withBrand = <T>(brandId: string, action: () => Promise<T>) =>
+    withFileLock(resolve(brandDirectory(stateDir, brandId), 'threads.lock'), action);
+
   async function edit(brandId: string, id: string, raw: unknown) {
     const input = draftEditSchema.parse(raw);
     const original = await get(brandId, id);
-    return withFileLock(resolve(directory(original), 'draft.lock'), async () => {
-      const current = await get(brandId, id);
-      const { next, record } = createDraftRevision(current, input, new Date().toISOString());
-      await writeJsonAtomic(
-        resolve(directory(current), 'revisions', `${next.revision}.json`),
-        record,
-      );
-      return next;
-    });
+    return withBrand(brandId, () =>
+      withFileLock(resolve(directory(original), 'draft.lock'), async () => {
+        const current = await get(brandId, id);
+        requireCurrentRevision(current, input.expectedRevision);
+        await assertUniqueBodies(brandId, [{ id, body: input.body }]);
+        const { next, record } = createDraftRevision(current, input, new Date().toISOString());
+        await writeJsonAtomic(
+          resolve(directory(current), 'revisions', `${next.revision}.json`),
+          record,
+        );
+        return next;
+      }),
+    );
   }
 
   async function approve(brandId: string, id: string, revision: number) {
     revisionNumberSchema.parse(revision);
     const original = await get(brandId, id);
-    return withFileLock(resolve(directory(original), 'draft.lock'), async () => {
-      const current = await get(brandId, id);
-      requireCurrentRevision(current, revision);
-      if (current.approval) return current;
-      const approval = createDraftApproval(current, new Date().toISOString());
-      await writeJsonAtomic(resolve(directory(current), 'approvals', `${revision}.json`), approval);
-      return applyApproval(current, approval);
-    });
+    return withBrand(brandId, () =>
+      withFileLock(resolve(directory(original), 'draft.lock'), async () => {
+        const current = await get(brandId, id);
+        requireCurrentRevision(current, revision);
+        await assertUniqueBodies(brandId, [{ id, body: current.body }]);
+        if (!validateDraft(current, new Date().toISOString()).passed)
+          throw new OperationError(
+            'EDITORIAL_BLOCKED',
+            'Threads preflight failed; inspect drafts:validate.',
+          );
+        if (current.approval) return current;
+        const approval = createDraftApproval(current, new Date().toISOString());
+        await writeJsonAtomic(
+          resolve(directory(current), 'approvals', `${revision}.json`),
+          approval,
+        );
+        return applyApproval(current, approval);
+      }),
+    );
   }
 
   return {
     get,
     history,
+    assertUniqueBodies,
     edit,
     approve,
     async list(brandId: string) {

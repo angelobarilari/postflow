@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { artInputSchema } from '@postflow/contracts/art';
-import { renderCard } from './features/art/render-card.ts';
+import { renderCard } from '@postflow/backend/art';
 import { exportCard } from './features/art/export-card.ts';
 
 async function main() {

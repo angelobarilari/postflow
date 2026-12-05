@@ -6,5 +6,5 @@ await build({
   bundle: true,
   format: 'esm',
   platform: 'node',
-  external: ['zod', 'zod/*'],
+  external: ['zod', 'zod/*', 'sharp'],
 });

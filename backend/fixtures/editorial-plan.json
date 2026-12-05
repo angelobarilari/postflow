@@ -1,0 +1,35 @@
+{
+  "pillars": [
+    {
+      "id": "commitments",
+      "name": "Upcoming commitments",
+      "topics": [
+        "A visible due date before a new choice",
+        "Planning around the next commitment",
+        "A small check-in with upcoming bills",
+        "Making a recurring commitment visible"
+      ]
+    },
+    {
+      "id": "irregular-income",
+      "name": "Irregular income",
+      "topics": [
+        "Expected payments versus received cash",
+        "Separating known amounts from estimates",
+        "Planning with an uncertain payment date",
+        "A planning question for an uncertain week"
+      ]
+    },
+    {
+      "id": "habits",
+      "name": "Small planning habits",
+      "topics": [
+        "A manageable planning check-in",
+        "One question before a purchase",
+        "A small next step without perfection",
+        "A simple end-of-week planning note"
+      ]
+    }
+  ],
+  "allowedUrls": []
+}

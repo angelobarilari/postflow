@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Estado consolidado: Fases 0/1/2 concluídas localmente. Geração, revisões, conflitos, aprovação e exportação JSON/Markdown estão implementados por CLI; suíte atual com 42 testes. O PR #1 foi integrado em develop; a conclusão funcional está no [PR #2](https://github.com/angelobarilari/postflow/pull/2), sem merge. Próxima fase: planner e integração texto/arte, conforme o roadmap.
+Estado em 2026-12-05: Fases 0–3 concluídas para o escopo educativo local. Dez revisões da amostra aceitas pelo usuário e aprovadas, com exports rastreáveis. Tempo humano não medido; fatos/assets promocionais, novas saídas de IA e publicação mantêm gates próprios. Suíte técnica: 60 testes.
 
 ## Produto e sequência
 
@@ -8,6 +8,8 @@ Estado consolidado: Fases 0/1/2 concluídas localmente. Geração, revisões, co
 - [Decisões](./DECISIONS.md)
 - [Roadmap](./ROADMAP.md)
 - [Guia de implementação](./IMPLEMENTATION_GUIDE.md)
+- [Geração, planner e revisão editorial](./EDITORIAL_WORKFLOW.md)
+- [Posts completos: entrada manual, arte e revisão](./COMPLETE_POSTS.md)
 - [Backend local: comandos e recuperação](../backend/README.md)
 - [Regras editoriais](./CONTENT_RULES.md)
 - [Experimento de geração e exemplos por tom](./GENERATOR_EXPERIMENT.md)

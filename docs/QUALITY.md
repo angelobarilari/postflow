@@ -1,6 +1,22 @@
 # Qualidade e cenários de teste
 
-## Current Phase 2 completion evidence
+## Current editorial-engine evidence
+
+Current suite: **60 tests** (48 backend, 3 infrastructure, 9 tooling). Ten additional integration tests cover pillar/history selection and exhaustion, generated metadata/manual edits, duplicate races/history in both channels, saved-response recovery after storage failure, paused ledger invariance, structured Groq request/schema/language, unsupported claims, link/media/approval/export preflight and the isolated ten-post manual sample. Shared transport retains existing Threads failure/wire-shape coverage.
+
+The sample has 8 EN and 2 pt-BR manual educational proposals, all structurally valid and initially unapproved; the later user acceptance is recorded below. Contact sheet visually inspected without clipping/accent issues. Observed automated render/export durations: 179–584 ms, sample median 219 ms on this host; not human review time or a benchmark guarantee. Provider requests/tokens for that sample are zero; human decisions were initially PENDING and are now accepted for this sample; review duration remains null.
+
+One separate real Groq generation reported 579 input + 219 completion = 798 total tokens, with local reservation 6665 under the existing daily UTC rollover. Its v1 outcome promise was an editorial defect: original retained, explicit preflight rule added, prompt tightened to v2 without another call, and a separate local MANUAL revision rendered/exported for review. No auto-approval or publication. New v2 output quality is not claimed from synthetic tests. Source details, policy references and remaining gates: [editorial workflow](./EDITORIAL_WORKFLOW.md).
+
+## Phase 3 first-increment evidence (historical)
+
+Current suite: **50 tests** (38 backend, including the three promoted renderer tests and eight new complete-post integration tests; 3 infrastructure; 9 tooling). Source DTOs, revision/parent hashes, exact image bytes/checksums, render-bound approval, stale/concurrent operations, historical exports, malformed source/media/approval, overflow and EN/pt-BR CLI composition are covered. Existing Phase 2 tests still pass.
+
+The compiled CLI was separately exercised in isolated state through posts:create/render/approve/export/edit/show/history/list with credentials removed. A caption-only edit produced a new DRAFT while revision 1 stayed APPROVED. Operator usage fingerprint was unchanged; no provider was called. The exported English PNG was visually inspected for legibility, wrapping and clipping; the provisional identity disclaimer remains visible.
+
+Renderer/template/native adapter and three tests now belong to backend; the media spike delegates. Sharp remains 0.35.6, moved to the backend dependency declaration with a matching lockfile. Complete-post input is manual JSON. Official channel validation, planner/duplicates, structured AI generation and the reviewed 10-post sample remain open Phase 3 gates. Full gate and current remote-head evidence are recorded in the delivery PR.
+
+## Phase 2 completion evidence (historical)
 
 The local text workflow is complete: immutable revisions, optimistic concurrency, revision-bound approval and selected JSON/Markdown export. Current suite: **42 tests** (27 backend, 3 media, 3 infrastructure, 9 tooling). Eight integration tests add review/restart/provenance, concurrent edit and edit/approval races, historical approval/export, brand scoping, invalid selectors/content, corrupt chains/approvals, failed export and CLI command composition. Recovery after an edit preserves later revisions.
 
@@ -60,3 +76,9 @@ Current suite: 34 tests (19 backend, 3 media, 3 infrastructure, 9 tooling). Two 
 ## Project-wide pattern adoption verification
 
 The full check:ci gate passed after applying the adopted design pattern: 67 production modules scanned, 32 Markdown files checked, lint/import spacing/formatting/types, both builds and the existing 34 behavior tests. An additional synthetic export smoke verified exact Markdown/JSON content and PNG/JPEG file paths, byte counts, SHA-256 hashes, elapsed time and runtime/review metadata. No provider call or existing operator-state change was needed. See [pattern](./DESIGN_PATTERN.md) and [review](./ARCHITECTURE_REVIEW.md#project-wide-pattern-adoption).
+
+## User acceptance of the educational sample
+
+The user reviewed and accepted the ten manual educational sample posts on 2026-12-05. Their exact revision-1 hashes were approved through the existing approval/preflight flow; ten new approved exports were created while preserving the initial review exports/report. Source sample ID: 60cdac4c-1df5-4a3a-b706-d9b9be24c3c8. Local report/index now record APPROVED and retain humanReviewMinutes=null because duration was not measured. A separate decision record captures scope and the user's statement. No provider call or usage change occurred.
+
+This closes local educational sample acceptance, not approval of the separate live-generation example, future revisions, official identity/promotional facts or publication. Earlier PENDING statuses above describe evidence before this user decision. Code remains covered by the existing 60-test gate; this increment changes documentation and ignored local approval/export artifacts only.

@@ -61,3 +61,9 @@ Production-module count is now 67 (three responsibility modules added). No new d
 ## Phase 2 completion
 
 Editing/revision conflicts, approval by revision, history and dedicated text export are now implemented. Earlier "pending Phase 2" notes above describe the scope at those historical commits. The new implementation follows the adopted pattern: public DTOs in contracts/drafts, private persisted schema under contents/schemas, pure rules/mappings, append-only repository and one CLI operation per module. No schema construction was added to operational code. Scope and verification: [roadmap](./ROADMAP.md#fase-2--fundação-e-primeira-fatia-de-texto), [backend](../backend/README.md), [quality](./QUALITY.md).
+
+## Phase 3 first increment
+
+The complete-post source follows feature ownership: public schemas in contracts/posts; pure source/approval rules and render/export mapping; JSON source/media repositories; native renderer under backend/features/art and infrastructure/raster; one CLI operation per module. Source is explicitly MANUAL and independent of provider-generated Threads draft history. The renderer/dependency/tests were moved rather than duplicated; the spike imports the backend export. The shared file-bundle adapter has two real consumers (render and export). No backend import points into spikes.
+
+The import-spacing scanner now skips missing cached files during automatic working-tree enumeration, so moves/deletions can be checked before staging; explicitly supplied missing paths still fail. Remaining phase gates are tracked in ROADMAP and COMPLETE_POSTS.
