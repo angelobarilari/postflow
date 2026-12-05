@@ -2,9 +2,9 @@
 
 Motor independente para planejar, criar, revisar e, em fases posteriores, publicar posts. Spendwise é o primeiro caso de uso. Nome do projeto: **PostFlow**; pasta e futuro identificador técnico: `postflow`.
 
-**Status em 2026-12-03:** Fases 0, 1 e 2 concluídas localmente. A CLI oferece contexto versionado, geração/histórico JSON, edição com conflito de revisão, aprovação por revisão e exportação JSON/Markdown. Template de arte e Workers/SQLite continuam experimentos separados. Planner, integração texto/arte, API HTTP, deploy e publicação ainda são futuros.
+**Status em 2026-12-04:** Fases 0–2 concluídas localmente. Fase 3 em andamento: posts completos de Instagram por JSON manual, renderização de arte, revisão/aprovação e exportação completa por CLI. Geração integrada, planner e gates editoriais ainda pendentes. Sem banco novo, UI, deploy ou publicação.
 
-Baseline do Spendwise aplicada: padrão de projeto, hooks, lint/format, Conventional Commits, arquitetura, links, tipos e CI. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop; a conclusão da Fase 2 está no [PR #2](https://github.com/angelobarilari/postflow/pull/2), sem merge. A suíte atual tem 42 testes; evidências em [QUALITY](./docs/QUALITY.md). Próxima entrega: Fase 3, posts completos com texto e arte.
+Baseline do Spendwise aplicada: padrão de projeto, hooks, lint/format, Conventional Commits, arquitetura, links, tipos e CI. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop; a Fase 2 foi integrada pelo [PR #2](https://github.com/angelobarilari/postflow/pull/2). A suíte atual tem 50 testes; evidências em [QUALITY](./docs/QUALITY.md). A primeira fatia da Fase 3 está em phase/03-complete-posts. Veja [posts completos](./docs/COMPLETE_POSTS.md).
 
 ## Executar na raiz
 

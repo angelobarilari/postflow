@@ -1,5 +1,13 @@
 export const commands = {
   help: [],
+  'posts:create': ['--brand', '--file'],
+  'posts:edit': ['--brand', '--id', '--expected-revision', '--file'],
+  'posts:show': ['--brand', '--id', '--revision'],
+  'posts:list': ['--brand'],
+  'posts:history': ['--brand', '--id'],
+  'posts:render': ['--brand', '--id', '--revision'],
+  'posts:approve': ['--brand', '--id', '--revision'],
+  'posts:export': ['--brand', '--id', '--revision', '--output'],
   'brands:import': ['--brand', '--file'],
   'brands:list': [],
   'brands:show': ['--brand'],

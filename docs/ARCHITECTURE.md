@@ -35,3 +35,7 @@ The [structural review](./ARCHITECTURE_REVIEW.md) records the implemented bounda
 ## Adopted implementation pattern
 
 The active implementation follows the [project design pattern](./DESIGN_PATTERN.md): feature-oriented modular monolith with pure rules/mappings, coordinating operations, repositories and external adapters. Proposed HTTP/jobs/social flows above remain future scope. Concrete current code does not require a port/interface for each repository or a separate domain package. Apply the same boundaries to all workspaces and tooling.
+
+## Phase 3 manual complete-post slice
+
+features/posts coordinates manual caption/art revisions, rendering, approval and complete export. Public shapes live in contracts/posts; pure rules and render/export mappings are separate from JSON/native IO. Source is MANUAL, not fake provider output. Rendering and approval share the post write lock; each new revision has no inherited render/approval. The renderer is now owned by backend/features/art and its Sharp adapter; legacy experiments delegate. See [complete-post guide](./COMPLETE_POSTS.md).

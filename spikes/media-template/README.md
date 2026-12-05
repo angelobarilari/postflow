@@ -8,19 +8,14 @@ Local, deterministic text-to-art composition using Node.js and Sharp. No GPU, ex
 npm ci
 npm run art
 npm run art -- --input fixtures/spendwise-pt-br.json
-npm run test --workspace=@postflow/media-template-spike
+npm run test --workspace=@postflow/backend
 ```
 
 Input paths are relative to this spike (or absolute). Input JSON is validated by packages/contracts/src/art.ts. The CLI exports a PNG, JPEG and JSON manifest under ignored .postflow/art, with template version, source copy, dimensions, runtime/library versions, bytes, SHA-256 and render duration. Repeated runs create distinct filenames; the image bytes are stable on the same runtime/font.
 
-## Ownership
+## Ownership after Phase 3 promotion
 
-- src/cli.ts: input and operation composition only.
-- src/features/art/templates/editorial-card.ts: versioned geometry, palette and text boxes.
-- src/features/art/render-card.ts: composition and encoding.
-- src/features/art/export-card.ts: local files and metadata.
-- src/infrastructure/raster/render-text.ts: native text adapter and markup escaping.
-- tests/features/art: decoding/dimensions, EN/pt-BR, deterministic output, escaping and overflow rejection.
+The renderer is now implemented once in backend/src/features/art, the raster adapter in backend/src/infrastructure/raster and the original three art tests in backend/tests/features/art. Sharp 0.35.6 is a backend dependency. This legacy CLI/export wrapper imports @postflow/backend/art and keeps old fixture exports working; it is not the production complete-post workflow. Use [posts commands](../../docs/COMPLETE_POSTS.md) for revision-bound caption/art/approval/export. No renderer copy remains in this spike.
 
 Text is rasterized from exact supplied copy, not drawn by an image-generation model. Oversized copy fails explicitly rather than being truncated or silently shrunk. Background geometry is static SVG with no user content or external resources.
 
@@ -36,4 +31,4 @@ Use Node locally for composition now. Do not add Sharp to the Workers bundle or 
 
 Arial comes from the host OS and is not copied or redistributed by the repository. Another host needs an installed, licensed font and a new layout review; font substitution can change wrapping and bytes. Restricted sandbox runs emitted Fontconfig cache-write warnings, but decoding/tests and image inspection passed. Resolve writable font caching in the chosen production host; no global font settings were changed.
 
-No official Instagram-format validation, generative backgrounds, automated caption-to-art adaptation, image editor or real brand approval is included. Those belong to subsequent phases. Sources: [Sharp installation/runtime/fonts](https://sharp.pixelplumbing.com/install/) and [text rendering API](https://sharp.pixelplumbing.com/api-constructor/).
+The complete-post workflow now accepts explicit caption/art JSON; automated generation/adaptation, official channel validation, generative backgrounds, image editor and official brand identity remain future gates. Sources: [Sharp installation/runtime/fonts](https://sharp.pixelplumbing.com/install/) and [text rendering API](https://sharp.pixelplumbing.com/api-constructor/).

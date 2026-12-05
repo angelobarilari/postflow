@@ -1,0 +1,86 @@
+# Complete posts — first Phase 3 increment
+
+The local CLI now composes an Instagram caption and deterministic art as one revisioned post. Input is manual JSON, using the same contract a later structured AI generator can produce. There are no provider calls, UI, planning/scheduling, remote storage or social publication in this increment. Threads draft commands from Phase 2 remain available.
+
+## Run
+
+```powershell
+npm ci
+npm run postflow -- brands:import --brand spendwise --file backend/fixtures/spendwise.json
+npm run postflow -- posts:create --brand spendwise --file backend/fixtures/instagram-post.json
+npm run postflow -- posts:show --brand spendwise --id <post-uuid>
+npm run postflow -- posts:render --brand spendwise --id <post-uuid> --revision 1
+npm run postflow -- posts:approve --brand spendwise --id <post-uuid> --revision 1
+npm run postflow -- posts:export --brand spendwise --id <post-uuid> --revision 1
+npm run postflow -- posts:list --brand spendwise
+npm run postflow -- posts:history --brand spendwise --id <post-uuid>
+```
+
+Use [English input](../backend/fixtures/instagram-post.json) or [pt-BR input](../backend/fixtures/instagram-post-pt-br.json). Each JSON contains language (default en), caption, and art with category/headline/body/takeaway. Brand display name comes from the imported context; callers cannot replace the source brand in the art input. The current template accepts at most 40 characters for the display name; use a suitable short brand name rather than silently truncating it.
+
+Caption is preserved separately from image copy. The 2000-character caption cap and template text caps are conservative local policies, not verified current Instagram API limits. Overflow fails instead of truncating or shrinking text. Format/link/fact checks against official channel rules are a later Phase 3 gate.
+
+The current template is a visibly labeled test concept with a text wordmark, provisional colors and host-installed Arial. It is not confirmed Spendwise identity. Official logo/assets and promotional claims must be confirmed before promotional output. No customer data, balances or credentials are read from Spendwise.
+
+## Revisions, rendering and approval
+
+```powershell
+npm run postflow -- posts:edit --brand spendwise --id <post-uuid> --expected-revision 1 --file backend/fixtures/instagram-post.json
+npm run postflow -- posts:show --brand spendwise --id <post-uuid> --revision 1
+npm run postflow -- posts:render --brand spendwise --id <post-uuid> --revision 2
+npm run postflow -- posts:approve --brand spendwise --id <post-uuid> --revision 2
+```
+
+Each edit supplies a full input JSON and creates an immutable new revision with its original brand snapshot. Even a caption-only edit starts in DRAFT: it does not inherit media or approval. Rendering the explicitly selected **current** revision moves its view to RENDERED. Approval requires that render and binds the whole caption/art revision hash and render-manifest hash; its view becomes APPROVED. Stale edit/render/approve selectors fail with LOCAL_CONFLICT. Their shared post.lock prevents competing writes; LOCAL_LOCKED means an operation is active.
+
+Rendering is idempotent per revision: a valid existing render is returned unchanged. Its template version/runtime are preserved, including after a future renderer update. To request new media, create a new revision. No existing render directory or approval is overwritten. Repeating approval returns the existing approval after validating media integrity.
+
+show/list default to the latest revision. Historical show/history/export retain each revision's own media and approval. Reads verify contiguous history, IDs, original context hash, content/parent hashes, media byte counts/SHA-256 and approval binding. Approval is read before media for a coherent append-only snapshot. Corrupt or incomplete committed media fails with LOCAL_DATA_INVALID, not a success with missing art.
+
+These hashes detect accidental inconsistency; they are not signatures against an operator able to rewrite all local files. Approval is a trusted local operator decision, not authenticated HTTP identity or factual verification.
+
+## Export
+
+`posts:export` requires an explicit revision and a valid render. Unapproved RENDERED content is exportable for human review with requiresHumanReview=true; APPROVED content carries its exact approval. DRAFT without media fails with POST_NOT_RENDERED. An approved historical export never approves a later edit.
+
+Each export creates a new directory under .postflow/exports, or a local --output directory, with:
+
+- post.png and post.jpg: exact verified image bytes;
+- caption.txt: exact selected caption;
+- post.json: source MANUAL, brand context, full copy/revision/hash, render manifest, approval and export metadata;
+- post.md: caption, local image reference and provenance/review state.
+
+Both render and export bundles use same-parent .tmp-\* staging and a final directory rename. Interrupted staging may remain; it is not a completed artifact. Export copies the same buffered image bytes that passed checksum validation. Normal-operation completeness is not a guarantee against every power-loss/filesystem failure.
+
+## Ownership and storage
+
+```text
+backend/src/
+  features/art/                  # Promoted renderer/template
+  infrastructure/raster/        # Sharp text adapter
+  features/posts/
+    commands/                   # One CLI operation per file
+    post-rules.ts               # Pure revision/render/approval rules
+    post-render-mapping.ts      # Pure manifest construction
+    post-export-mapping.ts      # Pure export metadata/Markdown
+    post-repository.ts          # Source JSON and shared write lock
+    post-media-repository.ts    # Verified media and approval reads
+    render-post.ts              # Local render orchestration
+    approve-post.ts             # Review orchestration
+    export-post.ts              # Complete bundle orchestration
+.postflow/library/brands/<slug>/posts/<uuid>/
+  revisions/<number>.json
+  post.lock
+  renders/<number>/manifest.json
+  renders/<number>/post.png
+  renders/<number>/post.jpg
+  approvals/<number>.json
+```
+
+Canonical public DTOs live in contracts/posts. Source is explicitly MANUAL; no fake generation/provider metadata is stored. Existing Threads generations, revisions, approvals, exports and usage files are untouched. JSON remains current storage.
+
+Sharp 0.35.6 and the renderer/tests were promoted from the media spike into backend; native Sharp stays external to the Node bundle and never enters the Worker experiment. The legacy npm run art command delegates to backend and keeps its old sample-export behavior. There is one renderer implementation; the spike is no longer its owner.
+
+## Remaining Phase 3 scope
+
+Structured generation into postCopySchema, planner/pillars, normalized duplicate prevention, official channel/link/fact validation, official brand assets, a reviewed sample of 10 posts and measured editorial time/usage remain pending. This increment is the local complete-post foundation, not closure of Phase 3.

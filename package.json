@@ -27,7 +27,7 @@
     "format:check": "prettier --check .github *.md docs scripts package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json commitlint.config.mjs lint-staged.config.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p scripts/tsconfig.json",
     "build": "npm run build --workspace=@postflow/backend && npm run build --workspace=@postflow/infrastructure-spike",
-    "test": "npm run test --workspace=@postflow/backend && npm run test --workspace=@postflow/media-template-spike && npm run test:tooling",
+    "test": "npm run test --workspace=@postflow/backend && npm run test:tooling",
     "test:infrastructure": "npm run build && npm run test --workspace=@postflow/infrastructure-spike",
     "check": "npm run architecture:check && npm run docs:check && npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:infrastructure",
     "architecture:check": "node --experimental-strip-types scripts/quality/check-architecture.ts"

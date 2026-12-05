@@ -70,3 +70,7 @@ Adopt the feature-oriented modular monolith with functional core/imperative shel
 Revisões e aprovações ficam em arquivos JSON separados da geração original, sem migração. Edição usa expectedRevision obrigatório; aprovação só aceita a revisão atual, explicitamente selecionada, e vincula número/hash/data. Uma edição nova é DRAFT; aprovações antigas não são transferidas. Exportação seleciona um número de revisão e permite DRAFT para revisão humana, com sinalização explícita. Aprovação é ato do operador local e não equivale a identidade HTTP, verificação factual ou autorização de publicação.
 
 O PR #1 já foi integrado em develop. A nova entrega usa phase/02-text-revisions. Validação sintética e CLI compilada sem credenciais preservam a pausa/consumo reais; nenhuma nova chamada de IA é necessária para encerrar a fase. Próximo escopo é a Fase 3.
+
+## Fase 3: primeira fatia manual (2026-12-04)
+
+Implementar primeiro entrada JSON de legenda/texto da arte para testar o ciclo completo sem consumo de IA. Posts Instagram são registros MANUAL separados dos drafts Threads, sem inventar metadados de geração. Promover renderer/testes/Sharp ao backend e manter o spike como wrapper. Uma renderização imutável por revisão; aprovação cobre texto e hashes dos arquivos. Até mudança só na legenda exige nova renderização/aprovação. Identidade visual segue conceito de teste. Geração estruturada, planner, duplicação e gates editoriais permanecem próximos incrementos, não requisitos já cumpridos.

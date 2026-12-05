@@ -1,6 +1,14 @@
 # Qualidade e cenários de teste
 
-## Current Phase 2 completion evidence
+## Current Phase 3 first-increment evidence
+
+Current suite: **50 tests** (38 backend, including the three promoted renderer tests and eight new complete-post integration tests; 3 infrastructure; 9 tooling). Source DTOs, revision/parent hashes, exact image bytes/checksums, render-bound approval, stale/concurrent operations, historical exports, malformed source/media/approval, overflow and EN/pt-BR CLI composition are covered. Existing Phase 2 tests still pass.
+
+The compiled CLI was separately exercised in isolated state through posts:create/render/approve/export/edit/show/history/list with credentials removed. A caption-only edit produced a new DRAFT while revision 1 stayed APPROVED. Operator usage fingerprint was unchanged; no provider was called. The exported English PNG was visually inspected for legibility, wrapping and clipping; the provisional identity disclaimer remains visible.
+
+Renderer/template/native adapter and three tests now belong to backend; the media spike delegates. Sharp remains 0.35.6, moved to the backend dependency declaration with a matching lockfile. Complete-post input is manual JSON. Official channel validation, planner/duplicates, structured AI generation and the reviewed 10-post sample remain open Phase 3 gates. Full gate and current remote-head evidence are recorded in the delivery PR.
+
+## Phase 2 completion evidence (historical)
 
 The local text workflow is complete: immutable revisions, optimistic concurrency, revision-bound approval and selected JSON/Markdown export. Current suite: **42 tests** (27 backend, 3 media, 3 infrastructure, 9 tooling). Eight integration tests add review/restart/provenance, concurrent edit and edit/approval races, historical approval/export, brand scoping, invalid selectors/content, corrupt chains/approvals, failed export and CLI command composition. Recovery after an edit preserves later revisions.
 

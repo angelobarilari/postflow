@@ -1,19 +1,20 @@
 # Roadmap
 
-Status em 2026-12-03: Fases 0, 1 e 2 concluídas para o escopo local. A CLI importa contexto, gera e guarda texto, mantém revisões imutáveis, trata conflitos, aprova uma revisão específica e exporta JSON/Markdown. A próxima fase é integrar planejamento, texto e arte com qualidade editorial. Cloud, identidade oficial da marca e publicação permanecem futuras. A numeração é independente do Spendwise.
+Status em 2026-12-04: Fases 0, 1 e 2 concluídas localmente. Fase 3 em andamento: posts completos de Instagram por entrada JSON manual, com legenda, renderização PNG/JPEG, revisões, aprovação e exportação integrada. Planner, geração estruturada, antirrepetição e gates editoriais permanecem abertos. Sem interface, banco novo, deploy ou publicação.
 
 ## Situação consolidada e próxima entrega
 
-| Frente                 | Situação                           | Evidência / limite                                                                                                                      |
-| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                                                    |
-| Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                                                    |
-| Fase 2                 | Concluída localmente               | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown                         |
-| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 42 testes; ver QUALITY                                                                     |
-| Fases 3–7              | Pendentes                          | Spikes não substituem integração, release ou operação real                                                                              |
-| Entrega Git            | PR #1 integrado em develop         | Conclusão da Fase 2 no [PR #2](https://github.com/angelobarilari/postflow/pull/2), branch phase/02-text-revisions; sem merge automático |
+| Frente                 | Situação                           | Evidência / limite                                                                                              |
+| ---------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Fase 0                 | Concluída para o gerador educativo | Escopo, idioma, tons, provider e sequência de persistência definidos                                            |
+| Fase 1                 | Concluída para viabilidade local   | Texto real, template EN/pt-BR e runtime local; sem deploy/publicação                                            |
+| Fase 2                 | Concluída localmente               | Gerar/salvar/listar/consultar, histórico, edição com conflito, aprovação por revisão e exportação JSON/Markdown |
+| Baseline de engenharia | Implementada e validada            | Hooks, CI, arquitetura, lint/format, tipos e 50 testes; ver QUALITY                                             |
+| Fase 3                 | Primeiro incremento implementado   | Entrada JSON manual → revisão → arte → aprovação → exportação; demais gates abaixo seguem abertos               |
+| Fases 4–7              | Pendentes                          | Contas, publicação, automação e Studio seguem futuros                                                           |
+| Entrega Git            | Fase 2 integrada em develop        | Primeira fatia da Fase 3 em phase/03-complete-posts, via PR própria; sem merge automático                       |
 
-**Próxima entrega funcional:** Fase 3: planner simples, prevenção de duplicação exata, integração de texto com template de arte e revisão/exportação dos posts completos. Não iniciar publicação, banco ou interface antecipadamente.
+**Próxima entrega funcional:** conectar geração estruturada ao contrato de post completo, acrescentar planner/antirrepetição e cumprir os gates de qualidade da Fase 3. A base manual de legenda/arte já existe; não iniciar banco, interface ou publicação antecipadamente.
 
 ## Fase 0 — Refinamento e exemplos
 
@@ -69,12 +70,23 @@ Depende do escopo da fase 0; usar contexto sintético se a marca ainda não esti
 ## Fase 3 — Posts completos e qualidade editorial
 
 - [ ] Planner simples por pilares, histórico e prevenção de duplicação exata.
-- [ ] Legenda Instagram + template de arte com texto/logo determinísticos; fundo gerado opcional.
-- [ ] Arquivos locais de mídia e metadados JSON, exportação, revisão por versão e invalidação após edição; storage cloud somente quando a publicação exigir.
-- [ ] Validar limites de canal, links, fatos e arte; coletar amostra proposta de 10 posts.
-- [ ] Documentar qualidade, tempo de revisão e consumo observado.
+- [ ] Geração estruturada de legenda e texto da arte; identidade/logo oficiais dependem de confirmação. Template determinístico e entrada manual já integrados; fundo gerado continua opcional.
+- [x] Arquivos locais de mídia e metadados JSON, exportação completa, revisão por versão e nenhuma herança de arte/aprovação após edição. Cloud somente quando necessário.
+- [ ] Validar limites oficiais de canal, links, fatos e arte; coletar amostra proposta de 10 posts.
+- [ ] Documentar qualidade editorial, tempo de revisão e consumo observado da geração integrada.
 
-**Saída do primeiro corte:** posts Threads e Instagram exportáveis com revisão humana e rastreabilidade. Sem telas e sem depender de publicação automática.
+### Primeiro incremento: post completo por entrada manual
+
+- [x] Promover renderer, template, adapter Sharp e testes para backend; spike delega sem duplicar implementação.
+- [x] Contrato canônico postCopySchema, inglês padrão/pt-BR secundário e origem MANUAL sem metadados fictícios de IA.
+- [x] CLI posts:create/edit/show/list/history/render/approve/export, JSON imutável e conflito por expectedRevision.
+- [x] Aprovação vinculada à revisão completa e ao manifest/hash dos arquivos; nova edição exige nova renderização e aprovação.
+- [x] Exportar PNG/JPEG, caption.txt, post.json e post.md num bundle completo; verificar integridade e manter históricos.
+- [x] Testes de ciclo completo, corrupção, concorrência, escopo por marca, overflow, EN/pt-BR e CLI compilada sem credenciais/gasto de IA.
+
+Uso e limites: [posts completos](./COMPLETE_POSTS.md). O template continua conceito visual de teste, com wordmark e aviso visível; não é identidade oficial confirmada.
+
+**Saída do primeiro corte:** posts Threads e Instagram exportáveis com revisão humana e rastreabilidade. A base local existe; a Fase 3 continua aberta pelos gates de planejamento, geração e qualidade acima.
 
 ## Fase 4 — Contas e publicação sob comando
 

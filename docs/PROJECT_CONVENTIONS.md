@@ -42,3 +42,7 @@ The adopted [design pattern](./DESIGN_PATTERN.md) is mandatory across the reposi
 ## Local revision integrity
 
 Original generation records and committed revisions are immutable. Edits require expectedRevision under the same per-draft lock used for approval. Approval must bind the current revision number and content hash; new edits never inherit approval. Explicitly selected historical exports preserve their own review state. Keep pure revision/provenance rules separate from JSON coordination and artifact writes; retain source context/provider metadata and the existing generation budget. Review/export operations must not invoke the provider or silently migrate old experiment files.
+
+## Composite content review
+
+Caption and art copy form one complete-post revision. Never attach previous revision media/approval to a new revision, even for caption-only changes. Bind approval to source and media manifest/checksums; export the exact verified buffers. Keep render/export mapping pure, native IO in adapters and each CLI command separate. When promoting an experiment, move its implementation/dependency/tests to the definitive owner and update wrappers instead of retaining a second core copy.
