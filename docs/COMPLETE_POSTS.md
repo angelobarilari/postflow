@@ -1,6 +1,6 @@
 # Complete posts — first Phase 3 increment
 
-The local CLI now composes an Instagram caption and deterministic art as one revisioned post. The initial manual JSON path remains available; structured generation and planning now feed the same copy contract through the [editorial workflow](./EDITORIAL_WORKFLOW.md). Manual/review/sample commands make no provider calls. Only posts:generate uses the configured provider; scheduling, UI, remote storage and social publication remain future scope. Threads draft commands from Phase 2 remain available.
+The local CLI now composes an Instagram caption and deterministic art as one revisioned post. The initial manual JSON path remains available; structured generation and planning now feed the same copy contract through the [editorial workflow](./EDITORIAL_WORKFLOW.md). Manual/review/sample commands make no provider calls. Only posts:generate uses the configured provider; scheduling, UI and post-revision-linked remote storage/publication remain future scope. Generic local-file uploads to Cloudinary are a separate media workflow, not part of post revision/export. Separate manual publishing tests exist; see [current state](./CURRENT_STATE.md). The earlier technical Phase 2 `drafts:` commands remain available for Threads; they are distinct from the public product Phase 2 in the [roadmap](./ROADMAP.md).
 
 ## Run
 
@@ -80,7 +80,9 @@ backend/src/
 
 Canonical public DTOs live in contracts/posts. Sources are explicitly MANUAL or GENERATED. Real generated origins carry provider/request/usage metadata; later manual revisions drop generation metadata while preserving the immutable origin and editorial topic selection. Existing Threads generations, revisions, approvals, exports and usage files are untouched. JSON remains current storage.
 
-Sharp 0.35.6 and the renderer/tests were promoted from the media spike into backend; native Sharp stays external to the Node bundle and never enters the Worker experiment. The legacy npm run art command delegates to backend and keeps its old sample-export behavior. There is one renderer implementation; the spike is no longer its owner.
+Sharp 0.35.6, the renderer and its tests live in the backend. The legacy `art` command and media experiment were removed on 2026-12-08; use `posts:render` for revision-bound art and `posts:export` for bundles. There is one active renderer implementation.
+
+The retired media experiment was a template/export wrapper. The separate current `media:scan`/`media:upload` capability handles user-selected local assets and Cloudinary storage; it does not attach those assets to a post revision or publish them.
 
 ## Remaining Phase 3 scope
 

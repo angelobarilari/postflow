@@ -1,10 +1,12 @@
-# Service and runtime validation — local pilot
+# Service review — dated sources and current scope
 
-Checked on 2026-12-03 against the primary sources linked below. This is an implementation record for the current local experiment, not approval of production provisioning or third-party publication. The account's Free status was confirmed by the user, not independently read from billing.
+> Updated scope, 2026-12-08: source checks below were performed on 2026-12-03 and were not repeated in this documentation maintenance. Treat quotas, pricing, licensing and retention summaries as dated findings to recheck before relying on them. Current implementation: [CURRENT_STATE](./CURRENT_STATE.md).
+
+Checked on 2026-12-03 against the primary sources linked below. This is a historical source-review record, not approval of production provisioning or third-party publication. The account's Free status was confirmed by the user, not independently read from billing.
 
 ## Groq limits and cost boundary
 
-The published Free table lists gpt-oss-120b at 30 requests/minute, 1,000/day, 8,000 tokens/minute and 200,000/day. Limits apply per organization; the account dashboard is authoritative and 429 signals a limit. Local PostFlow caps are deliberately lower: 10 calls and 50,000 conservatively reserved tokens/day UTC, with no automatic retry or paid fallback. See [Groq rate limits](https://console.groq.com/docs/rate-limits).
+The Free table checked on that date listed gpt-oss-120b at 30 requests/minute, 1,000/day, 8,000 tokens/minute and 200,000/day. Limits apply per organization; the account dashboard is authoritative and 429 signals a limit. Local PostFlow caps are deliberately lower: 10 calls and 50,000 conservatively reserved tokens/day UTC, with no automatic retry or paid fallback. See [Groq rate limits](https://console.groq.com/docs/rate-limits).
 
 Developer is a paid usage tier requiring a payment method. Keep the current account on Free; the local GROQ_PLAN declaration neither changes nor verifies billing. No upgrade, credits purchase or billing audit was performed. See [billing FAQ](https://console.groq.com/docs/billing-faqs).
 
@@ -22,9 +24,11 @@ Groq documents no default inference-content retention, with exceptions for relia
 
 ## Media and deferred services
 
-Sharp runs locally, without an external quota or per-image API fee; host compute/storage still has a cost outside the local test. Its documentation lists compatible Node-API runtimes and Windows x64 binaries, and requires font discovery from the host. The experiment used Sharp 0.35.6, Node 22.23.5 and installed Arial; fonts are not redistributed. See [Sharp installation](https://sharp.pixelplumbing.com/install/).
+Sharp runs locally, without an external quota or per-image API fee; host compute/storage still has a cost outside the local test. Its documentation lists compatible Node-API runtimes and Windows x64 binaries, and requires font discovery from the host. The validated local path used Sharp 0.35.6, Node 22.23.5 and installed Arial; fonts are not redistributed. See [Sharp installation](https://sharp.pixelplumbing.com/install/).
 
-Cloudflare hosting/Workers AI/R2, social APIs, Supabase and billing integrations are not required for this local phase and were not provisioned. Recheck limits, pricing, licenses, data handling and account requirements before their respective cloud/publication stages. Local Miniflare/D1 evidence does not validate a cloud plan.
+Cloudflare configuration and the infrastructure experiments were removed; Supabase belongs to Spendwise. Social API proofs now exist through manual scripts, but account eligibility and token validity were not rechecked here. No integrated hosting, billing or scheduler is implemented. Recheck sources and permissions for each actual integration; old local runtime tests do not validate a cloud plan.
+
+Later change, 2026-12-08: PostFlow adopted Cloudinary as a media-storage adapter only. A real batch operation uploaded and remotely verified 15 image assets in six per-group folders. This confirms those upload responses and asset-folder assignments; it is not a review of Cloudinary retention/privacy policy, a social publish test, or a fresh validation of pricing/quotas.
 
 ## Phase decision
 

@@ -1,42 +1,47 @@
 # Índice da documentação
 
-Estado em 2026-12-05: Fases 0–3 concluídas para o escopo educativo local. Dez revisões da amostra aceitas pelo usuário e aprovadas, com exports rastreáveis. Tempo humano não medido; fatos/assets promocionais, novas saídas de IA e publicação mantêm gates próprios. Suíte técnica: 60 testes.
+Revisão consolidada em 2026-12-09. Comece pelo [estado atual](./CURRENT_STATE.md): backend local e JSON ativos, upload de mídia ao Cloudinary implementado, provas manuais em três redes e nenhum publisher integrado à CLI. A direção pública seguinte é vídeos curtos e TikTok na Fase 2 do produto, depois interface web; ambos continuam planejados.
 
-## Produto e sequência
+## Operação
+
+- [Configuração de ambiente e credenciais](./ENVIRONMENT.md)
+- [Backend: comandos, revisões e recuperação](../backend/README.md)
+- [Scan, agrupamento e upload de mídia](../backend/README.md#local-media-intake)
+- [Posts completos: criar, renderizar, aprovar e exportar](./COMPLETE_POSTS.md)
+- [Planner, geração estruturada e preflight](./EDITORIAL_WORKFLOW.md)
+- [Regras editoriais](./CONTENT_RULES.md)
+- [Persistência JSON e proteção do estado](./STORAGE.md)
+- [Segurança e limites atuais](./SECURITY.md)
+
+## Produto e decisões
 
 - [Brief](../PROJECT_BRIEF.md)
-- [Decisões](./DECISIONS.md)
-- [Roadmap](./ROADMAP.md)
+- [Especificação mantida](../SPECIFICATION.md)
+- [Decisões do usuário](./DECISIONS.md)
+- [Roadmap e gates](./ROADMAP.md)
 - [Guia de implementação](./IMPLEMENTATION_GUIDE.md)
-- [Geração, planner e revisão editorial](./EDITORIAL_WORKFLOW.md)
-- [Posts completos: entrada manual, arte e revisão](./COMPLETE_POSTS.md)
-- [Backend local: comandos e recuperação](../backend/README.md)
-- [Regras editoriais](./CONTENT_RULES.md)
-- [Experimento de geração e exemplos por tom](./GENERATOR_EXPERIMENT.md)
-- [Marca piloto Spendwise](./SPENDWISE_PILOT.md)
-- [Pesquisa e viabilidade](./RESEARCH.md)
-- [Validação de serviços e runtime](./SERVICE_VALIDATION.md)
-
-## Projeto técnico
-
-- [Stack e decisões tecnológicas](./TECH_STACK.md)
-- [Project design pattern](./DESIGN_PATTERN.md)
-- [Arquitetura](./ARCHITECTURE.md)
-- [Estrutura proposta](../MONOREPO_STRUCTURE.md)
-- [Modelo de dados](./DATA_MODEL.md)
-- [Persistência: JSON, SQLite e D1](./STORAGE.md)
-- [Contratos da API](./API_CONTRACTS.md)
-- [Segurança](./SECURITY.md)
+- [Contexto educativo Spendwise](./SPENDWISE_PILOT.md)
+- [Tons e exemplos editoriais do experimento histórico](./GENERATOR_EXPERIMENT.md)
 
 ## Engenharia
 
-- [Workflow](./DEVELOPMENT_WORKFLOW.md)
-- [Structural review against Spendwise](./ARCHITECTURE_REVIEW.md)
-- [Convenções do projeto](./PROJECT_CONVENTIONS.md)
-- [Adoção das ferramentas do Spendwise](./TECHNOLOGY_DECISIONS.md)
-- [Experimento de infraestrutura](../spikes/infrastructure/README.md)
-- [Experimento de arte por template](../spikes/media-template/README.md)
-- [Qualidade e cenários de teste](./QUALITY.md)
-- [Especificação original preservada](./references/marketing-ai.original.md)
+- [Stack atual](./TECH_STACK.md)
+- [Padrão de projeto](./DESIGN_PATTERN.md)
+- [Convenções](./PROJECT_CONVENTIONS.md)
+- [Arquitetura](./ARCHITECTURE.md)
+- [Estrutura do repositório](../MONOREPO_STRUCTURE.md)
+- [Modelo local de dados](./DATA_MODEL.md)
+- [CLI e propostas HTTP](./API_CONTRACTS.md)
+- [Revisão estrutural](./ARCHITECTURE_REVIEW.md)
+- [Workflow de desenvolvimento](./DEVELOPMENT_WORKFLOW.md)
+- [Ferramentas adotadas do Spendwise](./TECHNOLOGY_DECISIONS.md)
+- [Qualidade e evidências](./QUALITY.md)
 
-Preparação e experimentos em 2026-12-03. Gerador JSON e experimento SQLite/D1 têm implementação e evidências; demais componentes seguem propostas conforme o roadmap. Docs de frontend, localização de interface e performance de páginas serão criadas quando houver interface no escopo.
+## Histórico e manutenção
+
+- [Componentes retirados e substitutos atuais](./MAINTENANCE.md)
+- [Pesquisa e observações históricas](./RESEARCH.md)
+- [Revisão datada de serviços](./SERVICE_VALIDATION.md)
+- [Fonte original preservada](./references/marketing-ai.original.md)
+
+A fonte original foi preservada sem reescrever seu conteúdo. Ela registra uma proposta antiga, não comandos executáveis, infraestrutura instalada ou preços/permissões atuais. Os pacotes de experimentos não existem mais. O Supabase pertence ao Spendwise, e a configuração Cloudflare foi retirada. Cloudinary foi adotado somente como armazenamento remoto de mídia; não implica hosting da aplicação, banco, publisher social, scheduler ou interface.

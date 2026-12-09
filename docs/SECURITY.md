@@ -1,35 +1,33 @@
 # Segurança e operação
 
-## Primeiro corte
+Estado em 2026-12-08: aplicação local de um operador confiável. Não há autenticação HTTP, isolamento multiusuário ou armazenamento cifrado de tokens implementados no produto.
 
-- Credenciais no ambiente/secret manager; ignorar `.env` e fornecer apenas exemplos sem valores reais.
-- Autenticar no servidor e vincular credencial administrativa a ator/workspace. Validar autorização em toda leitura, escrita e exportação.
-- Limitar volume, tamanho, tempo e concorrência de geração. Não enviar secrets ou dados pessoais ao modelo.
-- Reservar consumo atomicamente antes de chamar provider; bloquear quando cota ou custo forem incertos. Sem fallback pago implícito.
-- Logs com requestId/jobId, provider e resultado sanitizado; sem tokens, prompts privados completos ou dados financeiros.
-- Storage privado; exportação por acesso autenticado ou URL temporária com validade adequada.
-- Definir retenção e exclusão antes de uso contínuo; backups e restauração antes de depender de persistência cloud.
+## Credenciais
 
-## Antes de publicar
+Cinco arquivos privados de serviços podem existir na raiz: `.env.groq`, `.env.instagram`, `.env.linkedin`, `.env.threads` e `.env.cloudinary`. O arquivo Cloudinary está configurado localmente para o upload de mídia. São arquivos locais em texto, protegidos por acesso ao sistema de arquivos e regras de Git; não confundir isso com um cofre cifrado. Exemplos são vazios e todos os valores usam aspas duplas. Não registrar tokens, chaves ou payloads privados em código, logs, URLs ou documentos.
 
-OAuth state aleatório de uso único vinculado a ator/marca/workspace, expiração e redirect controlado. Tokens cifrados com chave fora do banco e rotação. Verificar scopes e expiração atuais. Revogação/desconexão pausa envios e cancela jobs futuros pertinentes.
+Cloudflare e seu exemplo foram removidos localmente. Isso não revoga a chave na conta nem apaga histórico externo. Credenciais recuperadas do histórico não foram testadas remotamente. IDs de aplicativo, membro e conta não são intercambiáveis. Ver [ENVIRONMENT](./ENVIRONMENT.md).
 
-Antes do envio, revalidar conta, revisão aprovada, contexto, autorização, orçamento e pausa. Timeout com efeito remoto incerto bloqueia retry cego. Kill switch deve impedir novos envios; requisição já transmitida pode concluir e precisa de reconciliação.
+## Conteúdo, consumo e arquivos
 
-## Futuro
+- Guardar snapshots/versionamento e respeitar locks e conflitos de revisão.
+- Reservar consumo antes da IA; não apagar pausas/ledger para forçar chamadas.
+- Recuperar somente respostas salvas; não repetir efeito remoto incerto.
+- Validar hashes, identidade, manifesto e mídia da revisão antes de exportar/aprovar.
+- Não enviar dados financeiros do Spendwise, segredos ou conteúdo privado desnecessário ao modelo.
+- Proteger destinos exportados e fazer backup do estado operacional; dados de teste não substituem backup.
+- Upload de mídia valida origem/hash, exige seleção explícita de grupo e persiste estados antes do efeito remoto. Se o resultado for incerto, verificar o Cloudinary manualmente; não repetir automaticamente.
+- Estado `posted` e tags por destino no Cloudinary refletem declaração do operador e metadados locais; não são confirmação consultada à plataforma social.
+- Assets enviados usam o tipo Cloudinary `upload`, que é publicamente entregável por URL. `secure_url` significa HTTPS, não acesso privado. O upload em massa de 15 imagens foi confirmado; os originais locais foram mantidos.
 
-Importador de URLs exige proteção SSRF e limites, mas não faz parte do primeiro corte. SaaS exige identidade de usuários, RBAC, revisão de privacidade/exclusão e requisitos oficiais para terceiros. Não antecipar essas integrações para gerar drafts.
+Hashes detectam inconsistência, não assinam conteúdo contra um operador com acesso de escrita. Aprovação registra uma decisão local por revisão; não é verificação factual nem identidade autenticada. Uma revisão nova não herda aprovação.
 
-## Local Phase 2 review boundary
+## Publicação
 
-The CLI trusts one local operator and filesystem permissions. New revision/approval/export operations enforce brand scoping and bind approval to IDs, revision and content hash; edits require an optimistic concurrency token under a per-draft lock. The approval records no independently authenticated actor and is not a digital signature or factual verification. Anyone with write access to all local files could alter content and recompute hashes. HTTP identity/authorization remains a later gate.
+Scripts manuais fazem efeitos externos reais e exigem autorização para conta e conteúdo. Registros de tentativa e IDs remotos evitam repetição cega; consultar o estado antes de retomar. Publicar não faz parte dos testes padrão. Preferência de rótulos de IA e suas limitações estão nas [decisões](./DECISIONS.md); não prometer ausência de sinalização automática nem remover procedência.
 
-DRAFT export is allowed for human review and labeled accordingly. An approved historical export never approves a later edit or publishes anything. Review commands do not load .env, call IA, reset usage or bypass a pause. Custom output directories are operator-selected local destinations; keep private exports out of public repositories and shared folders.
+Para integrar publicação ao produto ainda faltam conexão/renovação/revogação, proteção adequada dos tokens, revisão vinculada ao envio e testes de falhas. OAuth, RBAC, rate limiting HTTP, SSRF e isolamento de terceiros são gates futuros, não controles já entregues.
 
-## Complete-post media integrity
+## Validação editorial
 
-Approval binds caption/art revision and render-manifest hashes. Export validates origin, sizes and media checksums and copies the same verified buffers; altered/missing media or approval fails explicitly. Local operator trust and filesystem permissions still apply; these hashes are not signatures against an operator rewriting all files. No source JSON is injected into the template SVG; supplied text uses the promoted escaping/raster adapter. No API credentials, remote resources or provider budget are used by posts commands.
-
-## Editorial automation limits
-
-Source claims are model self-reports; exact confirmed-source matching and obvious-outcome denylist checks are limited guardrails. Passing preflight always retains humanFactReviewRequired=true. URL validation is an exact recorded credential-free HTTPS allowlist and performs no network fetch. No policy rule proves all factual claims, language quality, brand availability or account permissions. Only the explicit generation command loads provider credentials. Generation shares the existing no-paid-fallback budget; provider errors/uncertainty do not cause automatic retries. The daily ledger's ordinary UTC rollover is distinct from manually clearing a pause.
+Preflight de links, claims e mídia é limitado e mantém revisão humana obrigatória. Modelos podem omitir uma afirmação de sua lista de claims; validação estrutural não prova verdade, licença, idioma ou elegibilidade de conta. Ver [regras editoriais](./CONTENT_RULES.md) e [qualidade](./QUALITY.md).

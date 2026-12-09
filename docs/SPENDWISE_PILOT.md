@@ -21,6 +21,6 @@ Os documentos relatam fluxos locais implementados e gates de produção pendente
 | Visual    | Usar assets/tokens oficiais confirmados, não as cores ilustrativas da especificação                        |
 | URL / CTA | Pendente; não inventar domínio ou destino                                                                  |
 
-Antes do primeiro lote promocional, confirmar recursos liberados, URL, logo, cores e linguagem preferida. Enquanto isso, o spike pode usar marca sintética e o piloto pode preparar rascunhos educativos sem alegações de lançamento.
+Antes do primeiro lote promocional, confirmar recursos liberados, URL, logo, cores e linguagem preferida. Enquanto isso, os exemplos locais podem usar marca sintética e o piloto pode preparar rascunhos educativos sem alegações de lançamento.
 
-Não conectar o motor a contas de usuários, transações, saldos, Firestore ou credenciais do Spendwise. Os repositórios e ambientes permanecem independentes.
+Não conectar o motor a contas de usuários, transações, saldos, Supabase ou credenciais do Spendwise. Os repositórios e ambientes permanecem independentes.

@@ -1,6 +1,6 @@
 # Structured generation, planning and editorial review
 
-This completes the technical Phase 3 workflow around the complete-post CLI. Instagram copy can be produced through the existing Groq Free adapter, planned by pillars and checked against normalized history. Local preflight and a reproducible ten-post manual sample support review. Each new revision still requires explicit factual/brand review; no publication, deployment or database is added.
+This completes the technical implementation Phase 3 workflow around the complete-post CLI. Instagram copy can be produced through the existing Groq Free adapter, planned by pillars and checked against normalized history. Local preflight and a reproducible ten-post manual sample support review. Each new revision still requires explicit factual/brand review; this editorial flow does not publish or deploy. Generic Cloudinary media intake is a separate capability documented in the [backend guide](../backend/README.md#local-media-intake). This technical phase numbering is distinct from the public product Phase 2 in the [roadmap](./ROADMAP.md).
 
 ## Plan and generate
 
@@ -13,7 +13,7 @@ npm run postflow -- posts:approve --brand spendwise --id <post-id> --revision 1
 npm run postflow -- posts:export --brand spendwise --id <post-id> --revision 1
 ```
 
-Only posts:generate loads .env and requires the already-declared GROQ_PLAN=free plus the key. en and educational are defaults; pt-BR and the existing five tone presets are supported. The planner JSON provides pillar IDs/names/topics and an exact HTTPS allowedUrls list. The example has twelve topics across three pillars. No URL is allowed by default.
+Only posts:generate loads root .env.groq (with legacy .env fallback) and requires the already-declared GROQ_PLAN=free plus the key. en and educational are defaults; pt-BR and the existing five tone presets are supported. The planner JSON provides pillar IDs/names/topics and an exact HTTPS allowedUrls list. The example has twelve topics across three pillars. No URL is allowed by default.
 
 posts:plan is a read-only preview, not a reservation or schedule. It chooses an unused normalized topic from the least-used eligible pillar; configuration order breaks ties. Each post counts once, regardless of edits. Manual edits keep the original editorial selection for historical topic accounting. Topics are not repeated across languages in the same brand/Instagram pool; semantic similarity is not detected. PLAN_EXHAUSTED means add topics, not silently recycle them.
 
@@ -59,7 +59,7 @@ The channel snapshot was checked against Meta's primary documentation on 2026-12
 | Local media         | Decode JPEG, require sRGB and match manifest dimensions/checksums; PNG remains a preview/export artifact                                                          |
 | Threads             | API text ceiling is 500; docs describe emoji byte counting. Local preflight conservatively caps total UTF-8 bytes at 500, which may reject non-ASCII text earlier |
 
-Sources: [Meta Instagram media reference](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media), [Meta image publishing guide](https://developers.facebook.com/documentation/instagram-platform/content-publishing), [Meta Threads posts](https://developers.facebook.com/documentation/threads/posts). These are API preflight checks, not a guarantee of account permissions or remote acceptance. Recheck before implementing publication.
+Sources: [Meta Instagram media reference](https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media), [Meta image publishing guide](https://developers.facebook.com/documentation/instagram-platform/content-publishing), [Meta Threads posts](https://developers.facebook.com/documentation/threads/posts). These are API preflight checks, not a guarantee of account permissions or remote acceptance. This is a dated static snapshot, not a fresh API validation; recheck for an actual publishing integration.
 
 ## Ten-post review sample
 
@@ -79,4 +79,4 @@ The v1 result parsed and rendered, but its takeaway promised fewer missed paymen
 
 ## Final release gates
 
-The user has now reviewed and accepted these ten educational proposals. Their revision-1 approvals and new exports were registered locally; original artifacts remain. Human review duration was not measured and remains null. This acceptance closes Phase 3 for the local educational scope. Confirmed public facts/assets remain required before promotional use, and future model outputs/revisions require their own review. The separate live example was not included in this ten-post approval. Phase 4 publication remains separately authorized.
+The user has now reviewed and accepted these ten educational proposals. Their revision-1 approvals and new exports were registered locally; original artifacts remain. Human review duration was not measured and remains null. This acceptance closes Phase 3 for the local educational scope. Confirmed public facts/assets remain required before promotional use, and future model outputs/revisions require their own review. The separate live example was not included in this ten-post approval. Phase 4 integrated publication remains unfinished; manual authorized proofs are recorded in [current state](./CURRENT_STATE.md). Historical sample acceptance is not blanket authorization.

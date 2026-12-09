@@ -1,28 +1,22 @@
-# Stack and rationale
+# Stack atual e limites
 
-Current engineering baseline follows Spendwise where applicable; it does not copy Firebase or frontend dependencies. Runtime/cloud selections remain subject to operational validation.
+Estado em 2026-12-09, conferido contra `package.json`, lockfile e estrutura do backend. A baseline de engenharia aproveita convenções do Spendwise; não copia seu banco, credenciais, regras financeiras ou frontend.
 
-| Area                         | Current direction                             | Evidence / boundary                                                                                               |
-| ---------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Language                     | Strict TypeScript, ESM, Node 22               | Backend, experiments and quality scripts typechecked                                                              |
-| Workspace                    | npm workspaces, one root lockfile             | Same package-manager model as Spendwise; replaces the initial pnpm proposal                                       |
-| Contracts                    | Zod 4 in packages/contracts                   | Shared input/output schemas; production OpenAPI still pending                                                     |
-| Text                         | Groq Free, fixed gpt-oss-120b                 | Real draft generation tested; no paid fallback                                                                    |
-| Current persistence          | JSON/Markdown                                 | Used by the generator; no database required                                                                       |
-| Later structured persistence | Evaluate SQLite; D1 only if Workers is chosen | Spike tested locally; adoption deferred until a concrete need or the continuous-cloud gate                        |
-| HTTP                         | Hono                                          | Feature-owned brand routes tested in workerd; not a production API                                                |
-| Runtime                      | Workers candidate; Node runs the CLI          | Local Worker compatibility date pinned to 2026-08-01, supported by installed Miniflare                            |
-| Quality                      | Biome, Prettier, TypeScript, node:test        | Central root commands; no Vitest dependency needed for these experiments                                          |
-| Local Git feedback           | Husky, lint-staged, commitlint                | Staged lint/format, Conventional Commits and pre-push types; no replacement for CI                                |
-| Documentation gate           | Dependency-free Node Markdown checker         | Local links/images checked in the aggregate gate; external URLs/anchors are not tested                            |
-| Media                        | Deterministic template with local Node/Sharp  | PNG/JPEG EN/pt-BR validated; cloud renderer, remote storage and optional generative image provider remain pending |
+| Área         | Implementação atual                             | Limite                                                              |
+| ------------ | ----------------------------------------------- | ------------------------------------------------------------------- |
+| Runtime      | Node 22, TypeScript estrito e ESM               | CLI local, não serviço hospedado                                    |
+| Workspace    | npm, um lockfile; backend e contracts           | Nenhum pacote de experimento mantido                                |
+| Contratos    | Zod 4 em `packages/contracts`                   | Sem OpenAPI de produção                                             |
+| Texto        | Groq, modelo configurado no provider            | Sem fallback pago ou retry automático                               |
+| Persistência | JSON e mídia local em `.postflow`               | Locks locais, não coordenação distribuída                           |
+| Arte         | Sharp 0.35.6 no backend                         | Caminho validado em Windows/Arial; portabilidade futura exige teste |
+| Mídia        | SDK Cloudinary 2.11.0 para upload assinado      | Armazenamento de assets; sem publicação social                      |
+| Qualidade    | Biome, Prettier, TypeScript e node:test         | Último gate: 63 testes e build                                      |
+| Entrega      | Husky, lint-staged, commitlint e CI configurada | Não prova CI remota do working tree, merge ou proteção de branches  |
+| Publicação   | Scripts manuais e IDs reais registrados         | Sem publishers integrados ao motor ou scheduler                     |
 
-Continue JSON for the next local increments while sufficient. PostgreSQL/Supabase/Hyperdrive are not current requirements and are not the planned next migration: reassess only in distant expansion with demonstrated need. An interface alone does not justify changing databases. Runtime Node with local SQLite remains a later alternative to D1 if hosting direction changes. The difference between JSON, SQLite and D1 is recorded in STORAGE.
+Sharp fica externo ao bundle Node. O renderer é único e já pertence ao backend. Não há runtime Worker, Hono/Drizzle/D1, Supabase, Cloudflare ou frontend instalado para a operação atual. Os experimentos que utilizavam essas escolhas foram removidos, inclusive suas dependências exclusivas.
 
-CI is implemented and validated: clean installation, commit/title checks and the 60-test aggregate gate. Husky is active for local commits/pushes; CI sets HUSKY=0 and runs the checks independently. See DEVELOPMENT_WORKFLOW and QUALITY for evidence and remaining server-side protection limits.
+O adapter Cloudinary está integrado para upload de arquivos locais em pastas por conjunto. Um teste operacional confirmou 15 imagens em seis pastas. O catálogo de mídia local registra publicação por rede, mas não é um catálogo editorial completo nem sincroniza status com APIs sociais. Hosting da aplicação, sincronização social e agenda continuam gates futuros.
 
-No React, Mantine, Zustand, interface localization framework, browser E2E framework or microservices are installed. HTTP/API authentication, generated OpenAPI, production provisioning, cloud limits and billing validation remain future work. The local CLI foundation exists; it is not a deployed service.
-
-## Phase 3 ownership update
-
-Sharp 0.35.6, the deterministic renderer/template and raster adapter now belong to backend, with their three tests. The Node bundle leaves Sharp external; the Worker experiment does not import it. The media spike consumes @postflow/backend/art, retaining only its legacy CLI/export wrapper. Posts use a separate canonical manual-copy contract, append-only JSON, revision-bound media approval and staged complete export. No new dependency version, DB, UI or cloud renderer was added.
+Os cinco arquivos de serviço e seus exemplos estão em [ENVIRONMENT](./ENVIRONMENT.md). Hospedagem, persistência distribuída, autenticação e UI exigem requisitos próprios antes de adicionar dependências. A direção pública prioriza geração de vídeos curtos e publicação no TikTok na Fase 2, seguida pela interface web. Ainda não há stack escolhida para processamento de vídeo, integração TikTok ou frontend. Ver [roadmap](./ROADMAP.md), [estrutura](../MONOREPO_STRUCTURE.md) e [qualidade](./QUALITY.md).

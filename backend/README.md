@@ -1,6 +1,6 @@
-# Local PostFlow backend — Phase 2
+# Local PostFlow backend
 
-Local CLI for versioned context, generation, draft history, editing, approval and JSON/Markdown export. One trusted operator; filesystem permissions are the access boundary. HTTP, databases, UI, cloud and social publishing remain future scope.
+Local CLI for versioned context, generation, draft history, editing, approval and JSON/Markdown export. One trusted operator; filesystem permissions are the access boundary. HTTP, external databases, UI and scheduling are not implemented. Social publishing has separate manual scripts and records; it is not integrated into this CLI. See [current state](../docs/CURRENT_STATE.md).
 
 ## Generate and inspect
 
@@ -19,7 +19,7 @@ The fixture is educational test context, not verified product availability. Chan
 
 Generation defaults to en and educational tone. Languages: en or pt-BR. Tones: playful, serious, gentle, educational, bold. A successful request commits three identified drafts in one immutable generation JSON, initially revision 1/DRAFT, with provider/model/prompt, source context, topic, language, tone and usage.
 
-Only generate reads .env and requires GROQ_API_KEY plus GROQ_PLAN=free. All review/import/recovery commands need no key and make no IA calls. Reservations and pauses remain unchanged. Standard tests inject synthetic providers and isolated state; they do not approve actual promotional text.
+Only generation reads root .env.groq (with legacy .env fallback) and requires GROQ_API_KEY plus GROQ_PLAN=free. All review/import/recovery commands need no key and make no IA calls. Reservations and pauses remain unchanged. Standard tests inject synthetic providers and isolated state; they do not approve actual promotional text.
 
 ## Edit and approve
 
@@ -73,7 +73,7 @@ DRAFT export is allowed for human review and labeled accordingly. An approved hi
 
 Public contracts: packages/contracts/src/brands.ts, generation.ts and drafts.ts. Private schemas: features/contents/schemas. Pure review rules: draft-review.ts; JSON coordination: draft-review-repository.ts; export IO/mapping: draft-export.ts and draft-export-mapping.ts. Each commands/ file owns one CLI operation. The original draft-repository remains the immutable generation adapter; the review repository overlays revisions/approvals for current CLI reads.
 
-No silent migration of old spike exports. npm run spike:text keeps the original experiment and delegates provider/prompt/budget to backend; npm run generate uses the active library. SQLite/PostgreSQL remain deferred.
+The legacy text-generation and media-template wrappers were removed after their capabilities moved into the backend. Use `npm run generate` and the revisioned `posts:create`, `posts:render` and `posts:export` commands. Old exports were not silently migrated or deleted. No database adapter is active; root service files are documented in [ENVIRONMENT](../docs/ENVIRONMENT.md).
 
 ## Failures and recovery
 
@@ -95,14 +95,34 @@ Recovery is idempotent, preserves later revisions/approvals and makes no new IA 
 
 Tests cover generation/recovery, stale edits, concurrent edit/approval, revision/approval integrity, historical exports, brand scoping, restart persistence and failed export without state/usage changes. The compiled CLI was exercised in isolated state without credentials. See [quality evidence](../docs/QUALITY.md).
 
-Phase 2 is complete locally. Phase 3 owns planner, duplicate prevention and integrated text/art posts. Authenticated HTTP/SaaS, cloud and social publication are later scope.
+Draft review and complete-post/editorial features are implemented locally. Authenticated HTTP, integrated publishers and scheduling remain future work; manual social proofs do not close those gates.
 
 ## Phase 3: complete Instagram posts
 
-Use the separate posts:_ CLI commands for manual caption/art JSON, immutable revisions, native rendering, revision-bound image approval and complete export. See [complete-post guide](../docs/COMPLETE_POSTS.md) and fixtures/instagram-post.json. Phase 2 drafts:_ commands remain the Threads workflow; no existing record is migrated. Renderer/template/Sharp ownership is now backend, with the legacy media spike delegating through the explicit backend art export.
+Use the separate posts:_ CLI commands for manual caption/art JSON, immutable revisions, native rendering, revision-bound image approval and complete export. See [complete-post guide](../docs/COMPLETE_POSTS.md) and fixtures/instagram-post.json. The earlier technical Phase 2 drafts:_ commands remain the Threads workflow; no existing record is migrated. They are distinct from the public product Phase 2 described in the [roadmap](../docs/ROADMAP.md). Renderer/template/Sharp belong to the backend; the legacy media wrapper was removed.
+
+## Local media intake
+
+The media commands are generic and do not depend on a brand/persona. Scanning is local and deterministic; it does not call AI or upload anything. It checks files at the source root and one directory level. A directory is one set; root files such as `bedroom.jpg` and `bedroom (2).jpg` are grouped as one Windows-copy sequence. Unmatched files form single-file groups. Every set must contain one to four non-empty supported media files.
+
+```powershell
+# Defaults to the current user's Downloads folder; review the returned plan and groups.
+npm run postflow -- media:scan --brand minh-anh
+
+# Explicitly record a previously published set, separately for each network.
+npm run postflow -- media:mark-published --plan <scan-uuid> --group <bedroom-group-id> --destination instagram
+npm run postflow -- media:mark-published --plan <scan-uuid> --group <theater-group-id> --destination instagram
+
+# Upload only a selected, reviewed group; requires root .env.cloudinary.
+npm run postflow -- media:upload --plan <scan-uuid> --group <group-id>
+```
+
+`media:mark-published` records an operator attestation in the local JSON catalog; optional `--post-id` and `--post-url` preserve the remote reference. It does not check the social platform. Mark known-published sets before uploading so the Cloudinary assets receive `posted` and the destination-specific tag (for example `instagram_posted`). If a set is marked after upload, the local state changes but Cloudinary tags are not updated retroactively. The local catalog is authoritative and status is independent per network. Cloudinary tags are metadata mirrors, not reliable boolean values.
+
+Each group receives a folder named from a stable, content/path-derived ID under `postflow/<brand>/<group-id>`, so repeating a human set name with different files does not collide. The uploader uses the Cloudinary SDK with `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` in `.env.cloudinary`; this is not an OAuth token. No credential needs to be shared in chat. Uploads use publicly deliverable Cloudinary assets by default; HTTPS `secure_url` is not a privacy control. The upload command never publishes to a social network and does not delete local files. A timeout/uncertain result is persisted and blocks automatic retries; inspect the Cloudinary Media Library before any manual recovery. Standard tests use an injected fake uploader and never contact Cloudinary.
 
 ## Editorial generation and preflight
 
 posts:plan previews the least-used eligible pillar/topic from backend/fixtures/editorial-plan.json. posts:generate uses that planner, the configured Groq Free declaration and the existing shared budget, saves a checkpoint and creates a GENERATED origin with metadata. posts:recover materializes a saved response without another call. posts:validate and drafts:validate report policy/media/link/claim issues; approval/export reject hard errors. Exports include validation.json. Exact normalized duplicates are blocked per brand/channel across history under shared locks. See [editorial workflow](../docs/EDITORIAL_WORKFLOW.md).
 
-npm run sample:posts produces an isolated ten-post MANUAL educational review set (8 EN/2 pt-BR) with images, reports and timings, never a provider call or approval. Human review decisions/time remain pending.
+npm run sample:posts produces an isolated ten-post MANUAL educational review set (8 EN/2 pt-BR) with images, reports and timings, never a provider call or approval. Each newly generated sample starts with pending human review. The earlier ten-post sample was accepted on 2026-12-05; no review duration was measured.

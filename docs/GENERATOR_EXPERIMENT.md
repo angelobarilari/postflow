@@ -1,10 +1,10 @@
 # Primeiro experimento — gerador genérico com tom
 
-Status: [spike local implementado e testado](../spikes/text-generation/README.md) com Groq. Cinco chamadas iniciais geraram 15 rascunhos em inglês avaliados positivamente pelo usuário. Prompt v2 testado em mais uma chamada, com três sugestões; versões futuras continuam sujeitas a revisão. Os textos da tabela abaixo continuam sendo referências escritas manualmente, não saídas observadas do gerador.
+Status: historical editorial experiment. Its old CLI was retired on 2026-12-08; use the [current backend](../backend/README.md) instead. The tone examples below remain useful manual editorial references, not provider outputs or an alternative executable workflow.
 
 ## Objetivo
 
-Comparar textos em inglês sobre o mesmo tema, variando o tom. Spendwise fornece contexto de exemplo, mas o gerador aceita outra marca sem alterar código. Começar com texto curto para Threads; adaptação de legenda e arte vem depois.
+Comparar textos em inglês sobre o mesmo tema, variando o tom. Spendwise fornece contexto de exemplo, mas o gerador aceita outra marca sem alterar código. Começar com texto curto para Threads; a adaptação de legenda e arte já está disponível no backend. O formato abaixo registra o experimento original; a CLI atual usa marcas importadas.
 
 Não exigir URL, logo, cadastro de marca, banco ou publicação para executar esse experimento. Contexto inicial: planejamento de gastos para pessoas com renda irregular; conteúdo educativo, sem alegações de recursos disponíveis.
 
@@ -49,6 +49,6 @@ Tom vale para vocabulário, ritmo, humor e estrutura. A identidade e os limites 
 
 Comparar pelo menos um tema nos cinco tons. Exemplos são referências, não textos obrigatórios para o modelo reproduzir. Criatividade e utilidade precisam de avaliação humana; validação estrutural não comprova qualidade editorial.
 
-## Próximo passo executável
+## Uso atual dos exemplos
 
-Refinar o prompt e avaliar as amostras antes de consolidar a fundação. Spike usa Groq, Zod e exportação JSON/Markdown; testes usam transporte simulado, sem geração fictícia na CLI. Conta Free confirmada pelo usuário; limites e limitações estão no README do spike.
+For current generation, import a brand and use `npm run generate -- --brand <brand> --topic <topic> --tone <tone>`. Review through the [editorial workflow](./EDITORIAL_WORKFLOW.md). Do not recreate the retired experiment or its old export pipeline.

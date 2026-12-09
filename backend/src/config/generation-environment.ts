@@ -5,16 +5,18 @@ import { hasFileCode } from '../infrastructure/files/json-file.ts';
 import { OperationError } from '../lib/operation-error.ts';
 
 export function readGenerationEnvironment(projectRoot: string) {
-  try {
-    loadEnvFile(resolve(projectRoot, '.env'));
-  } catch (error) {
-    if (!hasFileCode(error, 'ENOENT')) throw error;
+  for (const file of ['.env.groq', '.env']) {
+    try {
+      loadEnvFile(resolve(projectRoot, file));
+    } catch (error) {
+      if (!hasFileCode(error, 'ENOENT')) throw error;
+    }
   }
   const result = generationEnvironmentSchema.safeParse(process.env);
   if (!result.success)
     throw new OperationError(
       'INVALID_CONFIGURATION',
-      'Configure the local key and confirm the account is Free.',
+      'Configure GROQ_API_KEY in the root .env.groq and confirm GROQ_PLAN=free.',
     );
   return result.data;
 }
