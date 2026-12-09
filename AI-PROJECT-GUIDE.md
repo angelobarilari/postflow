@@ -7,7 +7,7 @@ Follow [DESIGN_PATTERN](./docs/DESIGN_PATTERN.md), [PROJECT_CONVENTIONS](./docs/
 Local media intake is implemented under `features/media`: scan/group files deterministically, record publication status per destination, and upload only selected groups through the Cloudinary adapter. It is generic and separate from any brand/persona context. A Cloudinary upload is not a social post; never delete source files as part of upload unless the user explicitly authorizes a safe, post-verification cleanup.
 
 - O roadmap registra status; decisões registram regras e perguntas abertas. A especificação original é referência histórica.
-- O engine segue sem frontend. A Fase 2 pública prioriza vídeos curtos e publicação no TikTok; o Studio web vem depois. Não antecipar billing, chat ou outras redes, nem tratar os itens planejados como implementados.
+- O roadmap público tem duas partes: primeiro, engine local sem frontend; depois, publicação de vídeos no TikTok e, em seguida, Studio web. Não implementar geração de vídeos sem novo escopo explícito. Não antecipar billing, chat ou outras redes, nem tratar itens planejados como implementados.
 - Não copiar a stack Firebase/React do Spendwise automaticamente. Reutilizar organização, contratos, isolamento, critérios de saída e evidência.
 - TypeScript estrito, schemas compartilhados, regras puras e adaptadores externos isolados seguem o design pattern adotado; detalhes atuais e futuros estão separados nas docs de arquitetura e stack.
 - Não criar pastas vazias nem microserviços. Adicionar módulos quando houver comportamento.

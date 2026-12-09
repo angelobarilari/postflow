@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado consolidado em 2026-12-09, conforme [CURRENT_STATE](./CURRENT_STATE.md). As entregas técnicas 0–3 estão concluídas no escopo local. Há provas manuais de publicação, mas não um publisher integrado à CLI. A direção pública do produto foi atualizada: geração de vídeos curtos e publicação no TikTok na Fase 2 do produto, seguida pela interface web.
+Estado consolidado em 2026-12-09, conforme [CURRENT_STATE](./CURRENT_STATE.md). As entregas técnicas 0–3 estão concluídas no escopo local. Há provas manuais de publicação, mas não um publisher integrado à CLI. O roadmap público é dividido em duas partes: primeiro, o produto local sem interface; depois, a expansão do produto e a interface web.
 
 | Frente                    | Estado             | Evidência e limite                                                         |
 | ------------------------- | ------------------ | -------------------------------------------------------------------------- |
@@ -11,21 +11,20 @@ Estado consolidado em 2026-12-09, conforme [CURRENT_STATE](./CURRENT_STATE.md). 
 | Publicação                | Parcial/manual     | Registros Instagram, Threads e LinkedIn; sem integração geral à CLI        |
 | Agenda/hosting/UI         | Não implementados  | Cloudinary atende somente mídia; app-hosting e banco continuam sem decisão |
 
-## Roadmap público do produto
+## Roadmap público do produto: duas partes
 
-Esta sequência descreve a evolução do produto apresentada publicamente. Ela não renumera as fases técnicas abaixo: a Fase 2 técnica, concluída no PR #2, entregou revisão e exportação de drafts.
+Esta divisão descreve a evolução do produto apresentada publicamente. A Parte 1 mantém o foco no engine local, operado por CLI e sem interface. A Parte 2 reúne a expansão do produto e o Studio web: a direção aprovada é publicar vídeos no TikTok primeiro e construir a interface depois, sobre fluxos já validados. Geração de vídeos não faz parte do escopo definido. Essas partes não renumeram as fases técnicas abaixo: por exemplo, a Fase 2 técnica, concluída no PR #2, entregou revisão e exportação de drafts.
 
-| Etapa             | Direção                                                                                                       | Estado                                                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Atual             | Engine local/API-first, sem interface. Existem scripts locais para publicar em LinkedIn, Instagram e Threads. | Em uso; os scripts não são publishers integrados à CLI. O repositório é público, mas a licença ainda não foi definida. |
-| Fase 2 do produto | Adicionar geração de vídeos curtos e publicação no TikTok.                                                    | Planejada; não implementada. Confirmar API, permissões, formato de mídia e tratamento de falhas antes de publicar.     |
-| Depois da Fase 2  | Construir a interface web do PostFlow Studio sobre fluxos já validados.                                       | Planejada; nenhum frontend foi escolhido ou implementado.                                                              |
+| Parte                           | Direção                                                                                                                                                          | Estado                                                                                                                                        |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 — Engine local, sem interface | Operar o produto localmente/API-first, com CLI, criação/revisão/exportação e scripts locais de publicação em LinkedIn, Instagram e Threads.                      | Em uso; os scripts não são publishers integrados à CLI. O repositório é público, mas a licença ainda não foi definida.                        |
+| 2 — Expansão e Studio web       | Publicar vídeos no TikTok; depois, construir a interface web do PostFlow Studio sobre fluxos já validados. Automação e demais capacidades exigem gates próprios. | Planejada; validar API, permissões, formato de mídia e tratamento de falhas antes de publicar. Nenhum frontend foi escolhido ou implementado. |
 
-O sequenciamento da interface depois da Fase 2 é uma direção aprovada pelo usuário, não uma estimativa de entrega. Hospedagem, banco externo e agendamento continuam decisões separadas.
+Esta é uma direção de alto nível, não uma estimativa de entrega. Hospedagem, banco externo e agendamento continuam decisões separadas.
 
 ## Fases de entrega técnica
 
-As fases numeradas abaixo registram os marcos de implementação e seus gates. Seus números não correspondem à Fase 2 do roadmap público acima.
+As fases numeradas abaixo registram os marcos de implementação e seus gates. Seus números não correspondem às duas partes do roadmap público acima.
 
 ## Fases 0–1 — Refinamento e viabilidade concluídos
 
@@ -88,7 +87,7 @@ Teste operacional em 2026-12-08 confirmou 15 imagens em seis pastas de grupo no 
 
 ## Fase 7 — Studio e expansão
 
-O Studio é construído depois da Fase 2 do roadmap público, que prioriza vídeos curtos e TikTok. Interface, onboarding de terceiros, equipes, billing e métricas dependem de validação própria. A interface não exige automaticamente outro banco. Não copiar credenciais, regras financeiras ou a stack do Spendwise.
+Esta fase técnica corresponde à Parte 2 do roadmap público: publicação de vídeos no TikTok primeiro e Studio web depois. Onboarding de terceiros, equipes, billing e métricas dependem de validação própria. A interface não exige automaticamente outro banco. Não copiar credenciais, regras financeiras ou a stack do Spendwise.
 
 ## Regra transversal
 

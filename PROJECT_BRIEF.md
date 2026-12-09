@@ -8,21 +8,18 @@ Hipótese: contexto de marca versionado e um fluxo de criação reutilizável re
 
 Estado de implementação e limites atuais: [CURRENT_STATE](./docs/CURRENT_STATE.md). A criação local está implementada e existem scripts manuais de publicação para LinkedIn, Instagram e Threads; não há publisher integrado à CLI ou agendamento.
 
-Direção pública do produto definida em 2026-12-09: a intenção é manter o Postflow gratuito e open source, local/API-first e sem interface nesta etapa. Porém, o repositório público ainda não tem arquivo `LICENSE` nem metadados de licença; direitos explícitos de reutilização e redistribuição dependem de uma decisão de licença. A Fase 2 do produto deve adicionar geração de vídeos curtos e publicação no TikTok; a interface web vem depois. Essa numeração é diferente das fases técnicas concluídas, registradas no [roadmap](./docs/ROADMAP.md).
+Direção pública do produto definida em 2026-12-09: o roadmap tem duas partes. A Parte 1 mantém o Postflow local/API-first, operado sem interface. A Parte 2 reúne a expansão futura: publicar vídeos no TikTok primeiro; a interface web vem depois, sobre fluxos já validados. Geração de vídeos não faz parte do escopo atual. Essa divisão de produto é distinta das fases técnicas concluídas, registradas no [roadmap](./docs/ROADMAP.md). A intenção é manter o Postflow gratuito e open source, mas o repositório público ainda não tem arquivo `LICENSE` nem metadados de licença; direitos explícitos de reutilização e redistribuição dependem de uma decisão de licença.
 
 O fluxo local também já escaneia e agrupa mídia sem IA e pode importar conjuntos selecionados ao Cloudinary. Isso é armazenamento de assets, não publicação social; o Postflow continua genérico e não incorpora regras de uma personagem específica ao motor.
 
 ## Entregas progressivas
 
-| Entrega           | Resultado                                                   | Estado e limites                                                     |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------- |
-| Engine local      | Contexto de marca, criação, revisão, aprovação e exportação | Implementado por CLI; sem interface                                  |
-| Publicação atual  | Scripts locais para LinkedIn, Instagram e Threads           | Provas manuais; sem publisher integrado à CLI                        |
-| Fase 2 do produto | Geração de vídeos curtos e publicação no TikTok             | Planejada; exige validação oficial da API e implementação            |
-| Studio web        | Interface sobre fluxos validados                            | Depois da Fase 2 do produto; stack ainda não escolhida               |
-| Automação         | Agendamento, retomada, pausa e histórico                    | Futuro separado; hospedagem e persistência distribuída não decididas |
+| Parte                     | Resultado                                                                           | Estado e limites                                     |
+| ------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 1 — engine local          | Contexto, criação, revisão, aprovação, exportação e scripts locais                  | Em uso por CLI; sem interface ou publisher integrado |
+| 2 — expansão e Studio web | Publicação de vídeos no TikTok; depois interface web e automação conforme validação | Planejada; validar API e definir stack do frontend   |
 
-Texto e imagem por template já compõem o fluxo local. Arte generativa é opcional, condicionada à viabilidade e ao orçamento. O primeiro corte termina com texto e arte exportáveis, mesmo se o fundo usar somente template.
+Texto e arte estática por template já compõem o fluxo local; o Postflow não gera imagens por IA. Geração de imagens não está incluída no roadmap aprovado e exigiria decisão própria. O fluxo exporta texto e arte renderizada, mesmo quando o fundo usa somente um template.
 
 ## Restrições iniciais
 

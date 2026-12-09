@@ -24,6 +24,8 @@ Esses registros comprovam tentativas anteriores com identificadores retornados, 
 
 Em 2026-12-09, a pedido do usuário, foi publicado um post público no LinkedIn com três imagens do Postflow. A API confirmou a criação com HTTP 201 e a atualização da legenda com HTTP 204. [Ver publicação](https://www.linkedin.com/feed/update/urn:li:ugcPost:7536314109961859072/). O registro local está em `.postflow/manual-linkedin/postflow-career-opportunity.json`. Uma leitura posterior pela API retornou 403 por falta da permissão de leitura; a confirmação documentada se limita às respostas de criação e atualização. Esta prova manual não implementa um publisher integrado.
 
+As três imagens desse carrossel foram criadas separadamente no chat, não pelo Postflow. O app atualmente compõe arte estática por templates com Sharp; não gera imagens ou vídeos por IA.
+
 ## Importação de mídia confirmada
 
 Em 2026-12-08, um scan de Downloads agrupou 15 imagens em seis conjuntos. Treze assets novos foram enviados; os dois `hallway` já enviados foram reconhecidos sem duplicação. A API do Cloudinary confirmou os 15 assets nas pastas distintas `postflow/minh-anh/<group-id>`; os cinco assets dos conjuntos `bedroompic` e `theater` têm tags `posted` e `instagram_posted`, conforme status informado pelo operador. Os outros conjuntos não receberam tag de publicação. Os 15 arquivos originais continuam em Downloads; seis itens não-imagem foram ignorados. Não houve publicação social.
@@ -41,7 +43,7 @@ O código de geração e renderização continua no backend. Os JSON operacionai
 
 ## Limites e próximas etapas
 
-Na direção pública do produto, a Fase 2 será geração de vídeos curtos e publicação no TikTok; a interface web vem depois. Essa etapa está planejada, não implementada. O trabalho técnico precisa primeiro validar os requisitos oficiais do TikTok, integrar o publisher com autorização explícita e persistir IDs/resultados incertos. Os scripts locais de LinkedIn, Instagram e Threads continuam separados da CLI. A importação de mídia e seu catálogo local não publicam em redes sociais. Agendamento exige implementação e validação próprias; não há decisão de hosting para a aplicação ou de banco futuro.
+O roadmap público tem duas partes: a primeira é o produto local/API-first, sem interface; a segunda inclui publicar vídeos no TikTok e, depois, construir a interface web. A segunda parte está planejada, não implementada; geração de vídeos não faz parte do escopo atual. O trabalho técnico precisa validar os requisitos oficiais do TikTok, integrar o publisher com autorização explícita e persistir IDs/resultados incertos. Os scripts locais de LinkedIn, Instagram e Threads continuam separados da CLI. A importação de mídia e seu catálogo local não publicam em redes sociais. Agendamento exige implementação e validação próprias; não há decisão de hosting para a aplicação ou de banco futuro.
 
 As credenciais recuperadas do histórico foram preservadas e padronizadas com aspas duplas; sua validade remota não foi testada. O significado de `THREADS_ID` deve ser verificado antes de usá-lo como ID da conta.
 

@@ -40,7 +40,7 @@ Arquivos `.env.<serviço>` ficam na raiz, com exemplos vazios e aspas duplas. Ge
 
 ## Próximas entregas
 
-Direção pública definida em 2026-12-09: a Fase 2 do produto deve adicionar geração de vídeos curtos e publicação no TikTok; depois, será construída a interface web. A intenção é manter o Postflow gratuito e open source, local/API-first e sem interface hoje. O repositório público ainda não tem arquivo `LICENSE` nem metadados de licença; direitos explícitos de reutilização e redistribuição dependem de uma decisão de licença. Essa Fase 2 pública é diferente da Fase 2 técnica concluída de revisão de drafts.
+Direção pública definida em 2026-12-09: o roadmap do produto tem duas partes. A Parte 1 permanece local/API-first e sem interface; a Parte 2 inclui publicar vídeos no TikTok e, depois, construir a interface web. Não há escopo atual para gerar vídeos. Essa divisão pública é diferente das fases técnicas numeradas abaixo. A intenção é manter o Postflow gratuito e open source, mas o repositório público ainda não tem arquivo `LICENSE` nem metadados de licença; direitos explícitos de reutilização e redistribuição dependem de uma decisão de licença.
 
 Antes de apresentar a geração/publicação no TikTok como funcionalidade, validar acesso e regras da API oficial, implementar autorização explícita, publicação verificável, IDs remotos e tratamento de resultados incertos. Os scripts locais existentes para LinkedIn, Instagram e Threads não são publishers integrados. O catálogo de mídia por conjunto/rede já existe, mas o catálogo editorial completo de posts, legendas, destinos e status de publicação não. Agenda, retomada e operação contínua também permanecem futuras.
 

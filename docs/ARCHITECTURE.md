@@ -40,6 +40,6 @@ Uploads usam uma pasta por grupo com ID derivado do rótulo, caminhos relativos 
 
 ## Evolução
 
-Os scripts locais publicam manualmente em LinkedIn, Instagram e Threads; ainda não fazem parte do fluxo integrado da CLI. A direção pública prioriza geração de vídeos curtos e publicação no TikTok na Fase 2 do produto, seguida pela interface web. Tecnicamente, cada publisher deve vincular conta, revisão e autorização e registrar IDs/resultados incertos. Cloudinary é apenas armazenamento de mídia; isso não escolhe hosting da aplicação, banco ou agenda. Filas e infraestrutura só entram com casos de uso e testes próprios. Os pacotes de experimentos e a configuração Cloudflare foram removidos.
+Os scripts locais publicam manualmente em LinkedIn, Instagram e Threads; ainda não fazem parte do fluxo integrado da CLI. O roadmap público tem duas partes: operação local sem interface e, depois, publicar vídeos no TikTok antes do Studio web. Geração de vídeos não está no escopo atual. Tecnicamente, cada publisher deve vincular conta, revisão e autorização e registrar IDs/resultados incertos. Cloudinary é apenas armazenamento de mídia; isso não escolhe hosting da aplicação, banco ou agenda. Filas e infraestrutura só entram com casos de uso e testes próprios. Os pacotes de experimentos e a configuração Cloudflare foram removidos.
 
 Referências: [estrutura](../MONOREPO_STRUCTURE.md), [padrão](./DESIGN_PATTERN.md), [dados](./DATA_MODEL.md), [persistência](./STORAGE.md), [revisão estrutural](./ARCHITECTURE_REVIEW.md).

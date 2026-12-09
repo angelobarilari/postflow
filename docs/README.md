@@ -1,6 +1,6 @@
 # Índice da documentação
 
-Revisão consolidada em 2026-12-09. Comece pelo [estado atual](./CURRENT_STATE.md): backend local e JSON ativos, upload de mídia ao Cloudinary implementado, provas manuais em três redes e nenhum publisher integrado à CLI. A direção pública seguinte é vídeos curtos e TikTok na Fase 2 do produto, depois interface web; ambos continuam planejados.
+Revisão consolidada em 2026-12-09. Comece pelo [estado atual](./CURRENT_STATE.md): backend local e JSON ativos, upload de mídia ao Cloudinary implementado, provas manuais em três redes e nenhum publisher integrado à CLI. O roadmap público tem duas partes: produto local sem interface; depois, publicação de vídeos no TikTok e interface web. A segunda parte continua planejada.
 
 ## Operação
 

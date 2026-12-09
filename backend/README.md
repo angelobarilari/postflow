@@ -99,7 +99,7 @@ Draft review and complete-post/editorial features are implemented locally. Authe
 
 ## Phase 3: complete Instagram posts
 
-Use the separate posts:_ CLI commands for manual caption/art JSON, immutable revisions, native rendering, revision-bound image approval and complete export. See [complete-post guide](../docs/COMPLETE_POSTS.md) and fixtures/instagram-post.json. The earlier technical Phase 2 drafts:_ commands remain the Threads workflow; no existing record is migrated. They are distinct from the public product Phase 2 described in the [roadmap](../docs/ROADMAP.md). Renderer/template/Sharp belong to the backend; the legacy media wrapper was removed.
+Use the separate posts:_ CLI commands for manual caption/art JSON, immutable revisions, native rendering, revision-bound image approval and complete export. See [complete-post guide](../docs/COMPLETE_POSTS.md) and fixtures/instagram-post.json. The earlier technical Phase 2 drafts:_ commands remain the Threads workflow; no existing record is migrated. They are distinct from the two-part public roadmap described in the [roadmap](../docs/ROADMAP.md). Renderer/template/Sharp belong to the backend; the legacy media wrapper was removed.
 
 ## Local media intake
 

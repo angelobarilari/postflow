@@ -6,7 +6,7 @@ Ferramenta local para planejar, gerar, revisar e exportar conteúdo para redes s
 
 O [estado atual](./docs/CURRENT_STATE.md) distingue o que funciona, a importação de mídia remota, as provas manuais de publicação e os planos futuros. Em 2026-12-08, um upload de teste confirmou 15 assets no Cloudinary. Em 2026-12-09, uma publicação manual de três imagens no LinkedIn foi confirmada pela API; nenhuma dessas operações transforma os scripts em publisher integrado.
 
-**Direção do produto:** a Fase 2 pública planeja geração de vídeos curtos e publicação no TikTok. A interface web será construída depois dessa fase. Consulte o [roadmap](./docs/ROADMAP.md); esses recursos ainda não estão implementados.
+**Roadmap público em duas partes:** a Parte 1 é o produto local, operado por CLI e sem interface. A Parte 2 reúne a expansão: publicar vídeos no TikTok; depois, construir a interface web. A publicação no TikTok e a interface ainda não estão implementadas; veja o [roadmap](./docs/ROADMAP.md).
 
 **Licença pendente:** o repositório é público, mas ainda não contém um arquivo `LICENSE` nem metadados de licença no `package.json`. Até a licença ser definida, a visibilidade pública não concede direitos explícitos de reutilização ou redistribuição; não trate o projeto como legalmente licenciado como open source ainda.
 

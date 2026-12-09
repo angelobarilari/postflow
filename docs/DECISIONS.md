@@ -2,7 +2,7 @@
 
 ## Direção solicitada pelo usuário
 
-Em 2026-12-09, o usuário definiu a direção pública seguinte do produto: a intenção é manter o Postflow gratuito e open source, operável localmente sem interface; a Fase 2 do produto deve priorizar geração de vídeos curtos e publicação no TikTok; a interface web será construída depois. Isso é uma direção de roadmap, não funcionalidade atual nem prazo. O repositório é público, mas não contém `LICENSE` nem metadados de licença; a escolha de licença permanece pendente e não se deve presumir direitos de reutilização/redistribuição. A numeração é distinta das fases técnicas já registradas abaixo.
+Em 2026-12-09, o usuário reafirmou a estrutura pública em duas partes: Parte 1 é o Postflow local/API-first, operado sem interface; Parte 2 concentra a expansão, com publicação de vídeos no TikTok e, depois, a interface web. Geração de vídeos não faz parte da direção definida. Isso é roadmap, não funcionalidade atual nem prazo, e não renumera as fases técnicas registradas abaixo. A intenção é manter o Postflow gratuito e open source, mas o repositório é público e não contém `LICENSE` nem metadados de licença; a escolha permanece pendente e não se deve presumir direitos de reutilização/redistribuição.
 
 Em 2026-12-08, o usuário autorizou remover as credenciais Cloudflare sem uso e os componentes obsoletos. Os wrappers antigos de geração de texto e template foram removidos porque as funcionalidades já pertencem ao backend; os comandos `spike:text` e `art` deixaram de existir. O registro e os substitutos atuais estão em [MAINTENANCE](./MAINTENANCE.md). Não restaurar as credenciais Cloudflare do histórico sem uma nova necessidade explícita.
 

@@ -1,6 +1,6 @@
 # Structured generation, planning and editorial review
 
-This completes the technical implementation Phase 3 workflow around the complete-post CLI. Instagram copy can be produced through the existing Groq Free adapter, planned by pillars and checked against normalized history. Local preflight and a reproducible ten-post manual sample support review. Each new revision still requires explicit factual/brand review; this editorial flow does not publish or deploy. Generic Cloudinary media intake is a separate capability documented in the [backend guide](../backend/README.md#local-media-intake). This technical phase numbering is distinct from the public product Phase 2 in the [roadmap](./ROADMAP.md).
+This completes the technical implementation Phase 3 workflow around the complete-post CLI. Instagram copy can be produced through the existing Groq Free adapter, planned by pillars and checked against normalized history. Local preflight and a reproducible ten-post manual sample support review. Each new revision still requires explicit factual/brand review; this editorial flow does not publish or deploy. Generic Cloudinary media intake is a separate capability documented in the [backend guide](../backend/README.md#local-media-intake). Technical phase numbering is distinct from the two-part public roadmap in the [roadmap](./ROADMAP.md).
 
 ## Plan and generate
 
