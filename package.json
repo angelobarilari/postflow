@@ -7,10 +7,7 @@
   },
   "workspaces": [
     "packages/contracts",
-    "backend",
-    "spikes/text-generation",
-    "spikes/infrastructure",
-    "spikes/media-template"
+    "backend"
   ],
   "scripts": {
     "prepare": "husky",
@@ -20,16 +17,13 @@
     "check:ci": "npm run check",
     "postflow": "npm run cli --workspace=@postflow/backend --",
     "generate": "npm run generate --workspace=@postflow/backend --",
-    "spike:text": "npm run generate --workspace=@postflow/text-generation-spike --",
-    "art": "npm run render --workspace=@postflow/media-template-spike --",
-    "lint": "biome lint --error-on-warnings backend packages spikes scripts commitlint.config.mjs lint-staged.config.mjs --max-diagnostics=30 && node --experimental-strip-types scripts/quality/check-import-spacing.ts",
-    "format": "node --experimental-strip-types scripts/quality/check-import-spacing.ts --write && prettier --write .github *.md docs scripts package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json commitlint.config.mjs lint-staged.config.mjs",
-    "format:check": "prettier --check .github *.md docs scripts package.json tsconfig.base.json biome.json backend packages spikes .prettierrc.json commitlint.config.mjs lint-staged.config.mjs",
+    "lint": "biome lint --error-on-warnings backend packages scripts commitlint.config.mjs lint-staged.config.mjs --max-diagnostics=30 && node --experimental-strip-types scripts/quality/check-import-spacing.ts",
+    "format": "node --experimental-strip-types scripts/quality/check-import-spacing.ts --write && prettier --write .github *.md docs scripts package.json tsconfig.base.json biome.json backend packages .prettierrc.json commitlint.config.mjs lint-staged.config.mjs",
+    "format:check": "prettier --check .github *.md docs scripts package.json tsconfig.base.json biome.json backend packages .prettierrc.json commitlint.config.mjs lint-staged.config.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p scripts/tsconfig.json",
-    "build": "npm run build --workspace=@postflow/backend && npm run build --workspace=@postflow/infrastructure-spike",
+    "build": "npm run build --workspace=@postflow/backend",
     "test": "npm run test --workspace=@postflow/backend && npm run test:tooling",
-    "test:infrastructure": "npm run build && npm run test --workspace=@postflow/infrastructure-spike",
-    "check": "npm run architecture:check && npm run docs:check && npm run lint && npm run format:check && npm run typecheck && npm test && npm run test:infrastructure",
+    "check": "npm run architecture:check && npm run docs:check && npm run lint && npm run format:check && npm run typecheck && npm test && npm run build",
     "architecture:check": "node --experimental-strip-types scripts/quality/check-architecture.ts",
     "sample:posts": "npm run sample --workspace=@postflow/backend --"
   },
@@ -37,7 +31,6 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@biomejs/biome": "2.6.9",
-    "@cloudflare/workers-types": "5.20261201.1",
     "@types/node": "22.20.7",
     "esbuild": "0.27.3",
     "husky": "9.1.7",

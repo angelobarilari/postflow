@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -13,7 +14,7 @@ const files = [
       { cwd: root, encoding: 'utf8' },
     )
       .split('\0')
-      .filter(Boolean),
+      .filter((file) => file && existsSync(resolve(root, file))),
   ),
 ];
 const errors: string[] = [];

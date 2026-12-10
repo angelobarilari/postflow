@@ -1,43 +1,27 @@
-# Persistence: JSON now, SQLite when needed
+# Persistence: current local JSON storage
 
-## Decision and scope
+## Current state, 2026-12-08
 
-PostgreSQL is not required at this stage. Its original selection anticipated concurrent cloud jobs before those requirements were demonstrated. Transactions alone do not justify it: SQLite also supports atomic database transactions.
+PostFlow uses JSON and media files under `.postflow` for brand versions, generation checkpoints, drafts, revisions, approvals, publication records, media-import plans/catalog/upload receipts and usage accounting. The backend has no active SQLite, D1 or Supabase adapter. Spendwise uses a separate Supabase project; that does not connect PostFlow to it.
 
-| Stage                                                                                          | Storage                                             | Reason                                                                                                                 |
-| ---------------------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Current text generator                                                                         | Local JSON/Markdown drafts and JSON usage ledger    | Single-operator experiment, easy to inspect, no database setup                                                         |
-| Next local increments: history, brands, revisions and media metadata                           | Continue JSON while sufficient                      | Add organized file persistence, protected writes and revision handling without requiring a database                    |
-| Later persistence gate, before continuous cloud operation or on a demonstrated file limitation | Evaluate SQLite first; D1 only if hosted on Workers | Adopt only when structured queries, relations or write coordination justify it; plan import and recovery               |
-| Distant SaaS/interface expansion, only on demonstrated need                                    | Evaluate PostgreSQL, without a mandatory migration  | Reassess measured write contention, queries and operational requirements; an interface alone is not a reason to switch |
+The user explicitly confirmed on 2026-12-08 that the Supabase reference was a mix-up with Spendwise. No JSON migration or deletion is requested. These files are the active persistence implementation, not an abandoned database proposal. For example, `.postflow/usage.json` records consumption/pauses and `.postflow/library` stores versioned content and review state; deleting them would lose application state or accounting protections.
 
-The generator remains on JSON. SQLite/D1 exists only in an isolated infrastructure experiment; it is not secretly a new requirement to run the CLI.
+| Component                                                | Status                     | Maintenance action                                                         |
+| -------------------------------------------------------- | -------------------------- | -------------------------------------------------------------------------- |
+| Local JSON library, usage ledger and publication records | Active                     | Preserve; not disposable test data                                         |
+| SQLite/D1 infrastructure spike                           | Retired                    | Code, migrations, exclusive dependencies and generated local state removed |
+| Supabase                                                 | Separate Spendwise service | No connection or migration in PostFlow                                     |
+| Generated budget/backend/editorial test output           | Disposable                 | May be removed; tests can recreate it                                      |
 
-The first Phase 2 slice stores immutable brand versions, requests/response checkpoints and three drafts per generation under .postflow/library/brands. Native file adapters stage + flush writes, commit immutable files without overwriting them, and replace the budget ledger under its existing lock. A saved response can be materialized again locally without another IA call. If the response was never checkpointed, recovery refuses an automatic retry. See backend/README.md for layout and limits.
+The obsolete `spikes/infrastructure` experiment, its experimental HTTP contracts, migrations, tests, local D1 state and exclusive dependencies were removed. Earlier successful tests are historical evidence, not a runnable component. No replacement database was introduced and no records were sent to Supabase.
 
-The user explicitly asked to defer SQLite and postpone PostgreSQL even further. Do not interpret the successful SQLite spike as approval to introduce a database in the next feature. The roadmap's later persistence gate controls adoption, not the existence of a repository adapter or migration in a spike.
+Keep the current JSON library and usage ledger: they hold operator state, not disposable test output. Brand-scoped repositories coordinate guarded writes and immutable versions. Saved provider responses can be materialized without another API call; absent responses cannot safely be recreated by assuming a call failed.
 
-## What a transaction means
+## Future persistence gate
 
-A database transaction groups related writes so all commit or none do. For example, storing a draft and its associated revision together. It is unrelated to Spendwise's financial transactions. No Spendwise customer data is imported into PostFlow.
+Choose a database only when queries, concurrency or continuous cloud scheduling require it. Supabase/PostgreSQL may be evaluated with a dedicated project, schema, access policies, migration, backup/restore and integrity tests. SQLite/D1 is no longer a mandatory first step. A database in another project does not authorize copying credentials or switching storage.
 
-JSON is adequate for generated files and the current guarded budget ledger. It is a poor long-term substitute for relational persistence once independent operations must query/update brands, revisions and jobs concurrently. The local file lock serializes generator requests; it is not a distributed lock or a guarantee against corruption after power loss.
-
-## SQLite and D1 are related, not interchangeable
-
-Plain SQLite uses a local database file and requires a process with durable storage. A Worker does not keep a durable local SQLite file across requests. D1 exposes SQLite semantics through a managed binding and supports local emulation.
-
-D1 batch executes related statements atomically, with rollback on failure. Its binding does not expose interactive BEGIN/COMMIT transactions. Repositories must use supported batch/atomic statement operations instead of porting PostgreSQL FOR UPDATE/SKIP LOCKED SQL unchanged.
-
-The experiment uses atomic UPDATE...RETURNING for a job claim, unique dedupe identities, workspace constraints and a lease token that prevents late completion by a replaced worker. This proves local database coordination only, not safe repetition of external social/IA effects.
-
-## Validated and pending
-
-Validated locally in workerd: SQLite migrations, Drizzle CRUD, cross-workspace authorization, foreign keys, dedupe, batch rollback, overlapping job claims, lease fencing and persistence after runtime restart. No cloud resources provisioned.
-
-Before adopting D1 in production: confirm actual account limits, costs, region/data handling, backup/restore, migrations, pagination, and measured workload. Migrating to PostgreSQL later would require reviewed schema/queries/data migration and tests; no transparent switch is promised.
-
-Sources consulted: [SQLite use cases](https://www.sqlite.org/whentouse.html), [D1 overview](https://developers.cloudflare.com/d1/), [D1 batch API](https://developers.cloudflare.com/d1/worker-api/d1-database/).
+File locks are local, not distributed. Cloud operation requires a durable-storage decision compatible with its host. Existing local records must be imported and verified if migration is authorized.
 
 ## Completed Phase 2 review storage
 
@@ -54,3 +38,9 @@ Post source revisions, per-revision render bundles and approvals remain append-o
 Instagram creation/editing/generated materialization use posts.lock per brand around history duplicate checks and immutable source writes. Thread generation recovery/edit/approval use a separate threads.lock. Lock order is brand/channel → existing content lock for review writes; no operation under a content lock requests the budget lock. Generated Instagram uses generation.lock → checkpoint lock → brand posts lock through commit, so a subsequent generated plan observes the result. Manual writers may cause a safe conflict; they do not trigger a provider retry.
 
 Checkpoint result persistence precedes source commit. A failed source commit or blocked generated content retains its result and conservative reservation/paused state. Recovery never invokes the provider or changes usage; it does not bypass duplicate/editorial rejection for new source records. Original Threads generators retain their existing reservation semantics and saved-response recovery. JSON remains current storage.
+
+## Local media intake
+
+Media scans persist under `media/plans`; publication attestations are stored under `media/catalog/<brand-or-unassigned>/<group-id>.json`; upload receipts and per-asset Cloudinary results live under `media/uploads/<brand-or-unassigned>/<group-id>.json`. A group is fingerprinted from its label, relative paths and file hashes. Each destination status is recorded independently. `posted` Cloudinary tags are mirrors of that local operator record, not a remote social-platform lookup. Uploads use a group lock and persist intent/results; uncertain outcomes block automatic retries. These files are operational state and must be preserved with the rest of `.postflow`.
+
+The 2026-12-08 operational test confirmed 15 Cloudinary assets across six group folders. All 15 source files remained local; this workflow does not delete originals. Asset folder IDs are derived from group identity rather than the human label alone.

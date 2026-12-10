@@ -14,6 +14,7 @@ export async function requestJsonCompletion(
   fetcher: typeof fetch = fetch,
 ) {
   const response = await requestCompletion(request, apiKey, fetcher);
+  122;
   checkProviderResponse(response);
   try {
     const envelope = completionEnvelopeSchema.parse(await response.json());

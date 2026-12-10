@@ -17,8 +17,8 @@ Template compõe texto e logo deterministicamente. Exportação deve incluir leg
 ## Revisões e aprovação
 
 - Cada edição ou regeneração cria nova revisão; não sobrescrever a revisão já aprovada.
-- Estados por revisão: DRAFT → VALIDATED → APPROVED; alternativa NEEDS_REVIEW ou REJECTED; arquivamento preserva histórico.
-- Aprovação identifica revisionId e autor. Editar torna a nova revisão não aprovada.
+- Drafts usam DRAFT/APPROVED; posts completos derivam DRAFT/RENDERED/APPROVED da revisão selecionada. Relatório de validação e decisão humana são separados; não pressupor estados adicionais implementados.
+- Aprovação registra revisão, hash e data como decisão do operador local; não há ator HTTP autenticado. Editar torna a nova revisão não aprovada.
 - Aprovação editorial não dispara publicação; publicar exige ação/autorização distinta.
 - Alteração de fatos da marca exige revalidação antes de publicar revisões pendentes.
 

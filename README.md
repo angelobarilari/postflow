@@ -1,46 +1,44 @@
 # PostFlow
 
-Motor independente para planejar, criar, revisar e, em fases posteriores, publicar posts. Spendwise é o primeiro caso de uso. Nome do projeto: **PostFlow**; pasta e futuro identificador técnico: `postflow`.
+Ferramenta local para planejar, gerar, revisar e exportar conteúdo para redes sociais. A publicação já foi testada em contas autorizadas por scripts manuais; sua integração ao motor e o agendamento continuam pendentes.
 
-**Status em 2026-12-05:** Fases 0–3 concluídas para o piloto local educativo. Geração estruturada, planner, antirrepetição, preflight e exportação estão implementados; o usuário aceitou os dez posts da amostra e suas revisões foram aprovadas localmente. Próxima fase: contas/publicação sob comando, com autorização própria. Sem UI, deploy ou banco novo.
+**Estado em 2026-12-09:** dois workspaces (`backend` e `packages/contracts`), persistência JSON, Groq para texto, Sharp para arte determinística e Cloudinary para armazenamento remoto de mídia. O projeto é local/API-first e ainda não tem interface. Há scripts locais de publicação para LinkedIn, Instagram e Threads; publishers integrados e agendamento continuam pendentes. Sem Supabase, Cloudflare ou SQLite/D1 ativos.
 
-Baseline do Spendwise aplicada: padrão de projeto, hooks, lint/format, Conventional Commits, arquitetura, links, tipos e CI. O [PR #1](https://github.com/angelobarilari/postflow/pull/1) foi integrado em develop; a Fase 2 foi integrada pelo [PR #2](https://github.com/angelobarilari/postflow/pull/2). A suíte atual tem 60 testes; evidências em [QUALITY](./docs/QUALITY.md). A Fase 3 está na branch phase/03-complete-posts e na [PR #4](https://github.com/angelobarilari/postflow/pull/4). Veja [posts completos](./docs/COMPLETE_POSTS.md).
+O [estado atual](./docs/CURRENT_STATE.md) distingue o que funciona, a importação de mídia remota, as provas manuais de publicação e os planos futuros. Em 2026-12-08, um upload de teste confirmou 15 assets no Cloudinary. Em 2026-12-09, uma publicação manual de três imagens no LinkedIn foi confirmada pela API; nenhuma dessas operações transforma os scripts em publisher integrado.
+
+**Roadmap público em duas partes:** a Parte 1 é o produto local, operado por CLI e sem interface. A Parte 2 reúne a expansão: publicar vídeos no TikTok; depois, construir a interface web. A publicação no TikTok e a interface ainda não estão implementadas; veja o [roadmap](./docs/ROADMAP.md).
+
+**Licença pendente:** o repositório é público, mas ainda não contém um arquivo `LICENSE` nem metadados de licença no `package.json`. Até a licença ser definida, a visibilidade pública não concede direitos explícitos de reutilização ou redistribuição; não trate o projeto como legalmente licenciado como open source ainda.
 
 ## Executar na raiz
 
 ```powershell
 npm ci
+npm run postflow -- help
 npm run postflow -- brands:import --brand spendwise --file backend/fixtures/spendwise.json
 npm run generate -- --brand spendwise --topic "Your balance is not your spending plan" --tone playful
 npm run postflow -- drafts:list --brand spendwise
-npm run postflow -- drafts:show --brand spendwise --id <draft-uuid>
-npm run postflow -- drafts:edit --brand spendwise --id <draft-uuid> --expected-revision 1 --file backend/fixtures/edit-post.json
-npm run postflow -- drafts:approve --brand spendwise --id <draft-uuid> --revision 2
-npm run postflow -- drafts:export --brand spendwise --id <draft-uuid> --revision 2
-npm run art
 npm run check
 ```
 
-`npm ci` activates Husky locally. Pre-commit checks staged files, commit-msg validates Conventional Commits and pre-push checks types. CI independently runs the full gate plus PR commit/title validation. See [development workflow](./docs/DEVELOPMENT_WORKFLOW.md) and [Spendwise tooling adoption](./docs/TECHNOLOGY_DECISIONS.md).
+Geração real exige `.env.groq` configurado, conta Free e orçamento disponível. Os comandos de revisão, renderização e exportação não chamam IA. Testes usam dados sintéticos. A fixture Spendwise é contexto educativo de exemplo, sem acesso ao código, credenciais ou dados financeiros desse projeto.
 
-Geração exige `.env` conforme [.env.example](./.env.example), chave local e conta Groq Free confirmada. Testes usam dados sintéticos e não chamam IA real. Exportações e consumo continuam em JSON dentro de `.postflow/`; SQLite/D1 pertence somente ao [experimento de infraestrutura](./spikes/infrastructure/README.md).
+Credenciais ficam em `.env.groq`, `.env.instagram`, `.env.linkedin`, `.env.threads` e `.env.cloudinary`, todos na raiz e ignorados pelo Git. Os `.example` não contêm segredos; valores usam aspas duplas. Consulte [ENVIRONMENT](./docs/ENVIRONMENT.md). Cloudinary é usado somente para upload de mídia; isso não implementa publisher social nem valida tokens sociais.
 
-Importação, consulta, edição, aprovação, histórico e exportação não exigem chave nem chamam IA. Uso da CLI, layout de arquivos e recuperação de resposta salva estão no [README do backend](./backend/README.md). O consumo e a pausa anteriores foram preservados; a nova fatia foi validada sem chamadas reais adicionais. O experimento antigo permanece em `npm run spike:text -- ...`, separado do histórico novo.
+## Fluxos disponíveis
 
-Os próximos incrementos locais continuam com JSON. SQLite fica para uma necessidade posterior de persistência estruturada; PostgreSQL é uma possibilidade ainda mais distante, somente se necessário. Interface não obriga migração. A sequência e os critérios estão no [roadmap](./docs/ROADMAP.md) e em [STORAGE](./docs/STORAGE.md).
+- [Backend: marcas, geração, drafts, recuperação e revisão](./backend/README.md).
+- [Posts completos: criar, renderizar, aprovar e exportar](./docs/COMPLETE_POSTS.md).
+- [Planner, geração estruturada, antirrepetição e preflight](./docs/EDITORIAL_WORKFLOW.md).
+- [Scan local, agrupamento e upload de mídia ao Cloudinary](./backend/README.md#local-media-intake).
+- [Persistência e cuidados com os arquivos JSON](./docs/STORAGE.md).
 
-Fases 0 e 1 encerradas para o escopo local: o [experimento de arte](./spikes/media-template/README.md) exporta PNG/JPEG em inglês e pt-BR sem IA, GPU ou banco. A renderização usa Node/Sharp local; compatibilidade cloud e aprovação da identidade oficial continuam futuras. Condições dos serviços estão em [SERVICE_VALIDATION](./docs/SERVICE_VALIDATION.md).
+Publicar exige autorização para conta e conteúdo. Uma aprovação editorial ou um teste de código não autoriza envio às redes. Os scripts manuais não são um menu, scheduler ou serviço de publicação integrado.
 
-O primeiro incremento entrega posts revisáveis por CLI/API, sem frontend. Integrações sociais e automação vêm depois; PostFlow Studio só após validar o motor.
+## Documentação e desenvolvimento
 
-Uso de geração/planner/validação e amostra: [fluxo editorial](./docs/EDITORIAL_WORKFLOW.md).
+Comece pelo [índice](./docs/README.md), [brief](./PROJECT_BRIEF.md), [roadmap](./docs/ROADMAP.md) e [guia de implementação](./docs/IMPLEMENTATION_GUIDE.md). [MAINTENANCE](./docs/MAINTENANCE.md) registra os componentes removidos e seus substitutos.
 
-## Comece aqui
+`npm run check` executa arquitetura, links locais, lint, formatação, tipos, testes e build. Hooks e CI seguem o [workflow](./docs/DEVELOPMENT_WORKFLOW.md). Situação atual de merge, proteção de branches e CI remota não foi consultada nesta manutenção.
 
-1. [Brief do produto](./PROJECT_BRIEF.md).
-2. [Decisões e pendências](./docs/DECISIONS.md).
-3. [Roadmap e critérios de saída](./docs/ROADMAP.md).
-4. [Guia de implementação](./docs/IMPLEMENTATION_GUIDE.md).
-5. [Índice completo](./docs/README.md).
-
-A [especificação original](./docs/references/marketing-ai.original.md) preserva sem alterações o antigo `marketing-ai.md`. A [especificação atualizada](./SPECIFICATION.md) usa o nome PostFlow. Comandos do experimento estão em seu [README](./spikes/text-generation/README.md); planos das demais fases não representam funcionalidades implementadas.
+A [especificação mantida](./SPECIFICATION.md) descreve o produto atual e sua direção. A [fonte original](./docs/references/marketing-ai.original.md) é uma referência histórica preservada, não instrução de instalação ou adoção da stack antiga.

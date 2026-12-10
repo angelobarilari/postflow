@@ -24,6 +24,9 @@ export const commands = {
   'drafts:approve': ['--brand', '--id', '--revision'],
   'drafts:export': ['--brand', '--id', '--revision', '--output'],
   'drafts:recover': ['--brand', '--generation'],
+  'media:scan': ['--source', '--brand'],
+  'media:mark-published': ['--plan', '--group', '--destination', '--post-id', '--post-url'],
+  'media:upload': ['--plan', '--group'],
 } satisfies Record<string, readonly string[]>;
 
 export type Command = keyof typeof commands;

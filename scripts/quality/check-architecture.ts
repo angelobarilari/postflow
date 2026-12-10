@@ -14,17 +14,7 @@ async function sources(directory: string): Promise<string[]> {
   );
   return nested.flat();
 }
-const files = (
-  await Promise.all(
-    [
-      'backend/src',
-      'packages/contracts/src',
-      'spikes/text-generation/src',
-      'spikes/media-template/src',
-      'spikes/infrastructure/src',
-    ].map(sources),
-  )
-).flat();
+const files = (await Promise.all(['backend/src', 'packages/contracts/src'].map(sources))).flat();
 const errors = (
   await Promise.all(
     files.map(async (file) =>

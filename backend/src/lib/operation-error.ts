@@ -23,7 +23,12 @@ export type OperationCode =
   | 'REVISION_NOT_FOUND'
   | 'CHECKPOINT_NOT_FOUND'
   | 'WRITE_INCOMPLETE'
-  | 'GENERATION_FAILED';
+  | 'GENERATION_FAILED'
+  | 'MEDIA_PLAN_NOT_FOUND'
+  | 'MEDIA_GROUP_INVALID'
+  | 'MEDIA_SOURCE_CHANGED'
+  | 'MEDIA_UPLOAD_FAILED'
+  | 'MEDIA_UPLOAD_UNCERTAIN';
 
 /** Only these controlled codes may be included in CLI diagnostics and the usage ledger. */
 export class OperationError extends Error {

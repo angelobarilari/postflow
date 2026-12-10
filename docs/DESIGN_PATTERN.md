@@ -10,13 +10,15 @@ PostFlow adopts a feature-oriented modular monolith with a functional core and a
 | Private runtime data shape                       | Owning schemas/ directory                                         | usage ledger, checkpoint, environment and provider envelope                                      |
 | Business rules and deterministic transformations | Named feature module, or private helper for a single cohesive use | reserve-usage.ts, brand-version.ts, draft-validation.ts, draft-mapping.ts, checkpoint-mapping.ts |
 | Use-case coordination                            | Feature operation                                                 | generate-drafts.ts coordinates budget, provider and recovery                                     |
-| Input/output boundary                            | Individual CLI command or HTTP endpoint                           | commands/show-brand.ts; experimental routes/get-brand.ts                                         |
+| Input/output boundary                            | Individual CLI command or HTTP endpoint                           | commands/show-brand.ts                                                                           |
 | Storage                                          | Repository and filesystem/database adapters                       | brand-repository.ts, draft-repository.ts, infrastructure/files                                   |
 | External services and native runtime             | Provider/native adapter                                           | providers/groq, infrastructure/raster                                                            |
-| Composition                                      | Thin entry point or feature composer                              | cli.ts, brand-commands.ts, experimental app.ts                                                   |
+| Composition                                      | Thin entry point or feature composer                              | cli.ts, brand-commands.ts                                                                        |
 | Tooling                                          | Analysis/rules separate from scanning, writes and reporting       | architecture-rules.ts; check-import-spacing.ts private analyzer                                  |
 
 Public contracts contain data schemas and inferred types. They may group related schemas of the same domain; one file per schema is not required. Operational functions belong to their feature or adapter. Private schema factories can remain with their schemas.
+
+For media, `features/media` owns deterministic grouping, source verification, per-destination status and upload orchestration; `providers/cloudinary` owns the signed Cloudinary effect. The local JSON catalog is authoritative. Cloudinary tags mirror operator-recorded state at upload time and are not a social-platform status lookup.
 
 ## Dependency and function rules
 

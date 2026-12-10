@@ -7,7 +7,6 @@
     "./brands": "./src/brands.ts",
     "./art": "./src/art.ts",
     "./drafts": "./src/drafts.ts",
-    "./experimental/brands": "./src/experimental/brands.ts",
     "./posts": "./src/posts.ts",
     "./editorial": "./src/editorial.ts"
   },

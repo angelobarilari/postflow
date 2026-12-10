@@ -7,6 +7,7 @@ import { brandCommands } from './features/brands/brand-commands.ts';
 import { postCommands } from './features/posts/post-commands.ts';
 import { draftCommands } from './features/contents/draft-commands.ts';
 import { generateCommand } from './features/contents/commands/generate-drafts.ts';
+import { mediaCommands } from './features/media/media-commands.ts';
 import { OperationError } from './lib/operation-error.ts';
 
 async function main() {
@@ -47,11 +48,16 @@ async function main() {
           '--brand <slug> --id <draft UUID> --revision <number> [--output <directory>]',
         'drafts:recover':
           '--brand <slug> --generation <generation UUID>; saved responses only, no IA call',
+        'media:scan': '[--source <directory, default Downloads>] [--brand <optional slug>]',
+        'media:mark-published':
+          '--plan <scan UUID> --group <group ID> --destination instagram|threads|linkedin [--post-id <ID>] [--post-url <URL>]',
+        'media:upload': '--plan <scan UUID> --group <group ID>; uploads that reviewed group only',
       },
     }),
     ...brandCommands(context),
     ...draftCommands(context),
     ...postCommands(context),
+    ...mediaCommands(context),
     generate: (options) => generateCommand(context, options),
   };
   console.log(JSON.stringify(await handlers[command](options), null, 2));
