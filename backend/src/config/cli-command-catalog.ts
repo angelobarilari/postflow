@@ -27,6 +27,8 @@ export const commands = {
   'media:scan': ['--source', '--brand'],
   'media:mark-published': ['--plan', '--group', '--destination', '--post-id', '--post-url'],
   'media:upload': ['--plan', '--group'],
+  'threads:publish': ['--plan', '--group', '--text', '--authorized', '--retry', '--ai-generated'],
+  'threads:reconcile': ['--plan', '--group', '--post-id'],
 } satisfies Record<string, readonly string[]>;
 
 export type Command = keyof typeof commands;

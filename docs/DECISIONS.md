@@ -27,7 +27,7 @@ O usuário escolheu **PostFlow** como nome do projeto. Pasta e identificador té
 - Backend local Node 22/TypeScript, dois workspaces e um lockfile.
 - JSON preservado como persistência ativa; nenhum banco externo ou migração solicitados.
 - Groq para geração, Sharp para arte determinística; sem GPU/modelos locais no produto.
-- CLI para criação/revisão/exportação e upload genérico de mídia; scripts manuais de publicação ainda separados.
+- CLI para criação/revisão/exportação, upload genérico de mídia e publisher Threads; Instagram/LinkedIn continuam em scripts manuais.
 - Credenciais de até cinco serviços na raiz (Groq, Instagram, LinkedIn, Threads e Cloudinary), exemplos sem segredos, valores entre aspas duplas e arquivos privados ignorados pelo Git.
 - Revisão humana por versão; sem autorização automática de publicação, retry cego ou fallback pago.
 - Inglês/pt-BR e cinco tons já implementados; fixtures Spendwise são exemplos educativos, sem acoplamento ao produto financeiro.

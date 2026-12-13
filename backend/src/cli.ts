@@ -8,6 +8,7 @@ import { postCommands } from './features/posts/post-commands.ts';
 import { draftCommands } from './features/contents/draft-commands.ts';
 import { generateCommand } from './features/contents/commands/generate-drafts.ts';
 import { mediaCommands } from './features/media/media-commands.ts';
+import { threadsCommands } from './features/media/threads-commands.ts';
 import { OperationError } from './lib/operation-error.ts';
 
 async function main() {
@@ -52,12 +53,16 @@ async function main() {
         'media:mark-published':
           '--plan <scan UUID> --group <group ID> --destination instagram|threads|linkedin [--post-id <ID>] [--post-url <URL>]',
         'media:upload': '--plan <scan UUID> --group <group ID>; uploads that reviewed group only',
+        'threads:publish':
+          '--plan <scan UUID> --group <group ID> --text <caption> --authorized yes [--retry yes|no] [--ai-generated yes|no]',
+        'threads:reconcile': '--plan <scan UUID> --group <group ID> --post-id <Threads post ID>',
       },
     }),
     ...brandCommands(context),
     ...draftCommands(context),
     ...postCommands(context),
     ...mediaCommands(context),
+    ...threadsCommands(context),
     generate: (options) => generateCommand(context, options),
   };
   console.log(JSON.stringify(await handlers[command](options), null, 2));

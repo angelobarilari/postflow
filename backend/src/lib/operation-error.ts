@@ -28,7 +28,11 @@ export type OperationCode =
   | 'MEDIA_GROUP_INVALID'
   | 'MEDIA_SOURCE_CHANGED'
   | 'MEDIA_UPLOAD_FAILED'
-  | 'MEDIA_UPLOAD_UNCERTAIN';
+  | 'MEDIA_UPLOAD_UNCERTAIN'
+  | 'THREADS_PUBLICATION_NOT_FOUND'
+  | 'THREADS_PUBLISH_FAILED'
+  | 'THREADS_PUBLISH_UNCERTAIN'
+  | 'THREADS_PUBLISH_CONFLICT';
 
 /** Only these controlled codes may be included in CLI diagnostics and the usage ledger. */
 export class OperationError extends Error {

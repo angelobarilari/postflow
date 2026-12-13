@@ -26,7 +26,7 @@ Groq documents no default inference-content retention, with exceptions for relia
 
 Sharp runs locally, without an external quota or per-image API fee; host compute/storage still has a cost outside the local test. Its documentation lists compatible Node-API runtimes and Windows x64 binaries, and requires font discovery from the host. The validated local path used Sharp 0.35.6, Node 22.23.5 and installed Arial; fonts are not redistributed. See [Sharp installation](https://sharp.pixelplumbing.com/install/).
 
-Cloudflare configuration and the infrastructure experiments were removed; Supabase belongs to Spendwise. Social API proofs now exist through manual scripts, but account eligibility and token validity were not rechecked here. No integrated hosting, billing or scheduler is implemented. Recheck sources and permissions for each actual integration; old local runtime tests do not validate a cloud plan.
+Cloudflare configuration and the infrastructure experiments were removed; Supabase belongs to Spendwise. Threads has an integrated CLI publisher and a current token check, while Instagram and LinkedIn remain manual. No integrated hosting, billing or scheduler is implemented. Recheck sources and permissions for each actual integration; old local runtime tests do not validate a cloud plan.
 
 Later change, 2026-12-08: PostFlow adopted Cloudinary as a media-storage adapter only. A real batch operation uploaded and remotely verified 15 image assets in six per-group folders. This confirms those upload responses and asset-folder assignments; it is not a review of Cloudinary retention/privacy policy, a social publish test, or a fresh validation of pricing/quotas.
 

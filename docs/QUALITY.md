@@ -26,7 +26,7 @@ A auditoria documental atual inventariou os 34 arquivos Markdown do repositório
 - Configuração Groq: processo tem prioridade sobre `.env.groq`, que precede o fallback `.env`.
 - Regras de arquitetura e links Markdown.
 
-A auditoria de ambiente inicial verificou quatro arquivos privados ignorados. Depois, `.env.cloudinary` foi configurado localmente e usado no teste de upload; não foi registrado nem exposto. Os exemplos permanecem sem segredos e os oito scripts manuais de publicação passaram em checagem de sintaxe. Isso não testa permissões ou validade remota dos tokens sociais.
+A auditoria de ambiente inicial verificou quatro arquivos privados ignorados. Depois, `.env.cloudinary` foi configurado localmente e usado no teste de upload; não foi registrado nem exposto. Os exemplos permanecem sem segredos e os oito scripts manuais de publicação passaram em checagem de sintaxe. O publisher Threads usa testes sintéticos para criação, publicação, persistência e reconciliação; isso não substitui uma publicação remota real.
 
 ## Evidência editorial histórica preservada
 
