@@ -6,13 +6,13 @@ Use double quotes for every value in both private files and templates, including
 
 Cloudflare configuration was removed on 2026-12-08 at the user's request: neither the private file nor its template remains. No current capability requires Cloudflare; its credentials were not revoked remotely and editor history outside the repository was not changed.
 
-| Service    | Private file      | Template                                              | Current consumer                                                         |
-| ---------- | ----------------- | ----------------------------------------------------- | ------------------------------------------------------------------------ |
-| Groq       | `.env.groq`       | [.env.groq.example](../.env.groq.example)             | Backend generation                                                       |
-| Instagram  | `.env.instagram`  | [.env.instagram.example](../.env.instagram.example)   | Local manual publication scripts                                         |
-| LinkedIn   | `.env.linkedin`   | [.env.linkedin.example](../.env.linkedin.example)     | Local manual publication scripts                                         |
-| Threads    | `.env.threads`    | [.env.threads.example](../.env.threads.example)       | Credentials retained; manual proof recorded; no integrated publisher yet |
-| Cloudinary | `.env.cloudinary` | [.env.cloudinary.example](../.env.cloudinary.example) | Local media upload adapter, configured and tested; no social publishing  |
+| Service    | Private file      | Template                                              | Current consumer                                                        |
+| ---------- | ----------------- | ----------------------------------------------------- | ----------------------------------------------------------------------- |
+| Groq       | `.env.groq`       | [.env.groq.example](../.env.groq.example)             | Backend generation                                                      |
+| Instagram  | `.env.instagram`  | [.env.instagram.example](../.env.instagram.example)   | Local manual publication scripts                                        |
+| LinkedIn   | `.env.linkedin`   | [.env.linkedin.example](../.env.linkedin.example)     | Local manual publication scripts                                        |
+| Threads    | `.env.threads`    | [.env.threads.example](../.env.threads.example)       | Integrated publisher; token validated, account ID discovered by `/me`   |
+| Cloudinary | `.env.cloudinary` | [.env.cloudinary.example](../.env.cloudinary.example) | Local media upload adapter, configured and tested; no social publishing |
 
 Copy a template to its private filename and fill it locally. Templates contain no credentials. `LINKEDIN_MEMBER_ID` identifies the authorized personal profile; it is not the OAuth client ID. Instagram and Threads tokens are separate credentials. Cloudinary's signed server-side upload uses a Cloud Name, API Key and API Secret; no OAuth token is used. Do not paste these values into chat or source code.
 
@@ -33,7 +33,9 @@ The root `.env` is optional global configuration. The backend reads `.env.groq` 
 
 The user confirmed on 2026-12-08 that Supabase belongs to Spendwise and no JSON-to-Supabase migration is requested. Keep active PostFlow JSON records. SQLite/D1 was an independent retired experiment, not the storage being replaced.
 
-Recovery used older nonempty versions of this project's `.env` from VS Code history. The same history includes an empty version before this environment-file reorganization; it does not establish who removed the earlier values. At the time of this 2026-12-08 audit, remote validity had not been tested; the separate LinkedIn operation on 2026-12-09 is recorded above. `THREADS_ID` and `THREADS_SECRET_KEY` retain their original names; the ID's meaning must be confirmed before publishing. No new token was issued. Evidence without secrets: `.postflow/credential-recovery-audit.json`.
+On 2026-12-13, the retained Threads access token was accepted by `GET /me` and resolved the authorized profile `29356253977371924` for `from.minhanh`. The configured `THREADS_ID` is not that profile ID and is not used as the account ID by the publisher. No new Threads post was published during this check. `THREADS_SECRET_KEY` remains retained app configuration and is not used by the current publishing flow.
+
+Recovery used older nonempty versions of this project's `.env` from VS Code history. The same history includes an empty version before this environment-file reorganization; it does not establish who removed the earlier values. The separate LinkedIn operation on 2026-12-09 is recorded above. `THREADS_ID` and `THREADS_SECRET_KEY` retain their original names; the ID is not the account ID. No new token was issued. Evidence without secrets: `.postflow/credential-recovery-audit.json`.
 
 During the 2026-12-08 environment audit, no token was refreshed, API key retrieved or social post published. The later LinkedIn publication was a separate, explicitly authorized operation.
 

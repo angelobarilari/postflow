@@ -1,8 +1,8 @@
 # PostFlow
 
-Ferramenta local para planejar, gerar, revisar e exportar conteúdo para redes sociais. A publicação já foi testada em contas autorizadas por scripts manuais; sua integração ao motor e o agendamento continuam pendentes.
+Ferramenta local para planejar, gerar, revisar e exportar conteúdo para redes sociais. O publisher Threads está integrado à CLI; Instagram, LinkedIn e agendamento continuam separados.
 
-**Estado em 2026-12-09:** dois workspaces (`backend` e `packages/contracts`), persistência JSON, Groq para texto, Sharp para arte determinística e Cloudinary para armazenamento remoto de mídia. O projeto é local/API-first e ainda não tem interface. Há scripts locais de publicação para LinkedIn, Instagram e Threads; publishers integrados e agendamento continuam pendentes. Sem Supabase, Cloudflare ou SQLite/D1 ativos.
+**Estado em 2026-12-13:** dois workspaces (`backend` e `packages/contracts`), persistência JSON, Groq para texto, Sharp para arte determinística e Cloudinary para armazenamento remoto de mídia. O projeto é local/API-first e ainda não tem interface. Threads está integrado à CLI com autorização explícita e reconciliação; Instagram e LinkedIn permanecem em scripts locais. Agendamento continua pendente. Sem Supabase, Cloudflare ou SQLite/D1 ativos.
 
 O [estado atual](./docs/CURRENT_STATE.md) distingue o que funciona, a importação de mídia remota, as provas manuais de publicação e os planos futuros. Em 2026-12-08, um upload de teste confirmou 15 assets no Cloudinary. Em 2026-12-09, uma publicação manual de três imagens no LinkedIn foi confirmada pela API; nenhuma dessas operações transforma os scripts em publisher integrado.
 
@@ -33,7 +33,7 @@ Credenciais ficam em `.env.groq`, `.env.instagram`, `.env.linkedin`, `.env.threa
 - [Scan local, agrupamento e upload de mídia ao Cloudinary](./backend/README.md#local-media-intake).
 - [Persistência e cuidados com os arquivos JSON](./docs/STORAGE.md).
 
-Publicar exige autorização para conta e conteúdo. Uma aprovação editorial ou um teste de código não autoriza envio às redes. Os scripts manuais não são um menu, scheduler ou serviço de publicação integrado.
+Publicar exige autorização para conta e conteúdo. Uma aprovação editorial ou um teste de código não autoriza envio às redes. O publisher Threads requer `--authorized yes`, persiste IDs e impede repostagem automática; os scripts Instagram/LinkedIn não são um menu, scheduler ou serviço integrado.
 
 ## Documentação e desenvolvimento
 

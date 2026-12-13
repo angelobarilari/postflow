@@ -1,6 +1,6 @@
 # Local PostFlow backend
 
-Local CLI for versioned context, generation, draft history, editing, approval and JSON/Markdown export. One trusted operator; filesystem permissions are the access boundary. HTTP, external databases, UI and scheduling are not implemented. Social publishing has separate manual scripts and records; it is not integrated into this CLI. See [current state](../docs/CURRENT_STATE.md).
+Local CLI for versioned context, generation, draft history, editing, approval and JSON/Markdown export. One trusted operator; filesystem permissions are the access boundary. HTTP, external databases, UI and scheduling are not implemented. Threads publishing is integrated with explicit authorization and local outcome persistence; Instagram and LinkedIn remain separate manual scripts. See [current state](../docs/CURRENT_STATE.md).
 
 ## Generate and inspect
 
@@ -95,7 +95,7 @@ Recovery is idempotent, preserves later revisions/approvals and makes no new IA 
 
 Tests cover generation/recovery, stale edits, concurrent edit/approval, revision/approval integrity, historical exports, brand scoping, restart persistence and failed export without state/usage changes. The compiled CLI was exercised in isolated state without credentials. See [quality evidence](../docs/QUALITY.md).
 
-Draft review and complete-post/editorial features are implemented locally. Authenticated HTTP, integrated publishers and scheduling remain future work; manual social proofs do not close those gates.
+Draft review and complete-post/editorial features are implemented locally. Authenticated HTTP, integrated Instagram/LinkedIn publishers and scheduling remain future work; manual social proofs do not close those gates.
 
 ## Phase 3: complete Instagram posts
 
@@ -115,9 +115,17 @@ npm run postflow -- media:mark-published --plan <scan-uuid> --group <theater-gro
 
 # Upload only a selected, reviewed group; requires root .env.cloudinary.
 npm run postflow -- media:upload --plan <scan-uuid> --group <group-id>
+
+# Publish a fully uploaded reviewed group to Threads; requires root .env.threads.
+npm run postflow -- threads:publish --plan <scan-uuid> --group <group-id> --text <caption> --authorized yes
+
+# Reconcile an uncertain Threads outcome with a known remote post ID.
+npm run postflow -- threads:reconcile --plan <scan-uuid> --group <group-id> --post-id <threads-post-id>
 ```
 
 `media:mark-published` records an operator attestation in the local JSON catalog; optional `--post-id` and `--post-url` preserve the remote reference. It does not check the social platform. Mark known-published sets before uploading so the Cloudinary assets receive `posted` and the destination-specific tag (for example `instagram_posted`). If a set is marked after upload, the local state changes but Cloudinary tags are not updated retroactively. The local catalog is authoritative and status is independent per network. Cloudinary tags are metadata mirrors, not reliable boolean values.
+
+`threads:publish` uses the uploaded media URLs, discovers the authorized Threads profile from `/me`, requires `--authorized yes`, persists container/post IDs and returns existing published state without republishing. A timeout or invalid remote response is persisted as uncertain; use `threads:reconcile` only with a known post ID after inspecting Threads. `--retry yes` is required after a definitive provider rejection. The command does not publish text-only posts and supports one image or a 2–20 image carousel.
 
 Each group receives a folder named from a stable, content/path-derived ID under `postflow/<brand>/<group-id>`, so repeating a human set name with different files does not collide. The uploader uses the Cloudinary SDK with `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET` in `.env.cloudinary`; this is not an OAuth token. No credential needs to be shared in chat. Uploads use publicly deliverable Cloudinary assets by default; HTTPS `secure_url` is not a privacy control. The upload command never publishes to a social network and does not delete local files. A timeout/uncertain result is persisted and blocks automatic retries; inspect the Cloudinary Media Library before any manual recovery. Standard tests use an injected fake uploader and never contact Cloudinary.
 

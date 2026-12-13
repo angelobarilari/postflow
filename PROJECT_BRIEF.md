@@ -6,7 +6,7 @@ Produzir conteúdo exige ideias, consistência, texto, imagem e acompanhamento. 
 
 Hipótese: contexto de marca versionado e um fluxo de criação reutilizável reduzem trabalho editorial. Crescimento, vendas e disposição a pagar ainda não foram validados.
 
-Estado de implementação e limites atuais: [CURRENT_STATE](./docs/CURRENT_STATE.md). A criação local está implementada e existem scripts manuais de publicação para LinkedIn, Instagram e Threads; não há publisher integrado à CLI ou agendamento.
+Estado de implementação e limites atuais: [CURRENT_STATE](./docs/CURRENT_STATE.md). A criação local está implementada; Threads possui publisher integrado à CLI e Instagram/LinkedIn continuam em scripts manuais. O agendamento não está implementado.
 
 Direção pública do produto definida em 2026-12-09: o roadmap tem duas partes. A Parte 1 mantém o Postflow local/API-first, operado sem interface. A Parte 2 reúne a expansão futura: publicar vídeos no TikTok primeiro; a interface web vem depois, sobre fluxos já validados. Geração de vídeos não faz parte do escopo atual. Essa divisão de produto é distinta das fases técnicas concluídas, registradas no [roadmap](./docs/ROADMAP.md). A intenção é manter o Postflow gratuito e open source, mas o repositório público ainda não tem arquivo `LICENSE` nem metadados de licença; direitos explícitos de reutilização e redistribuição dependem de uma decisão de licença.
 
@@ -14,10 +14,10 @@ O fluxo local também já escaneia e agrupa mídia sem IA e pode importar conjun
 
 ## Entregas progressivas
 
-| Parte                     | Resultado                                                                           | Estado e limites                                     |
-| ------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| 1 — engine local          | Contexto, criação, revisão, aprovação, exportação e scripts locais                  | Em uso por CLI; sem interface ou publisher integrado |
-| 2 — expansão e Studio web | Publicação de vídeos no TikTok; depois interface web e automação conforme validação | Planejada; validar API e definir stack do frontend   |
+| Parte                     | Resultado                                                                           | Estado e limites                                         |
+| ------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 1 — engine local          | Contexto, criação, revisão, aprovação, exportação e publisher Threads               | Em uso por CLI; Threads integrado, outros canais manuais |
+| 2 — expansão e Studio web | Publicação de vídeos no TikTok; depois interface web e automação conforme validação | Planejada; validar API e definir stack do frontend       |
 
 Texto e arte estática por template já compõem o fluxo local; o Postflow não gera imagens por IA. Geração de imagens não está incluída no roadmap aprovado e exigiria decisão própria. O fluxo exporta texto e arte renderizada, mesmo quando o fundo usa somente um template.
 
